@@ -2,7 +2,7 @@
   {
     "id": "3-mechanics/recipes/food-and-drink/recipe-ale-mug-",
     "name": "Recipe - Ale (mug)",
-    "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
+    "image": "assets/recipes/3-mechanics/recipes/food-and-drink/recipe-ale-mug-/Template_Item_Placeholder.png",
     "rarity": "Common",
     "crafter": [
       "Brewer",
@@ -24,9 +24,6 @@
     "connectedGroups": [],
     "tags": [
       "Category/Recipe"
-    ],
-    "imageHash": "c31c67d197efa994",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "c31c67d197efa994"
+    ]
   }
 ]

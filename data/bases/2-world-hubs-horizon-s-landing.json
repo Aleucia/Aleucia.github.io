@@ -34,6 +34,10 @@
           "entityId": "2-world/regions/lothmyr"
         },
         {
+          "file": "The missing clerk",
+          "entityId": "2-world/quests/adventurers-guild/the-missing-clerk"
+        },
+        {
           "file": "Lighthouse resupply",
           "entityId": "2-world/quests/adventurers-guild/lighthouse-resupply"
         },

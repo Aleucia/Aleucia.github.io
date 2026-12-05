@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.12.0",
-  "generatedAt": "2026-11-24T13:34:00.418Z",
+  "generatedAt": "2026-12-05T12:03:47.448Z",
   "tables": {
     "recipes": {
       "path": "data/recipes.json",
@@ -20,7 +20,7 @@
     },
     "quests": {
       "path": "data/quests.json",
-      "count": 1
+      "count": 2
     },
     "npcs": {
       "path": "data/npcs.json",
