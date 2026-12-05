@@ -17,6 +17,10 @@
  * page uses it to show people and groups, not the items they own).
  */
 
+// The tables every graph on the site is limited to: people (characters and
+// NPCs) and groups. Owned items, letters and places have their own pages.
+const RELATIONSHIP_GRAPH_PEOPLE_TABLES = ["characters", "npcs", "organisations"];
+
 async function renderRelationshipGraph(container, entityId, entityName, options) {
   const [edges, typesFile, index] = await Promise.all([
     ContentStore.getTable("relationships"),

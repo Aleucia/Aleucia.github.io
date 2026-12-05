@@ -655,3 +655,24 @@ describe("world.js recipe book items", () => {
     getTable.mockRestore();
   });
 });
+
+describe("world.js renderDetail relationship graph", () => {
+  it("limits an NPC's relationship graph to people and groups", async () => {
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    loadScript("assets/js/relationship-graph.js", { expose: ["RELATIONSHIP_GRAPH_PEOPLE_TABLES"] });
+    const calls = [];
+    globalThis.renderRelationshipGraph = (container, id, name, options) => {
+      calls.push({ id, name, options });
+      return Promise.resolve();
+    };
+    globalThis.ContentStore = {
+      getTable: vi.fn().mockResolvedValue([{ id: "n1", name: "Tom" }]),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+
+    await renderDetail("npcs", "n1", { label: "People" });
+
+    expect(calls).toHaveLength(1);
+    expect(calls[0].options.tables).toEqual(["characters", "npcs", "organisations"]);
+  });
+});
