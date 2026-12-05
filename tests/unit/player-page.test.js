@@ -124,12 +124,11 @@ describe("player-page.js buildPlayerSection", () => {
     expect(section.querySelector(".tag")).toBeNull();
   });
 
-  it("keeps a random pick of journal entries in chronological order", () => {
+  it("shows the two most recent journal entries in chronological order", () => {
     const timeline = [0, 1, 2, 3].map((n) => ({ heading: "Session " + n, text: "..." }));
     const section = buildPlayerSection("timeline", profileWith({ timeline }));
     const headings = [...section.querySelectorAll(".timeline-entry-heading")].map((h) => h.textContent);
-    expect(headings).toHaveLength(2);
-    expect([...headings].sort()).toEqual(headings);
+    expect(headings).toEqual(["Session 2", "Session 3"]);
   });
 });
 

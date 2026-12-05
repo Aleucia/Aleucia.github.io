@@ -338,6 +338,13 @@ function timelineEntry(entry, index) {
   summaryText.textContent = summary || details || "";
   toggle.appendChild(summaryText);
 
+  if (entry.attendees && entry.attendees.length) {
+    const present = document.createElement("p");
+    present.className = "timeline-entry-attendees";
+    present.textContent = "Present: " + entry.attendees.join(", ");
+    toggle.appendChild(present);
+  }
+
   if (expandable) {
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
@@ -394,7 +401,10 @@ async function renderRelationships(profile, body) {
   if (typeof renderRelationshipGraph === "function") {
     const graphContainer = document.createElement("div");
     body.appendChild(graphContainer);
-    await renderRelationshipGraph(graphContainer, profile.id, document.body.dataset.character);
+    // People and groups only: owned items and letters have their own pages.
+    await renderRelationshipGraph(graphContainer, profile.id, document.body.dataset.character, {
+      tables: ["characters", "npcs", "organisations"]
+    });
   }
 
   const rel = profile.relationships;

@@ -200,19 +200,23 @@ function extractCorrespondence(record, edges, correspondence) {
   });
 }
 
+// A character's session journals: only the sessions that list them as an
+// attendee. A session with no attendees recorded appears only in the full
+// list (journals.html, see buildSessionJournal).
+function buildTimeline(record, sessions) {
+  return buildSessionJournal(sessions.filter(function (session) {
+    return (session.attendees || []).indexOf(record.id) !== -1;
+  }));
+}
+
 // Session journals come from the `sessions` table (see data-schema.json). A
-// session with no attendees listed is a party-wide one and belongs in every
-// character's journal; otherwise only the listed characters see it. A
 // "Planned" session is the GM's prep, not something that happened yet, so it
 // never shows. Entries are returned oldest first, in the
 // heading/summary/details shape character-page.js's timelineEntry() renders.
-function buildTimeline(record, sessions) {
+// Given namesById (id -> name), each entry also lists who was present.
+function buildSessionJournal(sessions, namesById) {
   return sessions
-    .filter(function (session) {
-      if (session.status === "Planned") return false;
-      const attendees = session.attendees || [];
-      return attendees.length === 0 || attendees.indexOf(record.id) !== -1;
-    })
+    .filter(function (session) { return session.status !== "Planned"; })
     .map(function (session, i) {
       return { session: session, number: sessionNumber(session), index: i };
     })
@@ -227,11 +231,17 @@ function buildTimeline(record, sessions) {
     .map(function (entry) {
       const session = entry.session;
       const date = session.date === SESSION_DATE_PLACEHOLDER ? undefined : session.date;
-      return {
+      const journal = {
         heading: date ? session.name + " · " + date : session.name,
         summary: sessionSummary(session),
         details: session.body,
       };
+      if (namesById) {
+        journal.attendees = (session.attendees || [])
+          .map(function (id) { return namesById[id]; })
+          .filter(Boolean);
+      }
+      return journal;
     });
 }
 

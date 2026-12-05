@@ -60,7 +60,7 @@ describe("nav-menu.js", () => {
     loadScript("assets/js/nav-menu.js");
 
     const top = Array.from(document.querySelectorAll(".nav-menu-list > li > .nav-menu-link")).map((a) => a.textContent);
-    expect(top).toEqual(["Home", "My Character", "The World", "Equipment", "Assets"]);
+    expect(top).toEqual(["Home", "My Character", "Session Journals", "The World", "Equipment", "Assets"]);
 
     const subOf = (label) => {
       const li = Array.from(document.querySelectorAll(".nav-menu-list > li"))
@@ -97,6 +97,6 @@ describe("nav-menu.js", () => {
     const home = document.createElement("div");
     renderSiteSections(home);
     expect(Array.from(home.querySelectorAll(".site-section-title")).map((a) => a.textContent))
-      .toEqual(["My Character", "The World", "Equipment", "Assets"]);
+      .toEqual(["My Character", "Session Journals", "The World", "Equipment", "Assets"]);
   });
 });

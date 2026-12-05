@@ -162,19 +162,27 @@ describe("character-data.js buildRelationships", () => {
 describe("character-data.js buildTimeline", () => {
   const record = { id: "c1" };
 
-  it("includes party-wide sessions and ones the character attended, but not others", () => {
+  it("includes only the sessions the character attended", () => {
     const sessions = [
       { id: "s1", name: "Session 1 - Party", attendees: [] },
       { id: "s2", name: "Session 2 - Solo", attendees: ["c1"] },
       { id: "s3", name: "Session 3 - Elsewhere", attendees: ["c2"] },
       { id: "s4", name: "Session 4 - No field" },
+      { id: "s5", name: "Session 5 - Together", attendees: ["c2", "c1"] },
     ];
     expect(buildTimeline(record, sessions).map((e) => e.heading)).toEqual([
-      "Session 1 - Party",
       "Session 2 - Solo",
-      "Session 4 - No field",
+      "Session 5 - Together",
     ]);
   });
+
+  it("still hides Planned sessions the character is listed for", () => {
+    const sessions = [{ id: "sx", name: "Session X", status: "Planned", attendees: ["c1"] }];
+    expect(buildTimeline(record, sessions)).toEqual([]);
+  });
+});
+
+describe("character-data.js buildSessionJournal", () => {
 
   it("orders by sessionNumber, falling back to the number in the name, unnumbered last", () => {
     const sessions = [
@@ -183,7 +191,7 @@ describe("character-data.js buildTimeline", () => {
       { id: "c", name: "Prologue", sessionNumber: 0 },
       { id: "d", name: "Session 2 - Earlier" },
     ];
-    expect(buildTimeline(record, sessions).map((e) => e.heading)).toEqual([
+    expect(buildSessionJournal(sessions).map((e) => e.heading)).toEqual([
       "Prologue",
       "Session 2 - Earlier",
       "Session 10 - Later",
@@ -195,7 +203,7 @@ describe("character-data.js buildTimeline", () => {
     const sessions = [
       { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", summary: "Short.", body: "Long\nwrite-up." },
     ];
-    expect(buildTimeline(record, sessions)).toEqual([
+    expect(buildSessionJournal(sessions)).toEqual([
       { heading: "Session 1 - The forgotten Isles · 2026-09-20", summary: "Short.", details: "Long\nwrite-up." },
     ]);
   });
@@ -205,7 +213,7 @@ describe("character-data.js buildTimeline", () => {
       { id: "s1", name: "Session 1 - Played", status: "Occured" },
       { id: "sx", name: "Session X - The Grand Tournament", status: "Planned" },
     ];
-    expect(buildTimeline(record, sessions).map((e) => e.heading)).toEqual(["Session 1 - Played"]);
+    expect(buildSessionJournal(sessions).map((e) => e.heading)).toEqual(["Session 1 - Played"]);
   });
 
   it("treats the template's placeholder date and one-liner as unset", () => {
@@ -218,7 +226,7 @@ describe("character-data.js buildTimeline", () => {
         body: "Session Overview\n- The party wakes in the tavern and heads to the adventurers guild.",
       },
     ];
-    expect(buildTimeline(record, sessions)).toEqual([
+    expect(buildSessionJournal(sessions)).toEqual([
       {
         heading: "Session 7 - Aerins story",
         summary: "The party wakes in the tavern and heads to the adventurers guild.",
@@ -229,13 +237,19 @@ describe("character-data.js buildTimeline", () => {
 
   it("truncates a summary taken from a long write-up", () => {
     const sessions = [{ id: "s1", name: "Session 1", body: "x".repeat(300) }];
-    const summary = buildTimeline(record, sessions)[0].summary;
+    const summary = buildSessionJournal(sessions)[0].summary;
     expect(summary).toHaveLength(160);
     expect(summary.endsWith("…")).toBe(true);
   });
 
   it("returns an empty list when there are no sessions", () => {
-    expect(buildTimeline(record, [])).toEqual([]);
+    expect(buildSessionJournal([])).toEqual([]);
+  });
+
+  it("lists who was present when given a name lookup", () => {
+    const sessions = [{ id: "s1", name: "Session 1", attendees: ["c1", "c2", "gone"] }];
+    expect(buildSessionJournal(sessions, { c1: "Aerin", c2: "Yat" })[0].attendees).toEqual(["Aerin", "Yat"]);
+    expect(buildSessionJournal(sessions)[0].attendees).toBeUndefined();
   });
 });
 

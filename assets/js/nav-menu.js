@@ -37,6 +37,12 @@ var SITE_NAV = [
     ]
   },
   {
+    key: "journals",
+    label: "Session Journals",
+    href: "journals.html",
+    lead: "Every session played across Aleucia, and who was there."
+  },
+  {
     key: "world",
     label: "The World",
     href: "world.html",
