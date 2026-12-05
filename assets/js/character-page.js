@@ -401,9 +401,8 @@ async function renderRelationships(profile, body) {
   if (typeof renderRelationshipGraph === "function") {
     const graphContainer = document.createElement("div");
     body.appendChild(graphContainer);
-    // People and groups only: owned items and letters have their own pages.
     await renderRelationshipGraph(graphContainer, profile.id, document.body.dataset.character, {
-      tables: ["characters", "npcs", "organisations"]
+      tables: RELATIONSHIP_GRAPH_PEOPLE_TABLES
     });
   }
 

@@ -599,7 +599,10 @@ async function renderDetail(table, id, meta) {
     body.appendChild(sectionHeading("Relationships"));
     const graphContainer = document.createElement("div");
     body.appendChild(graphContainer);
-    await renderRelationshipGraph(graphContainer, record.id, record.name);
+    // People and groups only, as on a character's Relationships page.
+    await renderRelationshipGraph(graphContainer, record.id, record.name, {
+      tables: RELATIONSHIP_GRAPH_PEOPLE_TABLES
+    });
   }
 
   if (body.children.length === 0) {
