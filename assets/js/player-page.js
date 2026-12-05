@@ -4,9 +4,9 @@
  * player.html is the logged-in character's own overview: a hero block with
  * their portrait and general information, followed by one section per
  * My Character page in the site's structure (see nav-menu.js's SITE_NAV):
- * session journals, quests, relationships, items, recipes and spells.
- * Correspondence is left to Assets. Each section previews a random handful
- * of that sub-page's content — a different handful on every visit — with a button
+ * session journals, quests, relationships, correspondence, items, recipes
+ * and spells. Each section previews a random handful of that sub-page's
+ * content — a different handful on every visit — with a button
  * opening the full sub-page.
  *
  * Depends on character-data.js (getCharacterProfile), character-page.js
@@ -43,7 +43,7 @@ async function initPlayerPage() {
 }
 
 function playerSectionKeys(isSpellcaster) {
-  const keys = ["timeline", "quests", "relationships", "items", "recipes"];
+  const keys = ["timeline", "quests", "relationships", "correspondence", "items", "recipes"];
   if (isSpellcaster) keys.push("spellbook");
   return keys;
 }

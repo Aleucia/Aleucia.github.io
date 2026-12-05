@@ -30,6 +30,7 @@ var SITE_NAV = [
       { label: "Session Journals", href: "character.html?section=timeline", lead: "The chronicle of your journey through Aleucia." },
       { label: "Quests", href: "character.html?section=quests", lead: "Active threads, completed deeds, and forgotten oaths." },
       { label: "Relationships", href: "character.html?section=relationships", lead: "Those whose fates have crossed and entwined with yours." },
+      { label: "Correspondence", href: "character.html?section=correspondence", lead: "Letters, notes, and rumours you've sent, received, or kept." },
       { label: "Items", href: "character.html?section=items", lead: "Artefacts and enchantments bound to your name." },
       { label: "Recipes", href: "character.html?section=recipes", lead: "The crafts and formulae you have learned." },
       { label: "Spells", href: "character.html?section=spellbook", lead: "The arcane formulae you have gathered and mastered." }

@@ -71,6 +71,7 @@ describe("nav-menu.js", () => {
       "character.html?section=timeline",
       "character.html?section=quests",
       "character.html?section=relationships",
+      "character.html?section=correspondence",
       "character.html?section=items",
       "character.html?section=recipes",
       "character.html?section=spellbook",
