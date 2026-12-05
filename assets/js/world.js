@@ -15,7 +15,7 @@
 
 const TABLE_META = {
   locations: {
-    label: "The World",
+    label: "Locations",
     lead: "Lands, regions, and points of interest across Aleucia.",
     empty: "No locations recorded yet."
   },
@@ -30,13 +30,13 @@ const TABLE_META = {
     empty: "No one recorded yet."
   },
   quests: {
-    label: "Quest Log",
+    label: "Quests",
     lead: "Threads, deeds, and rumours across the world.",
     empty: "No quests recorded yet."
   },
   items: {
     label: "Items",
-    lead: "Artefacts, treasures, and the recipes behind them.",
+    lead: "Artefacts, treasures, and trade goods found across Aleucia.",
     empty: "No items recorded yet."
   },
   correspondence: {
@@ -45,7 +45,7 @@ const TABLE_META = {
     empty: "No correspondence recorded yet."
   },
   recipes: {
-    label: "Known Recipes",
+    label: "Recipes",
     lead: "Crafting recipes recorded across Aleucia.",
     empty: "No recipes recorded yet."
   }
@@ -56,6 +56,12 @@ async function initWorldPage() {
   const table = params.get("table");
   const id = params.get("id");
   const meta = TABLE_META[table];
+
+  // A bare world.html is The World's own page: a card per page inside it.
+  if (!table) {
+    renderWorldHub();
+    return;
+  }
 
   if (!meta) {
     document.getElementById("pageBody").appendChild(emptyState("Unknown section."));
@@ -80,8 +86,27 @@ async function initWorldPage() {
     if (typeof applyBackLink === "function") applyBackLink();
     await renderDetail(table, id, meta);
   } else {
+    const backLink = document.getElementById("backLink");
+    const parent = worldTableParent(table);
+    backLink.href = parent.href;
+    backLink.textContent = "← Back to " + parent.label;
+    if (typeof applyBackLink === "function") applyBackLink();
     await renderList(table, meta);
   }
+}
+
+// Which top-level section (see nav-menu.js's SITE_NAV) a table's list page
+// sits under: items and recipes are Equipment, the rest are The World.
+function worldTableParent(table) {
+  if (table === "items" || table === "recipes") return { href: "equipment.html", label: "Equipment" };
+  return { href: "world.html", label: "The World" };
+}
+
+function renderWorldHub() {
+  document.title = "Aleucia — The World";
+  document.getElementById("pageTitle").textContent = "The World";
+  document.getElementById("pageLead").textContent = "Lands, powers, people and the threads that bind them.";
+  if (typeof renderSiteHub === "function") renderSiteHub("world", document.getElementById("pageBody"));
 }
 
 // Sidebar filters for each table's list view. Each facet names the URL
@@ -182,6 +207,16 @@ async function renderList(table, meta) {
     table === "locations" ? ContentStore.getMapIndex() : Promise.resolve([])
   ]);
   const body = document.getElementById("pageBody");
+
+  // Recipe books are read and printed whole on books.html; the Recipes
+  // page is where they live in the site's structure.
+  if (table === "recipes") {
+    const booksLink = document.createElement("a");
+    booksLink.className = "section-link";
+    booksLink.href = "books.html";
+    booksLink.textContent = "Read the Recipe Books →";
+    body.appendChild(booksLink);
+  }
 
   if (!records || records.length === 0) {
     body.appendChild(emptyState(meta.empty + " Check back as the chronicle grows."));

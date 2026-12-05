@@ -23,7 +23,7 @@ async function getCharacterProfile(characterName) {
   const characters = await ContentStore.getTable("characters");
   if (!characters) return null;
 
-  const [npcs, organisations, quests, items, correspondence, relationships, sessions, spells] = await Promise.all([
+  const [npcs, organisations, quests, items, correspondence, relationships, sessions, spells, recipes, books] = await Promise.all([
     ContentStore.getTable("npcs"),
     ContentStore.getTable("organisations"),
     ContentStore.getTable("quests"),
@@ -32,6 +32,8 @@ async function getCharacterProfile(characterName) {
     ContentStore.getTable("relationships"),
     ContentStore.getTable("sessions"),
     ContentStore.getTable("spells"),
+    ContentStore.getTable("recipes"),
+    ContentStore.getTable("books"),
   ]);
 
   const record = characters.find(function (c) { return c.name === characterName; });
@@ -60,6 +62,7 @@ async function getCharacterProfile(characterName) {
     proficiencies: record.proficiencies || [],
     image: record.image ? "data/" + record.image : ContentStore.PLACEHOLDER_IMAGE,
     items: extractOwnedItems(record, relationships || [], items || []),
+    recipes: extractKnownRecipes(record, relationships || [], recipes || [], books || []),
     correspondence: extractCorrespondence(record, relationships || [], correspondence || []),
     quests: resolveNames(record.connectedQuests, quests || []),
     timeline: buildTimeline(record, sessions || []),
@@ -112,6 +115,55 @@ function extractOwnedItems(record, edges, items) {
         itemSubType: item.itemSubType || []
       };
     });
+}
+
+// The recipes a character knows. There is no recipe field on the character
+// note, so this follows the same "owns" edges as items: a recipe owned
+// directly (a loose recipe card), and every recipe in a recipe book the
+// character owns (a book shares its id with its items-table record, and the
+// books table embeds its recipes — see data-schema.json's "books" table).
+// Deduplicated by recipe id; each entry lists the owned books it is found in
+// and whether it has its own page in the recipes table.
+function extractKnownRecipes(record, edges, recipes, books) {
+  const recipesById = {};
+  recipes.forEach(function (r) { recipesById[r.id] = r; });
+  const booksById = {};
+  books.forEach(function (b) { booksById[b.id] = b; });
+
+  const known = [];
+  const byId = {};
+  function add(id, name, tier, book) {
+    let entry = byId[id];
+    if (!entry) {
+      const own = recipesById[id];
+      entry = {
+        id: id,
+        name: own ? own.name : name,
+        craftingTier: own ? own.craftingTier : tier,
+        hasPage: !!own,
+        books: []
+      };
+      byId[id] = entry;
+      known.push(entry);
+    }
+    if (book && !entry.books.some(function (b) { return b.id === book.id; })) {
+      entry.books.push({ id: book.id, name: book.name });
+    }
+  }
+
+  edges
+    .filter(function (e) { return e.subject === record.id && e.type === "owns"; })
+    .forEach(function (e) {
+      if (recipesById[e.object]) add(e.object);
+      const book = booksById[e.object];
+      if (book) {
+        (book.recipes || []).forEach(function (r) {
+          if (r && r.id) add(r.id, r.name, r.craftingTier, book);
+        });
+      }
+    });
+
+  return known.sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
 }
 
 // Correspondence "known to" a character, per SCHEMA.md's "Notable design

@@ -2053,6 +2053,84 @@ a.relationship-graph-node:hover circle {
   background: var(--gold-glow);
 }
 
+.nav-menu-sublist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 8px 12px;
+  border-left: 1px solid var(--gold-dim);
+}
+
+.nav-menu-link--sub {
+  padding: 7px 10px 7px 14px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ---- Home page: one panel per top-level section (see nav-menu.js's
+   renderSiteSections), the section's own link then its pages ---- */
+.site-section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.site-section {
+  background: var(--panel-bg);
+  border: 1px solid var(--gold-dim);
+  border-radius: 4px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.site-section-title:hover {
+  text-shadow: 0 0 12px var(--gold-glow);
+}
+
+.site-section-lead {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.site-section-links {
+  list-style: none;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--gold-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.site-section-link {
+  display: block;
+  padding: 5px 0 5px 10px;
+  color: var(--text-light);
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.site-section-link:hover {
+  color: var(--gold);
+  border-left-color: var(--gold);
+}
+
 body.nav-menu-open .nav-menu-overlay {
   opacity: 1;
   pointer-events: auto;

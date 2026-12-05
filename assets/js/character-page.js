@@ -1,8 +1,8 @@
 /**
  * Aleucia Character Page Renderer
  *
- * Shared logic for character.html's sections (items, correspondence,
- * timeline, quests, relationships, spellbook) — one generic page for every
+ * Shared logic for character.html's sections (items, recipes,
+ * correspondence, timeline, quests, relationships, spellbook) — one generic page for every
  * roster character, mirroring how world.html already handles every other
  * entity table via ?table=&id= instead of a file per record.
  * initCharacterPageFromLocation() reads character.html's own
@@ -15,6 +15,11 @@ const CHARACTER_PAGE_SECTIONS = {
     heading: "Magic Items",
     lead: "Artefacts and enchantments bound to your name.",
     render: renderItems
+  },
+  recipes: {
+    heading: "Recipes",
+    lead: "The crafts and formulae you have learned.",
+    render: renderRecipes
   },
   correspondence: {
     heading: "Correspondence",
@@ -220,6 +225,45 @@ function renderItems(profile, body) {
     grid.appendChild(card);
   });
   body.appendChild(grid);
+}
+
+// Known recipes come from owned recipe cards and recipe books (see
+// character-data.js's extractKnownRecipes). A recipe with its own page in
+// the recipes table links there; one only published inside a book links to
+// that book on books.html.
+function renderRecipes(profile, body) {
+  const catalogLink = document.createElement("a");
+  catalogLink.className = "section-link";
+  catalogLink.href = "world.html?table=recipes";
+  catalogLink.textContent = "Browse all Recipes →";
+  body.appendChild(catalogLink);
+
+  const recipes = profile.recipes || [];
+  if (!recipes.length) {
+    body.appendChild(emptyState("No recipes learned yet — find a recipe book or a master willing to teach."));
+    return;
+  }
+  const grid = document.createElement("div");
+  grid.className = "card-grid";
+  recipes.forEach(function (recipe) {
+    grid.appendChild(recipeCard(recipe));
+  });
+  body.appendChild(grid);
+}
+
+function recipeCard(recipe) {
+  const card = document.createElement(recipe.hasPage || recipe.books.length ? "a" : "div");
+  card.className = "card";
+  if (recipe.hasPage) card.href = "world.html?table=recipes&id=" + encodeURIComponent(recipe.id);
+  else if (recipe.books.length) card.href = "books.html?book=" + encodeURIComponent(recipe.books[0].id);
+
+  const subtitle = recipe.books.length
+    ? "From " + recipe.books.map(function (b) { return b.name; }).join(", ")
+    : recipe.craftingTier || "";
+  card.innerHTML =
+    '<p class="card-title">' + escapeHtml(recipe.name || recipe.id) + '</p>' +
+    (subtitle ? '<p class="card-body">' + escapeHtml(subtitle) + '</p>' : "");
+  return card;
 }
 
 // Sent/received come from the letter's own Sender/Recipient fields;

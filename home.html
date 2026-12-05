@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -37,36 +37,7 @@
         </p>
       </div>
 
-      <div class="card-grid">
-        <a href="player.html" class="card">
-          <p class="card-title">Characters</p>
-          <p class="card-body">Your own chronicle within the world of Aleucia.</p>
-        </a>
-        <a href="world.html?table=locations" class="card">
-          <p class="card-title">The World</p>
-          <p class="card-body">Lands, nations, and the histories that shaped them.</p>
-        </a>
-        <a href="assets.html" class="card">
-          <p class="card-title">Assets</p>
-          <p class="card-body">Maps, letters, quest posters, and other documents gathered across Aleucia.</p>
-        </a>
-        <a href="world.html?table=organisations" class="card">
-          <p class="card-title">Factions</p>
-          <p class="card-body">The powers that move in shadow and in light.</p>
-        </a>
-        <a href="world.html?table=npcs" class="card">
-          <p class="card-title">People</p>
-          <p class="card-body">Notable figures your party has encountered.</p>
-        </a>
-        <a href="world.html?table=quests" class="card">
-          <p class="card-title">Quest Log</p>
-          <p class="card-body">Threads, deeds, and rumours across the world.</p>
-        </a>
-        <a href="world.html?table=items" class="card">
-          <p class="card-title">Items</p>
-          <p class="card-body">Artefacts, treasures, and the recipes behind them.</p>
-        </a>
-      </div>
+      <div id="siteSections"></div>
 
     </main>
 
@@ -75,6 +46,8 @@
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/nav-menu.js"></script>
   <script>
+    renderSiteSections(document.getElementById("siteSections"));
+
     // Populate the session user display
     (function () {
       const session = getSession();
