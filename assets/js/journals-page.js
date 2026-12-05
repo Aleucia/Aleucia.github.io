@@ -1,0 +1,34 @@
+/**
+ * Aleucia Session Journals
+ *
+ * journals.html: every session that has been played (Planned sessions are
+ * the GM's prep and stay hidden), oldest first, each listing the characters
+ * who were present. A character's own Session Journals page
+ * (character.html?section=timeline) shows only the sessions they attended.
+ *
+ * Depends on content-store.js, character-data.js (buildSessionJournal) and
+ * character-page.js (timelineEntry, emptyState).
+ */
+async function initJournalsPage() {
+  const [sessions, characters] = await Promise.all([
+    ContentStore.getTable("sessions"),
+    ContentStore.getTable("characters"),
+  ]);
+  const body = document.getElementById("pageBody");
+
+  const namesById = {};
+  (characters || []).forEach(function (c) { namesById[c.id] = c.name; });
+
+  const entries = buildSessionJournal(sessions || [], namesById);
+  if (!entries.length) {
+    body.appendChild(emptyState("No sessions recorded yet — the tale continues at the table."));
+    return;
+  }
+
+  const list = document.createElement("div");
+  list.className = "timeline";
+  entries.forEach(function (entry, i) {
+    list.appendChild(timelineEntry(entry, i));
+  });
+  body.appendChild(list);
+}

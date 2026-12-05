@@ -338,6 +338,13 @@ function timelineEntry(entry, index) {
   summaryText.textContent = summary || details || "";
   toggle.appendChild(summaryText);
 
+  if (entry.attendees && entry.attendees.length) {
+    const present = document.createElement("p");
+    present.className = "timeline-entry-attendees";
+    present.textContent = "Present: " + entry.attendees.join(", ");
+    toggle.appendChild(present);
+  }
+
   if (expandable) {
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
