@@ -9,25 +9,143 @@
  * Paths below are root-relative on purpose: every page (including
  * character.html) lives at the site root, so the same paths resolve
  * correctly wherever this runs.
+ *
+ * The site's structure, shared by the slide-out menu (below), home.html's
+ * section cards and the section hub pages (world.html with no ?table=, and
+ * equipment.html) via renderSiteHub(). Two levels: each top-level section
+ * has its own page, and its children are the pages inside it.
+ *
+ * character.html resolves to this session's own character when ?character=
+ * is omitted (see character-page.js), so the My Character links only need
+ * ?section=.
  */
+var SITE_NAV = [
+  { key: "home", label: "Home", href: "home.html" },
+  {
+    key: "character",
+    label: "My Character",
+    href: "player.html",
+    lead: "Your own chronicle within the world of Aleucia.",
+    children: [
+      { label: "Session Journals", href: "character.html?section=timeline", lead: "The chronicle of your journey through Aleucia." },
+      { label: "Quests", href: "character.html?section=quests", lead: "Active threads, completed deeds, and forgotten oaths." },
+      { label: "Relationships", href: "character.html?section=relationships", lead: "Those whose fates have crossed and entwined with yours." },
+      { label: "Items", href: "character.html?section=items", lead: "Artefacts and enchantments bound to your name." },
+      { label: "Recipes", href: "character.html?section=recipes", lead: "The crafts and formulae you have learned." },
+      { label: "Spells", href: "character.html?section=spellbook", lead: "The arcane formulae you have gathered and mastered." }
+    ]
+  },
+  {
+    key: "world",
+    label: "The World",
+    href: "world.html",
+    lead: "Lands, powers, people and the threads that bind them.",
+    children: [
+      { label: "Locations", href: "world.html?table=locations", lead: "Lands, regions, and points of interest across Aleucia." },
+      { label: "Factions", href: "world.html?table=organisations", lead: "The powers that move in shadow and in light." },
+      { label: "People", href: "world.html?table=npcs", lead: "Notable figures your party has encountered." },
+      { label: "Quests", href: "world.html?table=quests", lead: "Threads, deeds, and rumours across the world." }
+    ]
+  },
+  {
+    key: "equipment",
+    label: "Equipment",
+    href: "equipment.html",
+    lead: "Arms, goods and treasures, and the recipes that make them.",
+    children: [
+      { label: "Items", href: "world.html?table=items", lead: "Artefacts, treasures, and trade goods found across Aleucia." },
+      { label: "Recipes", href: "world.html?table=recipes", lead: "Crafting recipes and the recipe books that hold them." }
+    ]
+  },
+  {
+    key: "assets",
+    label: "Assets",
+    href: "assets.html",
+    lead: "Maps, letters, quest posters, and other documents gathered across Aleucia."
+  }
+];
+
+function siteNavSection(key) {
+  return SITE_NAV.find(function (section) { return section.key === key; }) || null;
+}
+
+function navMenuLink(entry, className) {
+  var a = document.createElement("a");
+  a.href = entry.href;
+  a.className = className;
+  a.textContent = entry.label;
+  return a;
+}
+
+/**
+ * Fills `container` with one card per child page of the SITE_NAV section
+ * `key` (a hub page: The World, Equipment).
+ */
+function renderSiteHub(key, container) {
+  var section = siteNavSection(key);
+  if (!section || !container) return;
+  var grid = document.createElement("div");
+  grid.className = "card-grid";
+  (section.children || []).forEach(function (child) {
+    var card = document.createElement("a");
+    card.className = "card";
+    card.href = child.href;
+    var title = document.createElement("p");
+    title.className = "card-title";
+    title.textContent = child.label;
+    var body = document.createElement("p");
+    body.className = "card-body";
+    body.textContent = child.lead || "";
+    card.appendChild(title);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+  container.appendChild(grid);
+}
+
+/**
+ * Fills `container` (home.html) with one panel per top-level section other
+ * than Home: the section's own link and description, then links to each of
+ * its pages.
+ */
+function renderSiteSections(container) {
+  if (!container) return;
+  var grid = document.createElement("div");
+  grid.className = "site-section-grid";
+  SITE_NAV.forEach(function (section) {
+    if (section.key === "home") return;
+    var panel = document.createElement("section");
+    panel.className = "site-section";
+
+    var title = navMenuLink(section, "site-section-title");
+    panel.appendChild(title);
+
+    if (section.lead) {
+      var lead = document.createElement("p");
+      lead.className = "site-section-lead";
+      lead.textContent = section.lead;
+      panel.appendChild(lead);
+    }
+
+    if (section.children && section.children.length) {
+      var list = document.createElement("ul");
+      list.className = "site-section-links";
+      section.children.forEach(function (child) {
+        var li = document.createElement("li");
+        li.appendChild(navMenuLink(child, "site-section-link"));
+        list.appendChild(li);
+      });
+      panel.appendChild(list);
+    }
+    grid.appendChild(panel);
+  });
+  container.appendChild(grid);
+}
+
 (function () {
   function init() {
     var session = typeof getSession === "function" ? getSession() : null;
     if (!session) return;
-
-    // character.html resolves to this session's own character when
-    // ?character= is omitted (see character-page.js), so this link only
-    // needs ?section=.
-    var links = [
-      { label: "Home",             href: "home.html" },
-      { label: "Character Home",   href: "player.html" },
-      { label: "Session Journals", href: "character.html?section=timeline" },
-      { label: "Known Recipes",    href: "world.html?table=recipes" },
-      { label: "Recipe Books",     href: "books.html" },
-      { label: "Item Catalog",     href: "world.html?table=items" },
-      { label: "Assets",           href: "assets.html" },
-      { label: "Locations",        href: "world.html?table=locations" }
-    ];
 
     var toggle = document.createElement("button");
     toggle.type = "button";
@@ -57,13 +175,19 @@
 
     var list = document.createElement("ul");
     list.className = "nav-menu-list";
-    links.forEach(function (link) {
+    SITE_NAV.forEach(function (section) {
       var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.href = link.href;
-      a.className = "nav-menu-link";
-      a.textContent = link.label;
-      li.appendChild(a);
+      li.appendChild(navMenuLink(section, "nav-menu-link"));
+      if (section.children && section.children.length) {
+        var sub = document.createElement("ul");
+        sub.className = "nav-menu-sublist";
+        section.children.forEach(function (child) {
+          var subLi = document.createElement("li");
+          subLi.appendChild(navMenuLink(child, "nav-menu-link nav-menu-link--sub"));
+          sub.appendChild(subLi);
+        });
+        li.appendChild(sub);
+      }
       list.appendChild(li);
     });
     panel.appendChild(list);

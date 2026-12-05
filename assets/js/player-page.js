@@ -3,9 +3,10 @@
  *
  * player.html is the logged-in character's own overview: a hero block with
  * their portrait and general information, followed by one section per
- * character.html section (items, correspondence, timeline, quests,
- * relationships, spellbook). Each section previews a random handful of that
- * sub-page's content — a different handful on every visit — with a button
+ * My Character page in the site's structure (see nav-menu.js's SITE_NAV):
+ * session journals, quests, relationships, items, recipes and spells.
+ * Correspondence is left to Assets. Each section previews a random handful
+ * of that sub-page's content — a different handful on every visit — with a button
  * opening the full sub-page.
  *
  * Depends on character-data.js (getCharacterProfile), character-page.js
@@ -42,7 +43,7 @@ async function initPlayerPage() {
 }
 
 function playerSectionKeys(isSpellcaster) {
-  const keys = ["timeline", "correspondence", "quests", "relationships", "items"];
+  const keys = ["timeline", "quests", "relationships", "items", "recipes"];
   if (isSpellcaster) keys.push("spellbook");
   return keys;
 }
@@ -52,6 +53,7 @@ function playerSectionHasContent(key, profile) {
   const rel = profile.relationships || {};
   switch (key) {
     case "items": return (profile.items || []).length > 0;
+    case "recipes": return (profile.recipes || []).length > 0;
     case "correspondence": return (profile.correspondence || []).length > 0;
     case "timeline": return (profile.timeline || []).length > 0;
     case "quests": return (profile.quests || []).length > 0;
@@ -187,6 +189,7 @@ function randomSubset(list, count, random) {
 
 const PLAYER_SECTION_PREVIEWS = {
   items: previewItems,
+  recipes: previewRecipes,
   correspondence: previewCorrespondence,
   timeline: previewTimeline,
   quests: previewQuests,
@@ -237,6 +240,15 @@ function buildItemCard(item) {
 
   card.appendChild(overlay);
   return card;
+}
+
+function previewRecipes(profile, preview) {
+  const grid = document.createElement("div");
+  grid.className = "card-grid";
+  randomSubset(profile.recipes || [], PLAYER_PAGE_PREVIEW_SIZE).forEach(function (recipe) {
+    grid.appendChild(recipeCard(recipe));
+  });
+  preview.appendChild(grid);
 }
 
 function previewCorrespondence(profile, preview) {

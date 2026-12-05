@@ -268,3 +268,34 @@ describe("character-data.js buildSpellbook", () => {
     expect(buildSpellbook({}, spells)).toEqual([]);
   });
 });
+
+describe("character-data.js extractKnownRecipes", () => {
+  const record = { id: "c1" };
+  const recipes = [
+    { id: "r1", name: "Recipe - Ale", craftingTier: "Novice" },
+    { id: "r2", name: "Recipe - Bread", craftingTier: "Novice" },
+  ];
+  const books = [
+    { id: "b1", name: "Brewer's Primer", recipes: [{ id: "r1", name: "Ale" }, { id: "r3", name: "Mead" }] },
+  ];
+
+  it("collects recipes owned directly and from owned recipe books", () => {
+    const edges = [
+      { subject: "c1", type: "owns", object: "r2" },
+      { subject: "c1", type: "owns", object: "b1" },
+    ];
+    expect(extractKnownRecipes(record, edges, recipes, books)).toEqual([
+      { id: "r3", name: "Mead", craftingTier: undefined, hasPage: false, books: [{ id: "b1", name: "Brewer's Primer" }] },
+      { id: "r1", name: "Recipe - Ale", craftingTier: "Novice", hasPage: true, books: [{ id: "b1", name: "Brewer's Primer" }] },
+      { id: "r2", name: "Recipe - Bread", craftingTier: "Novice", hasPage: true, books: [] },
+    ]);
+  });
+
+  it("ignores other characters' edges and non-owns edges", () => {
+    const edges = [
+      { subject: "c2", type: "owns", object: "r1" },
+      { subject: "c1", type: "partner", object: "r2" },
+    ];
+    expect(extractKnownRecipes(record, edges, recipes, books)).toEqual([]);
+  });
+});

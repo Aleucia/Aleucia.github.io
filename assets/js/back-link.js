@@ -18,12 +18,13 @@
 
 const BACK_LABELS = {
   "home.html": "Home",
-  "player.html": "Chronicle",
+  "player.html": "My Character",
   "character.html": "Character",
   "assets.html": "Assets",
   "books.html": "Recipe Books",
+  "equipment.html": "Equipment",
   "map.html": "Map",
-  "world.html": "World"
+  "world.html": "The World"
 };
 
 const BACK_TRAIL_KEY = "aleuciaBackTrail";
@@ -33,13 +34,13 @@ const BACK_TRAIL_MAX = 50;
 // list page of its own and is browsed from assets.html, so a trail that
 // recorded a bare list URL still gets a sensible label.
 const BACK_WORLD_LABELS = {
-  locations: "The World",
+  locations: "Locations",
   organisations: "Factions",
   npcs: "People",
-  quests: "Quest Log",
+  quests: "Quests",
   items: "Items",
   correspondence: "Correspondence",
-  recipes: "Known Recipes"
+  recipes: "Recipes"
 };
 
 function backEntryFor(url) {

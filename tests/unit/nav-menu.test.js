@@ -54,4 +54,48 @@ describe("nav-menu.js", () => {
     document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape" }));
     expect(document.body.classList.contains("nav-menu-open")).toBe(false);
   });
+
+  it("lists every top-level section with its pages nested beneath it", () => {
+    login("Aerin");
+    loadScript("assets/js/nav-menu.js");
+
+    const top = Array.from(document.querySelectorAll(".nav-menu-list > li > .nav-menu-link")).map((a) => a.textContent);
+    expect(top).toEqual(["Home", "My Character", "The World", "Equipment", "Assets"]);
+
+    const subOf = (label) => {
+      const li = Array.from(document.querySelectorAll(".nav-menu-list > li"))
+        .find((el) => el.querySelector(".nav-menu-link").textContent === label);
+      return Array.from(li.querySelectorAll(".nav-menu-link--sub")).map((a) => a.getAttribute("href"));
+    };
+    expect(subOf("My Character")).toEqual([
+      "character.html?section=timeline",
+      "character.html?section=quests",
+      "character.html?section=relationships",
+      "character.html?section=items",
+      "character.html?section=recipes",
+      "character.html?section=spellbook",
+    ]);
+    expect(subOf("The World")).toEqual([
+      "world.html?table=locations",
+      "world.html?table=organisations",
+      "world.html?table=npcs",
+      "world.html?table=quests",
+    ]);
+    expect(subOf("Equipment")).toEqual(["world.html?table=items", "world.html?table=recipes"]);
+    expect(subOf("Assets")).toEqual([]);
+  });
+
+  it("renders a hub page's cards and the home page's section panels", () => {
+    loadScript("assets/js/nav-menu.js");
+
+    const hub = document.createElement("div");
+    renderSiteHub("equipment", hub);
+    expect(Array.from(hub.querySelectorAll("a.card")).map((a) => a.getAttribute("href")))
+      .toEqual(["world.html?table=items", "world.html?table=recipes"]);
+
+    const home = document.createElement("div");
+    renderSiteSections(home);
+    expect(Array.from(home.querySelectorAll(".site-section-title")).map((a) => a.textContent))
+      .toEqual(["My Character", "The World", "Equipment", "Assets"]);
+  });
 });
