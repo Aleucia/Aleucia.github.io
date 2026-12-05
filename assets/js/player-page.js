@@ -270,15 +270,15 @@ function previewCorrespondence(profile, preview) {
   preview.appendChild(grid);
 }
 
-// A random pick of journal entries is still shown in chronological order —
-// a journal read out of order is harder to follow than a shorter one.
+// Unlike the other previews this isn't random: it shows the two most recent
+// sessions (profile.timeline is oldest first), still in chronological order.
 function previewTimeline(profile, preview) {
   if (!profile.timeline.length) {
     preview.appendChild(emptyState("Your chronicle has yet to be written — the tale continues at the table."));
     return;
   }
-  const indices = randomSubset(profile.timeline.map(function (_, i) { return i; }), 2)
-    .sort(function (a, b) { return a - b; });
+  const start = Math.max(profile.timeline.length - 2, 0);
+  const indices = profile.timeline.map(function (_, i) { return i; }).slice(start);
   const list = document.createElement("div");
   list.className = "timeline";
   indices.forEach(function (i) {
