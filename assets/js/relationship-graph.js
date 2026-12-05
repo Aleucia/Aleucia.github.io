@@ -9,13 +9,15 @@
  * this vault actually has, a full force-directed layout would be overkill —
  * simple even radial placement is enough.
  *
- * renderRelationshipGraph(container, entityId, entityName) does its own
- * fetching (relationships.json, relationship-types.json, the entity index)
- * and replaces the container's content — call it once per detail page with
- * an empty container element.
+ * renderRelationshipGraph(container, entityId, entityName, options) does its
+ * own fetching (relationships.json, relationship-types.json, the entity
+ * index) and replaces the container's content — call it once per detail page
+ * with an empty container element. options.tables, if given, keeps only the
+ * edges whose other end is a record in one of those tables (the character
+ * page uses it to show people and groups, not the items they own).
  */
 
-async function renderRelationshipGraph(container, entityId, entityName) {
+async function renderRelationshipGraph(container, entityId, entityName, options) {
   const [edges, typesFile, index] = await Promise.all([
     ContentStore.getTable("relationships"),
     ContentStore.getTable("relationshipTypes"),
@@ -27,7 +29,9 @@ async function renderRelationshipGraph(container, entityId, entityName) {
   }
 
   const relationshipTypes = typesFile.relationshipTypes || {};
-  const relevant = collectEdgesForEntity(entityId, edges, relationshipTypes);
+  const tables = options && options.tables;
+  const relevant = collectEdgesForEntity(entityId, edges, relationshipTypes)
+    .filter(function (item) { return !tables || isInTables(item.otherId, tables, index); });
 
   if (relevant.length === 0) {
     const p = document.createElement("p");
@@ -66,6 +70,11 @@ function collectEdgesForEntity(entityId, edges, relationshipTypes) {
         typeDef: relationshipTypes[edge.type] || {},
       };
     });
+}
+
+function isInTables(id, tables, index) {
+  const info = index && index.get(id);
+  return !!info && tables.indexOf(info.table) !== -1;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";

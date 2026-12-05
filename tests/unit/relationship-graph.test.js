@@ -58,3 +58,54 @@ describe("relationship-graph.js truncateLabel", () => {
     expect(truncateLabel(undefined)).toBe("");
   });
 });
+
+describe("relationship-graph.js renderRelationshipGraph table filter", () => {
+  const edges = [
+    { subject: "c1", type: "ally", object: "n1" },
+    { subject: "c1", type: "member", object: "o1" },
+    { subject: "c1", type: "owns", object: "i1" },
+    { subject: "c1", type: "owns", object: "letter1" },
+  ];
+  const typesFile = { relationshipTypes: { ally: { symmetric: true }, member: {}, owns: {} } };
+  const index = new Map([
+    ["c1", { name: "Aerin", table: "characters", image: "a.png" }],
+    ["n1", { name: "Tom", table: "npcs", image: "t.png" }],
+    ["o1", { name: "The Guild", table: "organisations", image: "g.png" }],
+    ["i1", { name: "Sword", table: "items", image: "s.png" }],
+  ]);
+
+  beforeEach(() => {
+    globalThis.ContentStore = {
+      getTable: (name) => Promise.resolve(name === "relationships" ? edges : typesFile),
+      getEntityIndex: () => Promise.resolve(index),
+      getEntityHref: (id) => ({ url: "#" + id, label: index.get(id).name }),
+      PLACEHOLDER_IMAGE: "placeholder.png",
+    };
+  });
+
+  const nodeLabels = (container) =>
+    [...container.querySelectorAll("text")].map((t) => t.textContent);
+
+  it("keeps only people and groups when limited to those tables", async () => {
+    const container = document.createElement("div");
+    await renderRelationshipGraph(container, "c1", "Aerin", { tables: ["characters", "npcs", "organisations"] });
+    const labels = nodeLabels(container).join(" ");
+    expect(labels).toContain("Tom");
+    expect(labels).toContain("The Guild");
+    expect(labels).not.toContain("Sword");
+    expect(labels).not.toContain("Unknown");
+  });
+
+  it("shows every edge with no table filter", async () => {
+    const container = document.createElement("div");
+    await renderRelationshipGraph(container, "c1", "Aerin");
+    expect(nodeLabels(container).join(" ")).toContain("Sword");
+  });
+
+  it("shows the empty state when only items are related", async () => {
+    edges.splice(0, 2);
+    const container = document.createElement("div");
+    await renderRelationshipGraph(container, "c1", "Aerin", { tables: ["characters", "npcs", "organisations"] });
+    expect(container.querySelector(".empty-state")).not.toBeNull();
+  });
+});
