@@ -149,6 +149,42 @@ function renderSiteSections(container) {
   container.appendChild(grid);
 }
 
+/**
+ * The SITE_NAV link the current page belongs to: same file, and every query
+ * parameter the link names has the same value here (extra parameters, such
+ * as a detail page's &id=, are ignored). The link naming the most parameters
+ * wins, so world.html?table=items&id=x is Equipment > Items, not the bare
+ * world.html of The World. Returns {section, link} or null.
+ */
+function currentSiteNavEntry(location) {
+  var loc = location || window.location;
+  var file = loc.pathname.split("/").pop() || "index.html";
+  var params = new URLSearchParams(loc.search);
+  var best = null;
+  var bestScore = -1;
+
+  function consider(section, link) {
+    var url = new URL(link.href, "https://example.invalid/");
+    if (url.pathname.split("/").pop() !== file) return;
+    var score = 0;
+    var matches = true;
+    url.searchParams.forEach(function (value, key) {
+      if (params.get(key) === value) score++;
+      else matches = false;
+    });
+    if (matches && score > bestScore) {
+      best = { section: section, link: link };
+      bestScore = score;
+    }
+  }
+
+  SITE_NAV.forEach(function (section) {
+    consider(section, section);
+    (section.children || []).forEach(function (child) { consider(section, child); });
+  });
+  return best;
+}
+
 (function () {
   function init() {
     var session = typeof getSession === "function" ? getSession() : null;
@@ -180,21 +216,56 @@ function renderSiteSections(container) {
     heading.textContent = session.username;
     panel.appendChild(heading);
 
+    // Each section's pages fold away under it. Only the section holding the
+    // current page starts open; the chevron beside a section opens or
+    // closes its pages without leaving the page.
+    var current = currentSiteNavEntry();
     var list = document.createElement("ul");
     list.className = "nav-menu-list";
     SITE_NAV.forEach(function (section) {
       var li = document.createElement("li");
-      li.appendChild(navMenuLink(section, "nav-menu-link"));
-      if (section.children && section.children.length) {
-        var sub = document.createElement("ul");
-        sub.className = "nav-menu-sublist";
-        section.children.forEach(function (child) {
-          var subLi = document.createElement("li");
-          subLi.appendChild(navMenuLink(child, "nav-menu-link nav-menu-link--sub"));
-          sub.appendChild(subLi);
-        });
-        li.appendChild(sub);
+      var link = navMenuLink(section, "nav-menu-link");
+      if (current && current.link === section) link.setAttribute("aria-current", "page");
+
+      if (!(section.children && section.children.length)) {
+        li.appendChild(link);
+        list.appendChild(li);
+        return;
       }
+
+      var row = document.createElement("div");
+      row.className = "nav-menu-row";
+      row.appendChild(link);
+
+      var sub = document.createElement("ul");
+      sub.className = "nav-menu-sublist";
+      sub.id = "nav-menu-sub-" + section.key;
+      section.children.forEach(function (child) {
+        var subLi = document.createElement("li");
+        var subLink = navMenuLink(child, "nav-menu-link nav-menu-link--sub");
+        if (current && current.link === child) subLink.setAttribute("aria-current", "page");
+        subLi.appendChild(subLink);
+        sub.appendChild(subLi);
+      });
+
+      var expanded = !!current && current.section === section;
+      sub.hidden = !expanded;
+
+      var expand = document.createElement("button");
+      expand.type = "button";
+      expand.className = "nav-menu-expand";
+      expand.setAttribute("aria-expanded", String(expanded));
+      expand.setAttribute("aria-controls", sub.id);
+      expand.setAttribute("aria-label", "Show " + section.label + " pages");
+      expand.addEventListener("click", function () {
+        var isOpen = expand.getAttribute("aria-expanded") === "true";
+        expand.setAttribute("aria-expanded", String(!isOpen));
+        sub.hidden = isOpen;
+      });
+      row.appendChild(expand);
+
+      li.appendChild(row);
+      li.appendChild(sub);
       list.appendChild(li);
     });
     panel.appendChild(list);
