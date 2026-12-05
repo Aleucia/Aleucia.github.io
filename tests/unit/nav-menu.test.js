@@ -59,7 +59,7 @@ describe("nav-menu.js", () => {
     login("Aerin");
     loadScript("assets/js/nav-menu.js");
 
-    const top = Array.from(document.querySelectorAll(".nav-menu-list > li > .nav-menu-link")).map((a) => a.textContent);
+    const top = Array.from(document.querySelectorAll(".nav-menu-list > li .nav-menu-link:not(.nav-menu-link--sub)")).map((a) => a.textContent);
     expect(top).toEqual(["Home", "My Character", "Session Journals", "The World", "Equipment", "Assets"]);
 
     const subOf = (label) => {
@@ -98,5 +98,52 @@ describe("nav-menu.js", () => {
     renderSiteSections(home);
     expect(Array.from(home.querySelectorAll(".site-section-title")).map((a) => a.textContent))
       .toEqual(["My Character", "Session Journals", "The World", "Equipment", "Assets"]);
+  });
+
+  it("starts every section's pages collapsed away from any section page", () => {
+    login("Aerin");
+    loadScript("assets/js/nav-menu.js");
+
+    const subs = [...document.querySelectorAll(".nav-menu-sublist")];
+    expect(subs.length).toBeGreaterThan(0);
+    expect(subs.every((ul) => ul.hidden)).toBe(true);
+    const buttons = [...document.querySelectorAll(".nav-menu-expand")];
+    expect(buttons.every((b) => b.getAttribute("aria-expanded") === "false")).toBe(true);
+  });
+
+  it("opens and closes a section's pages with its chevron", () => {
+    login("Aerin");
+    loadScript("assets/js/nav-menu.js");
+
+    const button = document.querySelector('.nav-menu-expand[aria-controls="nav-menu-sub-world"]');
+    const sub = document.getElementById("nav-menu-sub-world");
+    button.dispatchEvent(new window.Event("click", { bubbles: true }));
+    expect(sub.hidden).toBe(false);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    button.dispatchEvent(new window.Event("click", { bubbles: true }));
+    expect(sub.hidden).toBe(true);
+  });
+});
+
+describe("nav-menu.js currentSiteNavEntry", () => {
+  beforeEach(() => loadScript("assets/js/nav-menu.js"));
+  const at = (path, search = "") => currentSiteNavEntry({ pathname: "/" + path, search });
+
+  it("matches a character section page to My Character", () => {
+    const entry = at("character.html", "?section=recipes");
+    expect(entry.section.key).toBe("character");
+    expect(entry.link.label).toBe("Recipes");
+  });
+
+  it("prefers the most specific link, ignoring extra parameters", () => {
+    expect(at("world.html", "?table=items&id=x").section.key).toBe("equipment");
+    expect(at("world.html", "?table=npcs").section.key).toBe("world");
+    expect(at("world.html").link.label).toBe("The World");
+  });
+
+  it("matches top-level pages and returns null for pages outside the menu", () => {
+    expect(at("player.html").section.key).toBe("character");
+    expect(at("journals.html").section.key).toBe("journals");
+    expect(at("books.html")).toBeNull();
   });
 });

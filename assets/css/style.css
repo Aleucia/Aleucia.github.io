@@ -2061,6 +2061,54 @@ a.relationship-graph-node:hover circle {
   background: var(--gold-glow);
 }
 
+.nav-menu-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.nav-menu-row .nav-menu-link {
+  flex: 1;
+}
+
+.nav-menu-expand {
+  flex: 0 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-menu-expand::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transform: rotate(-45deg);
+  transition: transform 0.2s ease;
+}
+
+.nav-menu-expand[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+.nav-menu-expand:hover,
+.nav-menu-expand:focus-visible {
+  background: var(--gold-glow);
+}
+
+.nav-menu-link[aria-current="page"] {
+  color: var(--gold);
+  border-left-color: var(--gold);
+}
+
+.nav-menu-sublist[hidden] {
+  display: none;
+}
+
 .nav-menu-sublist {
   list-style: none;
   display: flex;
