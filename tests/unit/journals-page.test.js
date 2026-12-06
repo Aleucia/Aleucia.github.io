@@ -36,3 +36,28 @@ describe("journals-page.js initJournalsPage", () => {
     expect(document.querySelector(".empty-state")).not.toBeNull();
   });
 });
+
+describe("journals-page.js renderLatestJournals", () => {
+  it("shows the latest two played sessions, whoever attended, oldest first", async () => {
+    withTables({
+      characters: [{ id: "c1", name: "Aerin" }],
+      sessions: [
+        { id: "s3", name: "Session 3", attendees: [] },
+        { id: "s1", name: "Session 1", attendees: ["c1"] },
+        { id: "s4", name: "Session 4", status: "Planned" },
+        { id: "s2", name: "Session 2", attendees: ["someone-else"] },
+      ],
+    });
+    const box = document.createElement("div");
+    await renderLatestJournals(box, 2);
+    const headings = [...box.querySelectorAll(".timeline-entry-heading")].map((h) => h.textContent);
+    expect(headings).toEqual(["Session 2", "Session 3"]);
+  });
+
+  it("shows an empty state with no sessions", async () => {
+    withTables({});
+    const box = document.createElement("div");
+    await renderLatestJournals(box, 2);
+    expect(box.querySelector(".empty-state")).not.toBeNull();
+  });
+});

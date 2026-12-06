@@ -9,6 +9,32 @@
  * Depends on content-store.js, character-data.js (buildSessionJournal) and
  * character-page.js (timelineEntry, emptyState).
  */
+/**
+ * Home page preview of the Session Journals section: the latest `count`
+ * played sessions across the whole party (not just the viewer's), oldest of
+ * them first, the same way the My Character page previews a character's own.
+ */
+async function renderLatestJournals(container, count) {
+  const [sessions, characters] = await Promise.all([
+    ContentStore.getTable("sessions"),
+    ContentStore.getTable("characters"),
+  ]);
+  const namesById = {};
+  (characters || []).forEach(function (c) { namesById[c.id] = c.name; });
+
+  const entries = buildSessionJournal(sessions || [], namesById);
+  if (!entries.length) {
+    container.appendChild(emptyState("No sessions recorded yet — the tale continues at the table."));
+    return;
+  }
+  const list = document.createElement("div");
+  list.className = "timeline";
+  entries.slice(-(count || 2)).forEach(function (entry, i) {
+    list.appendChild(timelineEntry(entry, "home-" + i));
+  });
+  container.appendChild(list);
+}
+
 async function initJournalsPage() {
   const [sessions, characters] = await Promise.all([
     ContentStore.getTable("sessions"),

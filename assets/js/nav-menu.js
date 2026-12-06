@@ -68,6 +68,8 @@ var SITE_NAV = [
     key: "assets",
     label: "Assets",
     href: "assets.html",
+    // Reached from the side menu only; no section of its own on Home.
+    onHome: false,
     lead: "Maps, letters, quest posters, and other documents gathered across Aleucia."
   }
 ];
@@ -85,68 +87,140 @@ function navMenuLink(entry, className) {
 }
 
 /**
+ * A card grid with one card per page in `pages` (a SITE_NAV section's
+ * children): the page's name and its one-line description.
+ */
+function buildSiteCardGrid(pages) {
+  var grid = document.createElement("div");
+  grid.className = "card-grid";
+  (pages || []).forEach(function (page) {
+    var card = document.createElement("a");
+    card.className = "card";
+    card.href = page.href;
+    var title = document.createElement("p");
+    title.className = "card-title";
+    title.textContent = page.label;
+    var body = document.createElement("p");
+    body.className = "card-body";
+    body.textContent = page.lead || "";
+    card.appendChild(title);
+    card.appendChild(body);
+    grid.appendChild(card);
+  });
+  return grid;
+}
+
+/**
  * Fills `container` with one card per child page of the SITE_NAV section
  * `key` (a hub page: The World, Equipment).
  */
 function renderSiteHub(key, container) {
   var section = siteNavSection(key);
   if (!section || !container) return;
-  var grid = document.createElement("div");
-  grid.className = "card-grid";
-  (section.children || []).forEach(function (child) {
-    var card = document.createElement("a");
-    card.className = "card";
-    card.href = child.href;
-    var title = document.createElement("p");
-    title.className = "card-title";
-    title.textContent = child.label;
-    var body = document.createElement("p");
-    body.className = "card-body";
-    body.textContent = child.lead || "";
-    card.appendChild(title);
-    card.appendChild(body);
-    grid.appendChild(card);
-  });
-  container.appendChild(grid);
+  container.appendChild(buildSiteCardGrid(section.children));
+}
+
+var HOME_COLLAPSED_KEY = "aleuciaHomeCollapsed";
+
+function readHomeCollapsed() {
+  try {
+    var keys = JSON.parse(localStorage.getItem(HOME_COLLAPSED_KEY));
+    if (Array.isArray(keys)) return keys;
+  } catch (e) { /* storage unavailable or corrupt */ }
+  return [];
+}
+
+function writeHomeCollapsed(keys) {
+  try {
+    localStorage.setItem(HOME_COLLAPSED_KEY, JSON.stringify(keys));
+  } catch (e) { /* storage unavailable */ }
 }
 
 /**
- * Fills `container` (home.html) with one panel per top-level section other
- * than Home: the section's own link and description, then links to each of
- * its pages.
+ * Fills `container` (home.html) with one section per top-level SITE_NAV
+ * entry other than Home, laid out like the player page's sections: a
+ * heading that opens the section's own page, its description, then a card
+ * for each of its pages (or, for a section with no pages, a button to open
+ * it). A chevron beside the heading folds the section away; which sections
+ * are folded is remembered in the browser. A section marked onHome: false
+ * is left off.
+ *
+ * `previews` maps a section key to a function(body) that fills that
+ * section with a preview of its page instead of cards (the latest session
+ * journals); the "Open …" button follows it.
  */
-function renderSiteSections(container) {
+function renderSiteSections(container, previews) {
   if (!container) return;
-  var grid = document.createElement("div");
-  grid.className = "site-section-grid";
-  SITE_NAV.forEach(function (section) {
-    if (section.key === "home") return;
-    var panel = document.createElement("section");
-    panel.className = "site-section";
+  var collapsed = readHomeCollapsed();
 
-    var title = navMenuLink(section, "site-section-title");
-    panel.appendChild(title);
+  SITE_NAV.forEach(function (section) {
+    if (section.key === "home" || section.onHome === false) return;
+
+    var el = document.createElement("section");
+    el.className = "player-section home-section";
+    el.id = "home-section-" + section.key;
+
+    var header = document.createElement("div");
+    header.className = "home-section-header";
+
+    var heading = document.createElement("h2");
+    heading.className = "player-section-title home-section-title";
+    heading.appendChild(navMenuLink(section, "home-section-link"));
+    header.appendChild(heading);
+
+    var body = document.createElement("div");
+    body.className = "home-section-body";
+    body.id = "home-section-body-" + section.key;
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "home-section-toggle";
+    toggle.setAttribute("aria-controls", body.id);
+    toggle.setAttribute("aria-label", "Show or hide " + section.label);
+    header.appendChild(toggle);
+    el.appendChild(header);
 
     if (section.lead) {
       var lead = document.createElement("p");
-      lead.className = "site-section-lead";
+      lead.className = "player-section-lead";
       lead.textContent = section.lead;
-      panel.appendChild(lead);
+      el.appendChild(lead);
+    }
+
+    var preview = previews && previews[section.key];
+    if (preview) {
+      var previewBox = document.createElement("div");
+      previewBox.className = "player-section-preview";
+      body.appendChild(previewBox);
+      preview(previewBox);
     }
 
     if (section.children && section.children.length) {
-      var list = document.createElement("ul");
-      list.className = "site-section-links";
-      section.children.forEach(function (child) {
-        var li = document.createElement("li");
-        li.appendChild(navMenuLink(child, "site-section-link"));
-        list.appendChild(li);
-      });
-      panel.appendChild(list);
+      body.appendChild(buildSiteCardGrid(section.children));
+    } else {
+      var open = navMenuLink(section, "player-section-btn");
+      open.textContent = "Open " + section.label + " \u2192";
+      body.appendChild(open);
     }
-    grid.appendChild(panel);
+    el.appendChild(body);
+
+    function setExpanded(expanded) {
+      toggle.setAttribute("aria-expanded", String(expanded));
+      body.hidden = !expanded;
+      el.classList.toggle("home-section--collapsed", !expanded);
+    }
+    setExpanded(collapsed.indexOf(section.key) === -1);
+
+    toggle.addEventListener("click", function () {
+      var expand = toggle.getAttribute("aria-expanded") !== "true";
+      setExpanded(expand);
+      var keys = readHomeCollapsed().filter(function (k) { return k !== section.key; });
+      if (!expand) keys.push(section.key);
+      writeHomeCollapsed(keys);
+    });
+
+    container.appendChild(el);
   });
-  container.appendChild(grid);
 }
 
 /**
