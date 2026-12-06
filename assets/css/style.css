@@ -1238,6 +1238,14 @@ a.tag:hover {
   color: var(--seal);
 }
 
+/* A failed objective: crossed box, struck-through and faded. */
+.quest-step--failed .quest-step__text {
+  text-decoration: line-through;
+  text-decoration-color: var(--seal);
+  text-decoration-thickness: 2px;
+  opacity: 0.7;
+}
+
 
 
 /* Clues read as notes scrawled on the poster in the reader's own hand. */

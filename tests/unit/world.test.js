@@ -103,8 +103,8 @@ describe("world.js parseQuestBody", () => {
     expect(parsed.prose).toEqual(["Escort the caravan east. Bandits lurk."]);
     expect(parsed.notes).toEqual([["Difficulty", "Easy (Rank 1)"], ["Reward", "50 gp"]]);
     expect(parsed.steps).toEqual([
-      { text: "Meet the merchant", done: true },
-      { text: "Reach Millhaven", done: false }
+      { text: "Meet the merchant", done: true, failed: false },
+      { text: "Reach Millhaven", done: false, failed: false }
     ]);
   });
 
@@ -119,14 +119,40 @@ describe("world.js parseQuestBody", () => {
     );
     expect(parsed.prose).toEqual(["Find the hideout."]);
     expect(parsed.steps).toEqual([
-      { text: "Meet Aldric", done: true },
-      { text: "Find the hideout", done: false }
+      { text: "Meet Aldric", done: true, failed: false },
+      { text: "Find the hideout", done: false, failed: false }
     ]);
     expect(parsed.clues).toEqual([
       { text: "Cart tracks lead east", found: true },
       { text: "The captain wears a red sash", found: false },
       { text: "A scout spoke of the Narrows", found: true }
     ]);
+  });
+});
+
+describe("world.js failed objectives", () => {
+  it("reads \"- [-]\" objectives as failed and keeps \"- [-]\" clues hidden", () => {
+    const parsed = parseQuestBody("- [x] Meet Aldric\n- [-] Save the caravan\n- [ ] Reach Millhaven\n\nClues\n- [-] A false lead", "x");
+    expect(parsed.steps).toEqual([
+      { text: "Meet Aldric", done: true, failed: false },
+      { text: "Save the caravan", done: false, failed: true },
+      { text: "Reach Millhaven", done: false, failed: false }
+    ]);
+    expect(parsed.clues).toEqual([{ text: "A false lead", found: false }]);
+  });
+
+  it("shows failed objectives crossed out alongside completed ones, in order", () => {
+    const poster = questPoster({
+      id: "qf", name: "Safe Passage", status: "In Progress",
+      body: "- [x] Meet the merchant\n- [-] Protect the cargo\n- [ ] Reach Millhaven"
+    }, new Map());
+    const items = Array.from(poster.querySelectorAll(".quest-step"));
+    expect(items.map((li) => li.className)).toEqual(["quest-step quest-step--done", "quest-step quest-step--failed"]);
+    expect(items[1].querySelector(".quest-step__box").textContent).toBe("✗");
+    expect(items[1].querySelector(".visually-hidden").textContent).toBe("Failed: ");
+    expect(items[1].querySelector(".quest-step__text").textContent).toBe("Protect the cargo");
+    expect(poster.querySelector(".quest-poster__steps .quest-poster__label").textContent).toBe("Objectives");
+    expect(poster.textContent).not.toContain("Reach Millhaven");
   });
 });
 

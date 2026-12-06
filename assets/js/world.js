@@ -869,7 +869,7 @@ function renderNpcFields(record, index, body) {
 // the objectives, clues, prose and the "Difficulty:"-style notes are parsed out of
 // its body, which is only the note's player-facing Quest Info section.
 
-const QUEST_STEP_RE = /^[-*+]\s+\[([ xX])\]\s+(.+)$/;
+const QUEST_STEP_RE = /^[-*+]\s+\[([ xX-])\]\s+(.+)$/;
 const QUEST_NOTE_RE = /^([A-Z][A-Za-z ]{1,30}):\s+(.+)$/;
 
 // Turns the exported body into { prose, notes, steps, clues }. The section's
@@ -881,6 +881,9 @@ const QUEST_NOTE_RE = /^([A-Z][A-Za-z ]{1,30}):\s+(.+)$/;
 // flattens them to plain "Objectives" / "Clues" lines, which switch what the
 // list items below them are. Under Clues, "- [x]" and plain "- " bullets are
 // clues the party has found and "- [ ]" ones are not found yet.
+//
+// An objective is open ("- [ ]"), done ("- [x]") or failed ("- [-]"). A "- [-]"
+// clue has no sensible meaning, so it stays hidden like an unfound one.
 const QUEST_BULLET_RE = /^[-*+]\s+(.+)$/;
 const QUEST_OBJECTIVES_LABEL_RE = /^(objectives?|steps|quest steps)$/i;
 const QUEST_CLUES_LABEL_RE = /^clues?$/i;
@@ -906,11 +909,11 @@ function parseQuestBody(body, name) {
       flush();
       inClues = QUEST_CLUES_LABEL_RE.test(line);
     } else if (inClues) {
-      if (step) result.clues.push({ text: step[2].trim(), found: step[1] !== " " });
+      if (step) result.clues.push({ text: step[2].trim(), found: /[xX]/.test(step[1]) });
       else result.clues.push({ text: (bullet ? bullet[1] : line).trim(), found: true });
     } else if (step) {
       flush();
-      result.steps.push({ text: step[2].trim(), done: step[1] !== " " });
+      result.steps.push({ text: step[2].trim(), done: /[xX]/.test(step[1]), failed: step[1] === "-" });
     } else if (note) {
       flush();
       result.notes.push([note[1].trim(), note[2].trim()]);
@@ -1354,32 +1357,41 @@ function addPosterDetail(list, label, id, fallback, index) {
   list.appendChild(dd);
 }
 
-// Only the steps the party has already done are shown. Upcoming steps (and
-// how many there are) would spoil what's ahead, so they never reach the page.
+// Only the steps the party has already resolved (done or failed) are shown, in
+// the note's order. Upcoming steps (and how many there are) would spoil what's
+// ahead, so they never reach the page. Failed ones get a cross and are struck
+// through; the heading reads plain "Objectives" once any has failed.
 function questSteps(steps) {
-  const done = steps.filter(function (s) { return s.done; });
+  const done = steps.filter(function (s) { return s.done || s.failed; });
   if (!done.length) return null;
+  const anyFailed = done.some(function (s) { return s.failed; });
 
   const wrap = document.createElement("section");
   wrap.className = "quest-poster__steps";
 
   const heading = document.createElement("p");
   heading.className = "quest-poster__label";
-  heading.textContent = "Completed Objectives";
+  heading.textContent = anyFailed ? "Objectives" : "Completed Objectives";
   wrap.appendChild(heading);
 
   const list = document.createElement("ol");
   done.forEach(function (step) {
     const li = document.createElement("li");
-    li.className = "quest-step quest-step--done";
+    li.className = "quest-step " + (step.failed ? "quest-step--failed" : "quest-step--done");
     const box = document.createElement("span");
     box.className = "quest-step__box";
     box.setAttribute("aria-hidden", "true");
-    box.textContent = "✓";
+    box.textContent = step.failed ? "✗" : "✓";
+    li.appendChild(box);
+    if (step.failed) {
+      const sr = document.createElement("span");
+      sr.className = "visually-hidden";
+      sr.textContent = "Failed: ";
+      li.appendChild(sr);
+    }
     const text = document.createElement("span");
     text.className = "quest-step__text";
     text.textContent = step.text;
-    li.appendChild(box);
     li.appendChild(text);
     list.appendChild(li);
   });
