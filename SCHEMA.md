@@ -147,8 +147,10 @@ data shaped for a different schema version.
   was looked up under a `status` key the quest template doesn't have). All of them are
   plain frontmatter or `excludeSections` body fields, so Obsidian Cast 1.5.0+ exports them
   without a plugin change. `body` keeps only the player-facing `# Quest Info` section; the
-  steps are its `- [ ]` / `- [x]` task list (only the ticked `- [x]` steps are shown, as Completed
-  Objectives; upcoming steps would be spoilers). A `## Clues` subheading in Quest Info works
+  steps are its `- [ ]` / `- [x]` / `- [-]` task list (only resolved steps are shown: ticked `- [x]`
+  ones as Completed Objectives, and failed `- [-]` ones with a cross, struck through, in note
+  order, the heading becoming plain Objectives once any has failed; upcoming `- [ ]` steps would
+  be spoilers). A `## Clues` subheading in Quest Info works
   the same way: `- [x]` or plain `- ` clues are found and shown under Clues, `- [ ]` ones stay
   hidden, and `Difficulty:`-style lines become extra
   poster details. `contact` and `location` are the note's own text, because most quest
