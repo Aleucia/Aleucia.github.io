@@ -97,7 +97,7 @@ describe("nav-menu.js", () => {
     const home = document.createElement("div");
     renderSiteSections(home);
     expect(Array.from(home.querySelectorAll(".home-section-link")).map((a) => a.textContent))
-      .toEqual(["My Character", "Session Journals", "The World", "Equipment", "Assets"]);
+      .toEqual(["My Character", "Session Journals", "The World", "Equipment"]);
   });
 
   it("starts every section's pages collapsed away from any section page", () => {
@@ -173,9 +173,28 @@ describe("nav-menu.js home page sections", () => {
   });
 
   it("gives a section with no pages a button to open it", () => {
-    const assets = render().querySelector("#home-section-assets");
-    expect(assets.querySelector("a.card")).toBeNull();
-    expect(assets.querySelector(".player-section-btn").getAttribute("href")).toBe("assets.html");
+    const journals = render().querySelector("#home-section-journals");
+    expect(journals.querySelector("a.card")).toBeNull();
+    expect(journals.querySelector(".player-section-btn").getAttribute("href")).toBe("journals.html");
+  });
+
+  it("leaves Assets off the home page but keeps it in the side menu", () => {
+    expect(render().querySelector("#home-section-assets")).toBeNull();
+    expect(SITE_NAV.some((s) => s.href === "assets.html")).toBe(true);
+  });
+
+  it("puts a section's preview before its open button", () => {
+    const home = document.createElement("div");
+    renderSiteSections(home, {
+      journals: (body) => {
+        const p = document.createElement("p");
+        p.className = "fake-preview";
+        body.appendChild(p);
+      },
+    });
+    const body = home.querySelector("#home-section-body-journals");
+    expect(body.firstElementChild.querySelector(".fake-preview")).not.toBeNull();
+    expect(body.lastElementChild.classList.contains("player-section-btn")).toBe(true);
   });
 
   it("starts expanded, folds away with the chevron, and remembers it", () => {

@@ -68,6 +68,8 @@ var SITE_NAV = [
     key: "assets",
     label: "Assets",
     href: "assets.html",
+    // Reached from the side menu only; no section of its own on Home.
+    onHome: false,
     lead: "Maps, letters, quest posters, and other documents gathered across Aleucia."
   }
 ];
@@ -140,14 +142,19 @@ function writeHomeCollapsed(keys) {
  * heading that opens the section's own page, its description, then a card
  * for each of its pages (or, for a section with no pages, a button to open
  * it). A chevron beside the heading folds the section away; which sections
- * are folded is remembered in the browser.
+ * are folded is remembered in the browser. A section marked onHome: false
+ * is left off.
+ *
+ * `previews` maps a section key to a function(body) that fills that
+ * section with a preview of its page instead of cards (the latest session
+ * journals); the "Open …" button follows it.
  */
-function renderSiteSections(container) {
+function renderSiteSections(container, previews) {
   if (!container) return;
   var collapsed = readHomeCollapsed();
 
   SITE_NAV.forEach(function (section) {
-    if (section.key === "home") return;
+    if (section.key === "home" || section.onHome === false) return;
 
     var el = document.createElement("section");
     el.className = "player-section home-section";
@@ -178,6 +185,14 @@ function renderSiteSections(container) {
       lead.className = "player-section-lead";
       lead.textContent = section.lead;
       el.appendChild(lead);
+    }
+
+    var preview = previews && previews[section.key];
+    if (preview) {
+      var previewBox = document.createElement("div");
+      previewBox.className = "player-section-preview";
+      body.appendChild(previewBox);
+      preview(previewBox);
     }
 
     if (section.children && section.children.length) {

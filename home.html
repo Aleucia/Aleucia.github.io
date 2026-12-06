@@ -44,7 +44,11 @@
   </div>
 
   <script src="assets/js/auth.js"></script>
-  <script src="assets/js/nav-menu.js?v=10"></script>
+  <script src="assets/js/nav-menu.js?v=11"></script>
+  <script src="assets/js/content-store.js"></script>
+  <script src="assets/js/character-data.js?v=8"></script>
+  <script src="assets/js/character-page.js?v=10"></script>
+  <script src="assets/js/journals-page.js?v=9"></script>
   <script>
     // Populate the session user display
     (function () {
@@ -61,7 +65,11 @@
 
     // Guarded so a stale cached nav-menu.js can't stop the greeting above.
     if (typeof renderSiteSections === "function") {
-      renderSiteSections(document.getElementById("siteSections"));
+      renderSiteSections(document.getElementById("siteSections"), {
+        journals: function (body) {
+          if (typeof renderLatestJournals === "function") renderLatestJournals(body, 2);
+        }
+      });
     }
   </script>
 
