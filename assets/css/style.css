@@ -2123,69 +2123,83 @@ a.relationship-graph-node:hover circle {
   color: var(--text-muted);
 }
 
-/* ---- Home page: one panel per top-level section (see nav-menu.js's
-   renderSiteSections), the section's own link then its pages ---- */
-.site-section-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+/* ---- Home page: one section per top-level menu entry (see nav-menu.js's
+   renderSiteSections), built on the player page's .player-section look:
+   a heading that opens the section, a chevron that folds it away, then a
+   card per page inside it ---- */
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.site-section {
-  background: var(--panel-bg);
+.home-section-title {
+  margin-bottom: 0;
+}
+
+.home-section-link {
+  color: inherit;
+  text-decoration: none;
+  transition: text-shadow 0.2s;
+}
+
+.home-section-link:hover,
+.home-section-link:focus-visible {
+  text-shadow: 0 0 12px var(--gold-glow);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-section-toggle {
+  flex: 0 0 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
   border: 1px solid var(--gold-dim);
   border-radius: 4px;
-  padding: 22px 22px 18px;
-  display: flex;
-  flex-direction: column;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.site-section-title {
-  font-family: 'Cinzel', serif;
-  font-size: 1.15rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--gold);
-  text-decoration: none;
+.home-section-toggle::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s ease;
 }
 
-.site-section-title:hover {
-  text-shadow: 0 0 12px var(--gold-glow);
+.home-section-toggle[aria-expanded="false"]::before {
+  transform: rotate(-45deg);
 }
 
-.site-section-lead {
-  margin-top: 8px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  line-height: 1.5;
+.home-section-toggle:hover,
+.home-section-toggle:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
 }
 
-.site-section-links {
-  list-style: none;
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid var(--gold-dim);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
+.home-section .player-section-lead {
+  margin-top: 4px;
 }
 
-.site-section-link {
-  display: block;
-  padding: 5px 0 5px 10px;
-  color: var(--text-light);
-  font-family: 'Cinzel', serif;
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  border-left: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+.home-section--collapsed {
+  padding-bottom: 12px;
 }
 
-.site-section-link:hover {
-  color: var(--gold);
-  border-left-color: var(--gold);
+.home-section-body[hidden] {
+  display: none;
 }
+
+.home-section-body .card-grid {
+  margin-top: 0;
+}
+
 
 body.nav-menu-open .nav-menu-overlay {
   opacity: 1;

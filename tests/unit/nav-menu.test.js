@@ -96,7 +96,7 @@ describe("nav-menu.js", () => {
 
     const home = document.createElement("div");
     renderSiteSections(home);
-    expect(Array.from(home.querySelectorAll(".site-section-title")).map((a) => a.textContent))
+    expect(Array.from(home.querySelectorAll(".home-section-link")).map((a) => a.textContent))
       .toEqual(["My Character", "Session Journals", "The World", "Equipment", "Assets"]);
   });
 
@@ -145,5 +145,56 @@ describe("nav-menu.js currentSiteNavEntry", () => {
     expect(at("player.html").section.key).toBe("character");
     expect(at("journals.html").section.key).toBe("journals");
     expect(at("books.html")).toBeNull();
+  });
+});
+
+describe("nav-menu.js home page sections", () => {
+  beforeEach(() => {
+    localStorage.clear();
+    loadScript("assets/js/nav-menu.js");
+  });
+
+  const render = () => {
+    const home = document.createElement("div");
+    renderSiteSections(home);
+    return home;
+  };
+
+  it("gives each level 1 section a heading link to its page and a card per level 2 page", () => {
+    const home = render();
+    const world = home.querySelector("#home-section-world");
+    expect(world.querySelector(".home-section-link").getAttribute("href")).toBe("world.html");
+    expect([...world.querySelectorAll("a.card")].map((a) => a.getAttribute("href"))).toEqual([
+      "world.html?table=locations",
+      "world.html?table=organisations",
+      "world.html?table=npcs",
+      "world.html?table=quests",
+    ]);
+  });
+
+  it("gives a section with no pages a button to open it", () => {
+    const assets = render().querySelector("#home-section-assets");
+    expect(assets.querySelector("a.card")).toBeNull();
+    expect(assets.querySelector(".player-section-btn").getAttribute("href")).toBe("assets.html");
+  });
+
+  it("starts expanded, folds away with the chevron, and remembers it", () => {
+    let home = render();
+    const toggle = home.querySelector('#home-section-equipment .home-section-toggle');
+    const body = home.querySelector("#home-section-body-equipment");
+    expect(body.hidden).toBe(false);
+    expect(toggle.getAttribute("aria-expanded")).toBe("true");
+
+    toggle.dispatchEvent(new window.Event("click", { bubbles: true }));
+    expect(body.hidden).toBe(true);
+    expect(toggle.getAttribute("aria-expanded")).toBe("false");
+
+    home = render();
+    expect(home.querySelector("#home-section-body-equipment").hidden).toBe(true);
+    expect(home.querySelector("#home-section-body-world").hidden).toBe(false);
+
+    home.querySelector('#home-section-equipment .home-section-toggle')
+      .dispatchEvent(new window.Event("click", { bubbles: true }));
+    expect(render().querySelector("#home-section-body-equipment").hidden).toBe(false);
   });
 });
