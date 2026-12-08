@@ -629,6 +629,148 @@ button.timeline-entry-toggle:focus-visible {
   color: var(--gold-dim);
 }
 
+/* A session's in-game and real-world dates, on the timeline and its page. */
+.session-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.timeline-entry-dates {
+  margin: -2px 0 6px;
+}
+
+.session-date-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
+.timeline-entry-xp {
+  margin-top: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.timeline-entry-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  background: var(--panel-bg-2);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.timeline-entry-link::after {
+  content: " \2192";
+}
+
+.timeline-entry-link:hover,
+.timeline-entry-link:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+}
+
+/* session.html: one session's full account. */
+.session-account {
+  background: var(--panel-bg);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  padding: 24px 28px;
+}
+
+.session-account-summary {
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.session-account-attendees {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-dim);
+}
+
+.session-account-xp {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.session-account-body {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(200, 168, 75, 0.2);
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-light);
+  white-space: pre-wrap;
+}
+
+.session-account-body {
+  white-space: normal;
+}
+
+.session-account-body p {
+  margin: 0 0 12px;
+}
+
+.session-account-heading {
+  font-family: 'Cinzel', serif;
+  font-weight: normal;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin: 22px 0 8px;
+}
+
+.session-account-body > .session-account-heading:first-child {
+  margin-top: 0;
+}
+
+h2.session-account-heading { font-size: 1.15rem; }
+h3.session-account-heading { font-size: 1rem; }
+h4.session-account-heading { font-size: 0.9rem; color: var(--text-light); }
+
+.session-account-list {
+  margin: 0 0 12px 1.3em;
+  padding: 0;
+}
+
+.session-account-list .session-account-list {
+  margin: 4px 0 4px 1.3em;
+  list-style-type: circle;
+}
+
+.session-account-list li {
+  margin-bottom: 6px;
+}
+
+.session-account-list li::marker {
+  color: var(--gold-dim);
+}
+
+.session-account .xp-ledger {
+  margin-top: 28px;
+}
+
 .timeline-entry-chevron {
   position: absolute;
   right: 16px;
@@ -671,6 +813,79 @@ button.timeline-entry-toggle:focus-visible {
   font-family: 'IM Fell English', 'Georgia', serif;
   line-height: 1.7;
   white-space: pre-wrap;
+}
+
+/* A session's "XP awarded" ledger, under the write-up in an expanded entry
+   (see xpTable() in character-page.js). */
+.xp-ledger {
+  margin-top: 18px;
+}
+
+.xp-ledger-title {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.xp-ledger-scroll {
+  overflow-x: auto;
+}
+
+.xp-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-table th,
+.xp-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(200, 168, 75, 0.18);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.xp-table thead th {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  vertical-align: bottom;
+}
+
+.xp-table .xp-table-label {
+  text-align: left;
+  font-weight: normal;
+  white-space: normal;
+  min-width: 10em;
+}
+
+.xp-table tbody tr:hover {
+  background: var(--gold-glow);
+}
+
+.xp-table tfoot th,
+.xp-table tfoot td {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  border-top: 1px solid var(--gold-dim);
+  border-bottom: none;
+}
+
+.xp-table .xp-table-own {
+  background: rgba(200, 168, 75, 0.1);
+}
+
+.xp-table thead .xp-table-own,
+.xp-table tfoot .xp-table-own {
+  color: #f0d98a;
 }
 
 .tag-list {

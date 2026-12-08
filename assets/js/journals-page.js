@@ -3,7 +3,8 @@
  *
  * journals.html: every session that has been played (Planned sessions are
  * the GM's prep and stay hidden), oldest first, each listing the characters
- * who were present. A character's own Session Journals page
+ * who were present, the logged-in character's XP for it, and a button to the
+ * session's full account (session.html, see session-page.js). A character's own Session Journals page
  * (character.html?section=timeline) shows only the sessions they attended.
  *
  * Depends on content-store.js, character-data.js (buildSessionJournal) and

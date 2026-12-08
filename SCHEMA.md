@@ -126,6 +126,27 @@ data shaped for a different schema version.
   are hidden. See `buildTimeline()` in `assets/js/character-data.js`. The
   `excludeSections` key needs Obsidian Cast 1.5.0, so `compat.minPluginVersion` is 1.5.0.
   An older plugin would export the whole note, GM sections included.
+  Schema 1.13.0 added `xp`: the note's `XP awarded` ledger, which `body` leaves out, as
+  `{ columns, rows }` (a field of type `table` reading its `sections`; needs Obsidian Cast
+  1.10.0, and an older plugin simply omits it, so `minPluginVersion` stays 1.5.0).
+  A timeline entry shows only the session's summary, who was there and the logged-in
+  character's XP for it (`sessionXpFor()` in `assets/js/character-data.js`), with a
+  "Read the full account" button to `session.html?id=<session id>`, which shows the whole
+  `body` and the ledger as a table, the `TOTAL` row set apart and the logged-in
+  character's column highlighted (`assets/js/session-page.js`, `xpTable()` in
+  `assets/js/character-page.js`).
+  Schema 1.14.0 added `gameDate` / `gameDateEnd`, the in-game dates from Fantasy
+  Calendar's `fc-date` / `fc-end` keys, kept as the vault writes them (`3433-05-14`),
+  since the vault holds no calendar definition to name its months by. The timeline and
+  session page show "In game" (a range when the end differs) beside "Played", the
+  real-world `date` (see `sessionDates()` in `assets/js/character-data.js`). Reading a
+  hyphenated frontmatter key needs Obsidian Cast 1.10.0; an older one omits both.
+  Schema 1.15.0 sets `keepStructure` on `sessions.body`, so the write-up keeps its
+  `#` heading lines, its bullets' nesting and its soft-wrapped bullets as one line
+  (the Session 12 layout: `# Events` over `### scene` headings and nested bullets).
+  `session.html` renders them as headings and nested lists (`accountBody()` in
+  `assets/js/session-page.js`); a body from an older plugin, with headings
+  flattened to plain lines, still shows, as paragraphs.
   The Quest Log is covered by `quests` via `connectedQuests` once that frontmatter field
   is actually populated in the vault.
 - Quest cards on the Quest Log (`world.html?table=quests`) use the `quests` table's `image`

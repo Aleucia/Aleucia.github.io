@@ -199,12 +199,20 @@ describe("character-data.js buildSessionJournal", () => {
     ]);
   });
 
-  it("maps a session into the heading/summary/details shape the timeline renders", () => {
+  it("maps a session into a heading, its summary and a link to its full account", () => {
     const sessions = [
-      { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", summary: "Short.", body: "Long\nwrite-up." },
+      { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", gameDate: "3433-05-14", gameDateEnd: "3433-05-14", summary: "Short.", body: "Long\nwrite-up." },
     ];
     expect(buildSessionJournal(sessions)).toEqual([
-      { heading: "Session 1 - The forgotten Isles · 2026-09-20", summary: "Short.", details: "Long\nwrite-up." },
+      {
+        heading: "Session 1 - The forgotten Isles",
+        summary: "Short.",
+        href: "session.html?id=s1",
+        dates: [
+          { label: "In game", value: "3433-05-14" },
+          { label: "Played", value: "2026-09-20" },
+        ],
+      },
     ]);
   });
 
@@ -230,9 +238,14 @@ describe("character-data.js buildSessionJournal", () => {
       {
         heading: "Session 7 - Aerins story",
         summary: "The party wakes in the tavern and heads to the adventurers guild.",
-        details: "Session Overview\n- The party wakes in the tavern and heads to the adventurers guild.",
+        href: "session.html?id=s7",
       },
     ]);
+  });
+
+  it("skips heading lines when taking a summary from the write-up", () => {
+    const sessions = [{ id: "s1", name: "Session 1", body: "# Recap / session intro: the longest heading of them all\n- The party wakes in the tavern and heads out." }];
+    expect(buildSessionJournal(sessions)[0].summary).toBe("The party wakes in the tavern and heads out.");
   });
 
   it("truncates a summary taken from a long write-up", () => {
@@ -311,5 +324,79 @@ describe("character-data.js extractKnownRecipes", () => {
       { subject: "c1", type: "partner", object: "r2" },
     ];
     expect(extractKnownRecipes(record, edges, recipes, books)).toEqual([]);
+  });
+});
+
+describe("character-data.js session XP ledgers", () => {
+  const xp = {
+    columns: ["Encounter", "encounter xp", "Jeff", "Petra"],
+    rows: [
+      ["Ruins", "600", "100", "200"],
+      ["TOTAL", "", "100", "200"],
+    ],
+  };
+
+  it("passes a session's xp table through to its journal entry", () => {
+    const [entry] = buildSessionJournal([{ id: "s1", name: "Session 1", summary: "Short.", xp }]);
+    expect(entry.xp).toEqual(xp);
+  });
+
+  it("ignores an xp value that isn't a { columns, rows } table", () => {
+    const [a, b] = buildSessionJournal([
+      { id: "s1", name: "Session 1", xp: "Ruins 600" },
+      { id: "s2", name: "Session 2", xp: { columns: ["Encounter"], rows: [] } },
+    ]);
+    expect(a.xp).toBeUndefined();
+    expect(b.xp).toBeUndefined();
+  });
+
+  it("encodes the session id in the full-account link", () => {
+    const [entry] = buildSessionJournal([{ id: "1-session-journals/session-1-the-forgotten-isles", name: "Session 1" }]);
+    expect(entry.href).toBe("session.html?id=1-session-journals%2Fsession-1-the-forgotten-isles");
+  });
+});
+
+describe("character-data.js sessionXpFor", () => {
+  const xp = {
+    columns: ["Encounter", "encounter xp", "Jeff", "Petra", "Yat"],
+    rows: [
+      ["Ruins", "600", "100", "200", "-"],
+      ["Shipwreck", "300", "60", "", "1,200"],
+      ["TOTAL", "", "2750", "", ""],
+    ],
+  };
+
+  it("reads the character's figure from the TOTAL row, as the GM wrote it", () => {
+    expect(sessionXpFor(xp, "Jeff")).toBe(2750);
+    expect(sessionXpFor(xp, "jeff")).toBe(2750);
+  });
+
+  it("sums the encounter rows when the TOTAL cell is blank", () => {
+    expect(sessionXpFor(xp, "Petra")).toBe(200);
+    expect(sessionXpFor(xp, "Yat")).toBe(1200);
+  });
+
+  it("gives undefined for a character with no column, or no ledger", () => {
+    expect(sessionXpFor(xp, "Aerin")).toBeUndefined();
+    expect(sessionXpFor(xp, "Encounter")).toBeUndefined();
+    expect(sessionXpFor(undefined, "Jeff")).toBeUndefined();
+    expect(sessionXpFor(xp, undefined)).toBeUndefined();
+  });
+});
+
+describe("character-data.js sessionDates", () => {
+  it("shows an in-game range when the session's events span several days", () => {
+    expect(sessionDates({ gameDate: "3433-05-15", gameDateEnd: "3433-05-26", date: "2025-10-05" })).toEqual([
+      { label: "In game", value: "3433-05-15 – 3433-05-26" },
+      { label: "Played", value: "2025-10-05" },
+    ]);
+  });
+
+  it("leaves out the template's placeholder real-world date", () => {
+    expect(sessionDates({ gameDate: "3433-06-01", date: "2000-01-01" })).toEqual([{ label: "In game", value: "3433-06-01" }]);
+  });
+
+  it("gives an empty list for a session with neither date", () => {
+    expect(sessionDates({})).toEqual([]);
   });
 });
