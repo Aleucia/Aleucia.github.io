@@ -12,8 +12,8 @@
 
 const CHARACTER_PAGE_SECTIONS = {
   items: {
-    heading: "Magic Items",
-    lead: "Artefacts and enchantments bound to your name.",
+    heading: "Inventory",
+    lead: "Everything you carry — the gear, treasures, and trinkets you own.",
     render: renderItems
   },
   recipes: {
@@ -219,7 +219,7 @@ function renderItems(profile, body) {
   body.appendChild(catalogLink);
 
   if (!profile.items.length) {
-    body.appendChild(emptyState("No magic items recorded yet — check back as the chronicle grows."));
+    body.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
   const grid = document.createElement("div");
