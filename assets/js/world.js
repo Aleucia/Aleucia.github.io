@@ -721,6 +721,17 @@ async function renderLocationMap(record, index, body) {
   body.appendChild(link);
 }
 
+// One link per value to the items list with that facet ticked (the facet
+// keys are TABLE_FACETS.items'), e.g. world.html?table=items&subtype=Drink.
+function itemFilterLinks(facetKey, values) {
+  return values.map(function (value) {
+    return {
+      label: String(value),
+      href: "world.html?table=items&" + facetKey + "=" + encodeURIComponent(value)
+    };
+  });
+}
+
 // Artifacts and Rare-or-better items keep the full-width banner above their
 // stat card; everyday gear shows its picture small, beside the stats.
 const BANNER_RARITIES = ["rare", "very rare", "legendary", "artifact"];
@@ -739,7 +750,20 @@ function itemStatList(facts) {
     const dt = document.createElement("dt");
     dt.textContent = pair[0];
     const dd = document.createElement("dd");
-    dd.textContent = String(pair[1]);
+    // A value is plain text, or a list of {label, href} links to the items
+    // list filtered down to that value.
+    if (Array.isArray(pair[1])) {
+      pair[1].forEach(function (entry, i) {
+        if (i) dd.appendChild(document.createTextNode(", "));
+        const a = document.createElement("a");
+        a.className = "item-stats__link";
+        a.href = entry.href;
+        a.textContent = entry.label;
+        dd.appendChild(a);
+      });
+    } else {
+      dd.textContent = String(pair[1]);
+    }
     row.appendChild(dt);
     row.appendChild(dd);
     list.appendChild(row);
@@ -749,12 +773,12 @@ function itemStatList(facts) {
 
 function renderItemFields(record, index, body) {
   const facts = [];
-  if (record.itemType && record.itemType.length) facts.push(["Type", record.itemType.join(", ")]);
-  if (record.itemSubType && record.itemSubType.length) facts.push(["Subtype", record.itemSubType.join(", ")]);
-  if (record.rarity) facts.push(["Rarity", record.rarity]);
+  if (record.itemType && record.itemType.length) facts.push(["Type", itemFilterLinks("type", record.itemType)]);
+  if (record.itemSubType && record.itemSubType.length) facts.push(["Subtype", itemFilterLinks("subtype", record.itemSubType)]);
+  if (record.rarity) facts.push(["Rarity", itemFilterLinks("rarity", [record.rarity])]);
   if (record.cost != null && record.cost !== "") facts.push(["Cost", formatCoins(record.cost)]);
   if (record.weight != null && record.weight !== "") facts.push(["Weight", formatWeight(record.weight)]);
-  if (record.requiresAttunement) facts.push(["Attunement", "Required"]);
+  if (record.requiresAttunement) facts.push(["Attunement", itemFilterLinks("attunement", ["Required"])]);
   if (record.cursed) facts.push(["Cursed", "Yes"]);
 
   // A stat card: the item's own picture (when it has one and it isn't
@@ -778,15 +802,24 @@ function renderItemFields(record, index, body) {
 
   // The note's own "# Description" section (damage/properties lines, lore),
   // line breaks kept — see data-schema.json's items.body.
+  // Always shown, so an item still waiting on its write-up reads as
+  // unfinished rather than as a broken page.
+  const heading = document.createElement("h3");
+  heading.className = "item-card__heading";
+  heading.textContent = "Description";
+  details.appendChild(heading);
   const text = itemBodyText(record);
+  const description = document.createElement("p");
+  description.className = "item-description";
   if (text) {
-    const description = document.createElement("p");
-    description.className = "item-description";
     description.textContent = coinsInText(text);
-    details.appendChild(description);
+  } else {
+    description.classList.add("item-description--empty");
+    description.textContent = "No description yet.";
   }
+  details.appendChild(description);
   card.appendChild(details);
-  if (showImage || details.children.length) body.appendChild(card);
+  body.appendChild(card);
 
   if ((record.itemType || []).indexOf("Recipe Book") !== -1) appendBookLink(record, body);
 }

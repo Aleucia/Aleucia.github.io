@@ -785,7 +785,7 @@ describe("world.js item detail cleanup", () => {
     await renderDetail("items", "ale", { label: "Items" });
     const body = document.getElementById("pageBody");
     expect(body.querySelector("img")).toBeNull();
-    expect(body.querySelector(".item-description")).toBeNull();
+    expect(body.querySelector(".item-description").textContent).toBe("No description yet.");
     expect(body.textContent).not.toContain("Tags");
     expect(body.textContent).toContain("4 cp");
     expect(body.textContent).toContain("1 lb");
@@ -814,6 +814,7 @@ describe("world.js item stat card", () => {
     expect(card.querySelector("img.item-card__image").getAttribute("src")).toBe("data/" + art);
     const rows = [...card.querySelectorAll(".item-stats__row")].map((r) => [r.querySelector("dt").textContent, r.querySelector("dd").textContent]);
     expect(rows).toEqual([["Rarity", "Uncommon"], ["Weight", "1 lb"]]);
+    expect(card.querySelector(".item-description--empty")).toBeNull();
     expect(card.querySelector(".item-card__details .item-description").textContent).toBe("Shiny.");
   });
 
@@ -828,10 +829,31 @@ describe("world.js item stat card", () => {
     expect(placeholder.querySelector(".item-card img")).toBeNull();
   });
 
-  it("adds no card for an item with nothing to show", () => {
+  it("says so when an item has no description yet", () => {
     const body = document.createElement("div");
     renderItemFields({ name: "Blank" }, index, body);
-    expect(body.querySelector(".item-card")).toBeNull();
+    const desc = body.querySelector(".item-card .item-description");
+    expect(desc.classList.contains("item-description--empty")).toBe(true);
+    expect(desc.textContent).toBe("No description yet.");
+    expect(body.querySelector(".item-card__heading").textContent).toBe("Description");
+  });
+
+  it("links type, subtype, rarity and attunement to the filtered items list", () => {
+    const body = document.createElement("div");
+    renderItemFields({
+      name: "Ale", itemType: ["Consumable", "Treasure"], itemSubType: ["Drink"],
+      rarity: "Basic - Limited", requiresAttunement: true, cost: 0.04
+    }, index, body);
+    const hrefs = [...body.querySelectorAll(".item-stats__link")].map((a) => [a.textContent, a.getAttribute("href")]);
+    expect(hrefs).toEqual([
+      ["Consumable", "world.html?table=items&type=Consumable"],
+      ["Treasure", "world.html?table=items&type=Treasure"],
+      ["Drink", "world.html?table=items&subtype=Drink"],
+      ["Basic - Limited", "world.html?table=items&rarity=Basic%20-%20Limited"],
+      ["Required", "world.html?table=items&attunement=Required"]
+    ]);
+    const typeRow = body.querySelector(".item-stats__row dd");
+    expect(typeRow.textContent).toBe("Consumable, Treasure");
   });
 
   it("shows the banner portrait on the detail page only for banner items", async () => {
