@@ -882,3 +882,51 @@ describe("world.js coins outside item pages", () => {
     expect(entrySummary("Patch-ups at 0.5 gp a wound.").textContent).toBe("Patch-ups at 5 sp a wound.");
   });
 });
+
+describe("world.js item sources (Where to find it)", () => {
+  const index = new Map([
+    ["p/yat", { name: "Yat", table: "characters" }],
+    ["w/inn", { name: "The Gilded Tankard", table: "locations" }],
+    ["w/bob", { name: "Bob", table: "npcs" }],
+    ["w/aaron", { name: "Aaron", table: "npcs" }],
+  ]);
+  const edges = [
+    { subject: "p/yat", type: "owns", object: "i/ale" },
+    { subject: "w/inn", type: "owns", object: "i/ale" },
+    { subject: "w/bob", type: "owns", object: "i/ale" },
+    { subject: "w/aaron", type: "owns", object: "i/ale" },
+    { subject: "w/bob", type: "owns", object: "i/ale" },
+    { subject: "w/inn", type: "owns", object: "i/other" },
+    { subject: "missing/note", type: "owns", object: "i/ale" },
+  ];
+
+  it("groups linking notes by kind, places first, sorted and de-duplicated", () => {
+    const groups = itemSources("i/ale", edges, index);
+    expect(groups.map((g) => [g.label, g.entries.map((e) => e.label)])).toEqual([
+      ["Found at", ["The Gilded Tankard"]],
+      ["Held by", ["Aaron", "Bob"]],
+      ["Carried by the party", ["Yat"]],
+    ]);
+    expect(groups[0].entries[0].url).toBe("world.html?table=locations&id=w%2Finn");
+    expect(groups[2].entries[0].url).toBe("character.html?character=yat&section=items");
+  });
+
+  it("returns nothing for an item no note links to", () => {
+    expect(itemSources("i/none", edges, index)).toEqual([]);
+    expect(itemSources("i/ale", null, index)).toEqual([]);
+  });
+
+  it("renders the section only when there is something to list", async () => {
+    const getTable = vi.spyOn(ContentStore, "getTable").mockResolvedValue(edges);
+    const body = document.createElement("div");
+    await renderItemSources({ id: "i/ale" }, index, body);
+    expect(body.querySelector(".section-heading").textContent).toBe("Where to find it");
+    expect([...body.querySelectorAll("a.tag")].map((a) => a.textContent)).toEqual(["The Gilded Tankard", "Aaron", "Bob", "Yat"]);
+    expect(getTable).toHaveBeenCalledWith("relationships");
+
+    const empty = document.createElement("div");
+    await renderItemSources({ id: "i/none" }, index, empty);
+    expect(empty.children).toHaveLength(0);
+    getTable.mockRestore();
+  });
+});

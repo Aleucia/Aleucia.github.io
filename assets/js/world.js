@@ -622,7 +622,10 @@ async function renderDetail(table, id, meta) {
 
 async function renderEntityFields(table, record, index, body) {
   if (table === "locations") await renderLocationFields(record, index, body);
-  if (table === "items") renderItemFields(record, index, body);
+  if (table === "items") {
+    renderItemFields(record, index, body);
+    await renderItemSources(record, index, body);
+  }
   if (table === "correspondence") renderCorrespondenceFields(record, index, body);
   if (table === "recipes") renderRecipeFields(record, index, body);
   if (table === "quests") renderQuestFields(record, index, body);
@@ -719,6 +722,48 @@ async function renderLocationMap(record, index, body) {
   link.href = "map.html?id=" + encodeURIComponent(mapMeta.id);
   link.textContent = "Open full-screen map ↗";
   body.appendChild(link);
+}
+
+// "Where to find it": every note whose relationships point at this item
+// (an "owns" edge today — a party member carrying it, or a shop, tavern,
+// person or group listed as owning it), grouped by what kind of note it is.
+const ITEM_SOURCE_GROUPS = [
+  { table: "locations", label: "Found at" },
+  { table: "organisations", label: "Held by groups" },
+  { table: "npcs", label: "Held by" },
+  { table: "characters", label: "Carried by the party" }
+];
+
+function itemSources(itemId, edges, index) {
+  const seen = new Set();
+  const byTable = {};
+  (edges || []).forEach(function (edge) {
+    if (edge.object !== itemId || seen.has(edge.subject)) return;
+    const entry = index.get(edge.subject);
+    const href = entry && ContentStore.getEntityHref(edge.subject, index);
+    if (!href) return;
+    seen.add(edge.subject);
+    (byTable[entry.table] = byTable[entry.table] || []).push(href);
+  });
+  return ITEM_SOURCE_GROUPS
+    .filter(function (group) { return byTable[group.table]; })
+    .map(function (group) {
+      const entries = byTable[group.table].sort(function (a, b) { return a.label.localeCompare(b.label); });
+      return { label: group.label, entries: entries };
+    });
+}
+
+async function renderItemSources(record, index, body) {
+  const groups = itemSources(record.id, await ContentStore.getTable("relationships"), index);
+  if (!groups.length) return;
+  body.appendChild(sectionHeading("Where to find it"));
+  groups.forEach(function (group) {
+    const label = document.createElement("p");
+    label.className = "item-sources__label";
+    label.textContent = group.label;
+    body.appendChild(label);
+    body.appendChild(linkedTagList(group.entries));
+  });
 }
 
 // One link per value to the items list with that facet ticked (the facet
