@@ -590,7 +590,8 @@ async function renderDetail(table, id, meta) {
       document.body.classList.add("quest-printable");
       body.appendChild(questPrintBar());
     }
-  } else if (record.image && !isPlaceholderImage(record.image)) {
+  } else if (record.image && !isPlaceholderImage(record.image) &&
+             (table !== "items" || itemHasBanner(record))) {
     const img = document.createElement("img");
     img.className = "entry-portrait";
     img.src = "data/" + record.image;
@@ -720,6 +721,32 @@ async function renderLocationMap(record, index, body) {
   body.appendChild(link);
 }
 
+// Artifacts and Rare-or-better items keep the full-width banner above their
+// stat card; everyday gear shows its picture small, beside the stats.
+const BANNER_RARITIES = ["rare", "very rare", "legendary", "artifact"];
+
+function itemHasBanner(record) {
+  if ((record.itemType || []).indexOf("Artifact") !== -1) return true;
+  return BANNER_RARITIES.indexOf(String(record.rarity || "").trim().toLowerCase()) !== -1;
+}
+
+function itemStatList(facts) {
+  const list = document.createElement("dl");
+  list.className = "item-stats";
+  facts.forEach(function (pair) {
+    const row = document.createElement("div");
+    row.className = "item-stats__row";
+    const dt = document.createElement("dt");
+    dt.textContent = pair[0];
+    const dd = document.createElement("dd");
+    dd.textContent = String(pair[1]);
+    row.appendChild(dt);
+    row.appendChild(dd);
+    list.appendChild(row);
+  });
+  return list;
+}
+
 function renderItemFields(record, index, body) {
   const facts = [];
   if (record.itemType && record.itemType.length) facts.push(["Type", record.itemType.join(", ")]);
@@ -729,7 +756,25 @@ function renderItemFields(record, index, body) {
   if (record.weight != null && record.weight !== "") facts.push(["Weight", formatWeight(record.weight)]);
   if (record.requiresAttunement) facts.push(["Attunement", "Required"]);
   if (record.cursed) facts.push(["Cursed", "Yes"]);
-  appendFacts(body, facts);
+
+  // A stat card: the item's own picture (when it has one and it isn't
+  // already the banner above) beside its stats and description.
+  const card = document.createElement("div");
+  card.className = "item-card";
+  const showImage = record.image && !isPlaceholderImage(record.image) && !itemHasBanner(record);
+  if (showImage) {
+    const img = document.createElement("img");
+    img.className = "item-card__image";
+    img.src = "data/" + record.image;
+    img.alt = record.name || "";
+    card.appendChild(img);
+  } else {
+    card.classList.add("item-card--no-image");
+  }
+
+  const details = document.createElement("div");
+  details.className = "item-card__details";
+  if (facts.length) details.appendChild(itemStatList(facts));
 
   // The note's own "# Description" section (damage/properties lines, lore),
   // line breaks kept — see data-schema.json's items.body.
@@ -738,8 +783,10 @@ function renderItemFields(record, index, body) {
     const description = document.createElement("p");
     description.className = "item-description";
     description.textContent = coinsInText(text);
-    body.appendChild(description);
+    details.appendChild(description);
   }
+  card.appendChild(details);
+  if (showImage || details.children.length) body.appendChild(card);
 
   if ((record.itemType || []).indexOf("Recipe Book") !== -1) appendBookLink(record, body);
 }

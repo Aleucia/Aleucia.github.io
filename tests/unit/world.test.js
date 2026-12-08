@@ -792,3 +792,64 @@ describe("world.js item detail cleanup", () => {
     expect(document.getElementById("pageLead").textContent).toBe("Items › Consumable › Drink");
   });
 });
+
+describe("world.js item stat card", () => {
+  const index = new Map();
+  const art = "assets/items/x/ring.webp";
+
+  it("keeps the banner for artifacts and rare-or-better items only", () => {
+    expect(itemHasBanner({ itemType: ["Artifact"], rarity: "Common" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Rare" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Very Rare" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Uncommon" })).toBe(false);
+    expect(itemHasBanner({ rarity: "Basic - Limited" })).toBe(false);
+    expect(itemHasBanner({})).toBe(false);
+  });
+
+  it("puts an everyday item's picture beside its stat list", () => {
+    const body = document.createElement("div");
+    renderItemFields({ name: "Ring", image: art, rarity: "Uncommon", weight: 1, body: "Shiny." }, index, body);
+    const card = body.querySelector(".item-card");
+    expect(card.classList.contains("item-card--no-image")).toBe(false);
+    expect(card.querySelector("img.item-card__image").getAttribute("src")).toBe("data/" + art);
+    const rows = [...card.querySelectorAll(".item-stats__row")].map((r) => [r.querySelector("dt").textContent, r.querySelector("dd").textContent]);
+    expect(rows).toEqual([["Rarity", "Uncommon"], ["Weight", "1 lb"]]);
+    expect(card.querySelector(".item-card__details .item-description").textContent).toBe("Shiny.");
+  });
+
+  it("leaves the picture out of the card when it's the banner or a placeholder", () => {
+    const rare = document.createElement("div");
+    renderItemFields({ name: "Ring", image: art, rarity: "Rare" }, index, rare);
+    expect(rare.querySelector(".item-card img")).toBeNull();
+    expect(rare.querySelector(".item-card--no-image")).not.toBeNull();
+
+    const placeholder = document.createElement("div");
+    renderItemFields({ name: "Ale", image: "assets/shared/z_assets/Template_Item_Placeholder.jpg", cost: 0.04 }, index, placeholder);
+    expect(placeholder.querySelector(".item-card img")).toBeNull();
+  });
+
+  it("adds no card for an item with nothing to show", () => {
+    const body = document.createElement("div");
+    renderItemFields({ name: "Blank" }, index, body);
+    expect(body.querySelector(".item-card")).toBeNull();
+  });
+
+  it("shows the banner portrait on the detail page only for banner items", async () => {
+    globalThis.ContentStore = {
+      getTable: vi.fn().mockResolvedValue([
+        { id: "a", name: "Ring", image: art, rarity: "Uncommon" },
+        { id: "b", name: "Crown", image: art, itemType: ["Artifact"] }
+      ]),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    await renderDetail("items", "a", { label: "Items" });
+    expect(document.querySelector(".entry-portrait")).toBeNull();
+    expect(document.querySelector(".item-card__image")).not.toBeNull();
+
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    await renderDetail("items", "b", { label: "Items" });
+    expect(document.querySelector(".entry-portrait")).not.toBeNull();
+    expect(document.querySelector(".item-card__image")).toBeNull();
+  });
+});
