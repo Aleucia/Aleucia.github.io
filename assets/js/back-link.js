@@ -24,6 +24,7 @@ const BACK_LABELS = {
   "books.html": "Recipe Books",
   "equipment.html": "Equipment",
   "journals.html": "Session Journals",
+  "session.html": "Session",
   "map.html": "Map",
   "world.html": "The World"
 };

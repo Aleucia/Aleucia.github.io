@@ -312,16 +312,18 @@ function renderTimeline(profile, body) {
   body.appendChild(list);
 }
 
-// An entry with both a summary and details distinct from it renders as a
-// click-to-expand row (summary always visible, details revealed on toggle).
-// An older/simpler entry — just a heading + one block of text — still
-// renders as a plain, non-interactive block, so hand-curated data written
-// before the summary/details split keeps working unchanged.
+// A session journal entry (one with an `href`, see buildSessionJournal)
+// shows only its summary, who was there, and the XP the logged-in character
+// earned that session, with a button through to the full account on
+// session.html. Any other entry with both a summary and details distinct
+// from it renders as a click-to-expand row (summary always visible, details
+// revealed on toggle). An older/simpler entry — just a heading + one block of
+// text — still renders as a plain, non-interactive block, so hand-curated
+// data written before the summary/details split keeps working unchanged.
 function timelineEntry(entry, index) {
   const summary = entry.summary;
   const details = entry.details !== undefined ? entry.details : entry.text;
-  const xp = entry.xp;
-  const expandable = !!summary && ((!!details && details !== summary) || !!xp);
+  const expandable = !entry.href && !!summary && !!details && details !== summary;
 
   const item = document.createElement("div");
   item.className = "timeline-entry";
@@ -336,14 +338,33 @@ function timelineEntry(entry, index) {
 
   const summaryText = document.createElement("p");
   summaryText.className = "timeline-entry-summary";
-  summaryText.textContent = summary || details || "";
-  toggle.appendChild(summaryText);
+  summaryText.textContent = summary || (entry.href ? "" : details) || "";
+  if (summaryText.textContent) toggle.appendChild(summaryText);
 
   if (entry.attendees && entry.attendees.length) {
     const present = document.createElement("p");
     present.className = "timeline-entry-attendees";
     present.textContent = "Present: " + entry.attendees.join(", ");
     toggle.appendChild(present);
+  }
+
+  if (entry.href) {
+    const earned = sessionXpFor(entry.xp, viewerCharacterName());
+    if (earned !== undefined) {
+      const xpLine = document.createElement("p");
+      xpLine.className = "timeline-entry-xp";
+      xpLine.textContent = formatXp(earned) + " XP earned";
+      toggle.appendChild(xpLine);
+    }
+
+    const link = document.createElement("a");
+    link.className = "timeline-entry-link";
+    link.href = entry.href;
+    link.textContent = "Read the full account";
+    toggle.appendChild(link);
+
+    item.appendChild(toggle);
+    return item;
   }
 
   if (expandable) {
@@ -362,12 +383,9 @@ function timelineEntry(entry, index) {
     panel.className = "timeline-entry-details";
     panel.id = panelId;
     panel.hidden = true;
-    if (details && details !== summary) {
-      const detailsText = document.createElement("p");
-      detailsText.textContent = details;
-      panel.appendChild(detailsText);
-    }
-    if (xp) panel.appendChild(xpTable(xp, entry.xpHighlight));
+    const detailsText = document.createElement("p");
+    detailsText.textContent = details;
+    panel.appendChild(detailsText);
 
     toggle.addEventListener("click", function () {
       const isOpen = toggle.getAttribute("aria-expanded") === "true";
@@ -383,6 +401,17 @@ function timelineEntry(entry, index) {
   }
 
   return item;
+}
+
+// The logged-in player's character name (auth.js's session username), or
+// undefined on a page without a session.
+function viewerCharacterName() {
+  const session = typeof getSession === "function" ? getSession() : null;
+  return session && session.username ? session.username : undefined;
+}
+
+function formatXp(value) {
+  return Number(value).toLocaleString("en-US");
 }
 
 // A session's "XP awarded" ledger ({ columns, rows }, see data-schema.json)

@@ -629,6 +629,84 @@ button.timeline-entry-toggle:focus-visible {
   color: var(--gold-dim);
 }
 
+.timeline-entry-xp {
+  margin-top: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.timeline-entry-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  text-decoration: none;
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  background: var(--panel-bg-2);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.timeline-entry-link::after {
+  content: " \2192";
+}
+
+.timeline-entry-link:hover,
+.timeline-entry-link:focus-visible {
+  border-color: var(--gold);
+  background: var(--gold-glow);
+}
+
+/* session.html: one session's full account. */
+.session-account {
+  background: var(--panel-bg);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  padding: 24px 28px;
+}
+
+.session-account-summary {
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.session-account-attendees {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gold-dim);
+}
+
+.session-account-xp {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+}
+
+.session-account-body {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(200, 168, 75, 0.2);
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--text-light);
+  white-space: pre-wrap;
+}
+
+.session-account .xp-ledger {
+  margin-top: 28px;
+}
+
 .timeline-entry-chevron {
   position: absolute;
   right: 16px;

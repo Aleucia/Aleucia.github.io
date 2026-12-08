@@ -199,12 +199,12 @@ describe("character-data.js buildSessionJournal", () => {
     ]);
   });
 
-  it("maps a session into the heading/summary/details shape the timeline renders", () => {
+  it("maps a session into a heading, its summary and a link to its full account", () => {
     const sessions = [
       { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", summary: "Short.", body: "Long\nwrite-up." },
     ];
     expect(buildSessionJournal(sessions)).toEqual([
-      { heading: "Session 1 - The forgotten Isles · 2026-09-20", summary: "Short.", details: "Long\nwrite-up." },
+      { heading: "Session 1 - The forgotten Isles · 2026-09-20", summary: "Short.", href: "session.html?id=s1" },
     ]);
   });
 
@@ -230,7 +230,7 @@ describe("character-data.js buildSessionJournal", () => {
       {
         heading: "Session 7 - Aerins story",
         summary: "The party wakes in the tavern and heads to the adventurers guild.",
-        details: "Session Overview\n- The party wakes in the tavern and heads to the adventurers guild.",
+        href: "session.html?id=s7",
       },
     ]);
   });
@@ -337,9 +337,36 @@ describe("character-data.js session XP ledgers", () => {
     expect(b.xp).toBeUndefined();
   });
 
-  it("marks the character's own column on their timeline", () => {
-    const record = { id: "c1", name: "Petra" };
-    const [entry] = buildTimeline(record, [{ id: "s1", name: "Session 1", attendees: ["c1"], xp }]);
-    expect(entry.xpHighlight).toBe("Petra");
+  it("encodes the session id in the full-account link", () => {
+    const [entry] = buildSessionJournal([{ id: "1-session-journals/session-1-the-forgotten-isles", name: "Session 1" }]);
+    expect(entry.href).toBe("session.html?id=1-session-journals%2Fsession-1-the-forgotten-isles");
+  });
+});
+
+describe("character-data.js sessionXpFor", () => {
+  const xp = {
+    columns: ["Encounter", "encounter xp", "Jeff", "Petra", "Yat"],
+    rows: [
+      ["Ruins", "600", "100", "200", "-"],
+      ["Shipwreck", "300", "60", "", "1,200"],
+      ["TOTAL", "", "2750", "", ""],
+    ],
+  };
+
+  it("reads the character's figure from the TOTAL row, as the GM wrote it", () => {
+    expect(sessionXpFor(xp, "Jeff")).toBe(2750);
+    expect(sessionXpFor(xp, "jeff")).toBe(2750);
+  });
+
+  it("sums the encounter rows when the TOTAL cell is blank", () => {
+    expect(sessionXpFor(xp, "Petra")).toBe(200);
+    expect(sessionXpFor(xp, "Yat")).toBe(1200);
+  });
+
+  it("gives undefined for a character with no column, or no ledger", () => {
+    expect(sessionXpFor(xp, "Aerin")).toBeUndefined();
+    expect(sessionXpFor(xp, "Encounter")).toBeUndefined();
+    expect(sessionXpFor(undefined, "Jeff")).toBeUndefined();
+    expect(sessionXpFor(xp, undefined)).toBeUndefined();
   });
 });

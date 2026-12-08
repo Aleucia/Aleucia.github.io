@@ -203,14 +203,10 @@ function extractCorrespondence(record, edges, correspondence) {
 // A character's session journals: only the sessions that list them as an
 // attendee. A session with no attendees recorded appears only in the full
 // list (journals.html, see buildSessionJournal).
-// Each entry's XP ledger highlights this character's own column.
 function buildTimeline(record, sessions) {
   return buildSessionJournal(sessions.filter(function (session) {
     return (session.attendees || []).indexOf(record.id) !== -1;
-  })).map(function (entry) {
-    if (entry.xp && record.name) entry.xpHighlight = record.name;
-    return entry;
-  });
+  }));
 }
 
 // Session journals come from the `sessions` table (see data-schema.json). A
@@ -234,11 +230,11 @@ function buildSessionJournal(sessions, namesById) {
     })
     .map(function (entry) {
       const session = entry.session;
-      const date = session.date === SESSION_DATE_PLACEHOLDER ? undefined : session.date;
+      const date = sessionDate(session);
       const journal = {
         heading: date ? session.name + " · " + date : session.name,
         summary: sessionSummary(session),
-        details: session.body,
+        href: sessionPageUrl(session.id),
       };
       if (isXpTable(session.xp)) journal.xp = session.xp;
       if (namesById) {
@@ -248,6 +244,39 @@ function buildSessionJournal(sessions, namesById) {
       }
       return journal;
     });
+}
+
+// The full-account page for one session (session.html, see session-page.js).
+function sessionPageUrl(id) {
+  return "session.html?id=" + encodeURIComponent(id);
+}
+
+// How much XP the character named `name` earned in a session, from its
+// ledger's column for them: the TOTAL row's figure as the GM wrote it, or,
+// when that cell is blank, the sum of the column's encounter rows. undefined
+// when the ledger has no column for them or nothing in it to count.
+function sessionXpFor(xp, name) {
+  if (!isXpTable(xp) || !name) return undefined;
+  const key = String(name).trim().toLowerCase();
+  const col = xp.columns.findIndex(function (c) { return String(c).trim().toLowerCase() === key; });
+  if (col <= 0) return undefined;
+  const toNumber = function (cell) {
+    const text = String(cell === undefined || cell === null ? "" : cell).replace(/,/g, "").trim();
+    return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : undefined;
+  };
+  const isTotal = function (row) { return /^\s*total\s*$/i.test(row[0] || ""); };
+
+  const totalRow = xp.rows.find(isTotal);
+  const total = totalRow ? toNumber(totalRow[col]) : undefined;
+  if (total !== undefined) return total;
+
+  let sum;
+  xp.rows.forEach(function (row) {
+    if (isTotal(row)) return;
+    const value = toNumber(row[col]);
+    if (value !== undefined) sum = (sum || 0) + value;
+  });
+  return sum;
 }
 
 // A session's `xp` ledger is { columns: string[], rows: string[][] } (see
@@ -263,6 +292,11 @@ function isXpTable(xp) {
 // filled in yet — shown as if unset rather than as real values.
 const SESSION_DATE_PLACEHOLDER = "2000-01-01";
 const SESSION_SUMMARY_PLACEHOLDER = "1 Line Summary";
+
+// When the session was played, or undefined for the template's placeholder.
+function sessionDate(session) {
+  return session.date && session.date !== SESSION_DATE_PLACEHOLDER ? session.date : undefined;
+}
 
 // The note's one-liner, or when it has none, an excerpt of the write-up's
 // first bullet/sentence — a timeline entry needs a summary to be collapsible,
