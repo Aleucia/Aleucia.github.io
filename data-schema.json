@@ -52,7 +52,7 @@
         { "name": "image", "type": "string", "description": "See 'images' convention above.", "source": "frontmatter:image (copied + rewritten)" },
         { "name": "connectedQuests", "type": "link[] -> quests", "source": "frontmatter:Connected_Quests" },
         { "name": "connectedGroups", "type": "link[] -> organisations", "source": "frontmatter:Connected_Groups" },
-        { "name": "knownSpells", "type": "link[] -> spells", "source": "frontmatter:known_spells", "description": "Spells the character has learned (cantrips and spellbook). Only the spells listed here are exported to the spells table." },
+        { "name": "knownSpells", "type": "link[] -> spells", "source": "frontmatter:known_spells", "description": "Spells the character has learned (cantrips and spellbook). Typed link[] -> spells, which is how the exporter knows the untagged spell notes listed here (and in preparedSpells) belong in the spells table." },
         { "name": "preparedSpells", "type": "link[] -> spells", "source": "frontmatter:prepared_spells", "description": "Spells the character currently has prepared." },
         { "name": "knownRecipes", "type": "link[] -> recipes", "source": "frontmatter:known_recipes", "description": "Recipes the character has been taught outright, beyond those their professions know by default and those in recipe books they own." },
         { "name": "craftingSkills", "type": "array", "source": "frontmatter:crafting_skills", "shape": [{ "profession": "string", "tier": "string (Novice, Competent, Advanced or Master)" }], "description": "The character's crafting professions and their tier in each, from the vault's Crafting tab. Every Default recipe one of these professions can attempt (at its tier or below, or one tier above) is exported to the recipes table." },
@@ -258,9 +258,9 @@
     "spells": {
       "kind": "entity",
       "path": "data/spells.json",
-      "description": "Spells that player characters know or have prepared. Not matched by tag: a spell note (from the vault's ttrpg-cli compendium) is exported when a characters record lists it in known_spells or prepared_spells, whether or not folder rules publish the compendium. Level, school, casting time, range, components, duration, description and source are parsed from the note body, since the compendium keeps them there rather than in frontmatter.",
+      "description": "Spells that player characters know or have prepared. Published like items, through a link-back folder: the vault's ttrpg-cli compendium folder is set to publish only the spell notes a published character links to through known_spells or prepared_spells, so the compendium is never published wholesale. Spell notes carry no category tag, so the exporter assigns them to this table because the characters fields knownSpells / preparedSpells are typed link[] -> spells. Level, school, casting time, range, components, duration, description and source are parsed from the note body, since the compendium keeps them there rather than in frontmatter.",
       "vaultSource": {
-        "match": "spell notes linked from a character's known_spells or prepared_spells",
+        "match": "untagged notes selected for publishing and linked from a characters field typed link[] -> spells",
         "folderHint": "3-Mechanics/CLI/spells/"
       },
       "primaryKey": "id",
