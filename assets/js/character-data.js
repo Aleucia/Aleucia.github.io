@@ -252,12 +252,14 @@ function buildSessionJournal(sessions, namesById) {
     })
     .map(function (entry) {
       const session = entry.session;
-      const date = session.date === SESSION_DATE_PLACEHOLDER ? undefined : session.date;
       const journal = {
-        heading: date ? session.name + " · " + date : session.name,
+        heading: session.name,
         summary: sessionSummary(session),
-        details: session.body,
+        href: sessionPageUrl(session.id),
       };
+      const dates = sessionDates(session);
+      if (dates.length) journal.dates = dates;
+      if (isXpTable(session.xp)) journal.xp = session.xp;
       if (namesById) {
         journal.attendees = (session.attendees || [])
           .map(function (id) { return namesById[id]; })
@@ -267,19 +269,88 @@ function buildSessionJournal(sessions, namesById) {
     });
 }
 
+// The full-account page for one session (session.html, see session-page.js).
+function sessionPageUrl(id) {
+  return "session.html?id=" + encodeURIComponent(id);
+}
+
+// How much XP the character named `name` earned in a session, from its
+// ledger's column for them: the TOTAL row's figure as the GM wrote it, or,
+// when that cell is blank, the sum of the column's encounter rows. undefined
+// when the ledger has no column for them or nothing in it to count.
+function sessionXpFor(xp, name) {
+  if (!isXpTable(xp) || !name) return undefined;
+  const key = String(name).trim().toLowerCase();
+  const col = xp.columns.findIndex(function (c) { return String(c).trim().toLowerCase() === key; });
+  if (col <= 0) return undefined;
+  const toNumber = function (cell) {
+    const text = String(cell === undefined || cell === null ? "" : cell).replace(/,/g, "").trim();
+    return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : undefined;
+  };
+  const isTotal = function (row) { return /^\s*total\s*$/i.test(row[0] || ""); };
+
+  const totalRow = xp.rows.find(isTotal);
+  const total = totalRow ? toNumber(totalRow[col]) : undefined;
+  if (total !== undefined) return total;
+
+  let sum;
+  xp.rows.forEach(function (row) {
+    if (isTotal(row)) return;
+    const value = toNumber(row[col]);
+    if (value !== undefined) sum = (sum || 0) + value;
+  });
+  return sum;
+}
+
+// A session's `xp` ledger is { columns: string[], rows: string[][] } (see
+// data-schema.json). Anything else (an older export, a hand edit) is ignored
+// rather than half-rendered.
+function isXpTable(xp) {
+  return !!xp && Array.isArray(xp.columns) && xp.columns.length > 0 &&
+    Array.isArray(xp.rows) && xp.rows.length > 0 &&
+    xp.rows.every(function (row) { return Array.isArray(row); });
+}
+
 // The Session Journal template's own defaults, left in notes nobody has
 // filled in yet — shown as if unset rather than as real values.
 const SESSION_DATE_PLACEHOLDER = "2000-01-01";
 const SESSION_SUMMARY_PLACEHOLDER = "1 Line Summary";
+
+// When the session was played, or undefined for the template's placeholder.
+function sessionDate(session) {
+  return session.date && session.date !== SESSION_DATE_PLACEHOLDER ? session.date : undefined;
+}
+
+// When the session's events happen in the campaign calendar (Fantasy
+// Calendar's fc-date / fc-end), as a single day or a "start – end" range.
+function sessionGameDate(session) {
+  const start = typeof session.gameDate === "string" ? session.gameDate.trim() : "";
+  const end = typeof session.gameDateEnd === "string" ? session.gameDateEnd.trim() : "";
+  if (!start) return end || undefined;
+  return end && end !== start ? start + " – " + end : start;
+}
+
+// Both of a session's dates, in-game first, as { label, value } pairs:
+// whichever the note has.
+function sessionDates(session) {
+  const dates = [];
+  const inGame = sessionGameDate(session);
+  if (inGame) dates.push({ label: "In game", value: inGame });
+  const played = sessionDate(session);
+  if (played) dates.push({ label: "Played", value: played });
+  return dates;
+}
 
 // The note's one-liner, or when it has none, an excerpt of the write-up's
 // first bullet/sentence — a timeline entry needs a summary to be collapsible,
 // otherwise the whole write-up would sit open on the timeline.
 function sessionSummary(session) {
   if (session.summary && session.summary !== SESSION_SUMMARY_PLACEHOLDER) return session.summary;
-  const lines = (session.body || "").split("\n").map(function (line) {
-    return line.replace(/^\s*(?:[-*]|\d+\.)\s+/, "").trim();
-  });
+  const lines = (session.body || "").split("\n")
+    .filter(function (line) { return !/^#{1,6}\s/.test(line); })
+    .map(function (line) {
+      return line.replace(/^\s*(?:[-*]|\d+\.)\s+/, "").trim();
+    });
   // The body keeps headings as plain lines, so skip anything shorter than a
   // sentence ("Session Overview", "Events").
   const first = lines.find(function (line) { return line.length >= 40; }) || lines.find(Boolean);

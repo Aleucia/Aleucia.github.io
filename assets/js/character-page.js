@@ -126,7 +126,7 @@ function renderCharacterHeader(profile, name) {
   const info = document.createElement("div");
   info.className = "character-header-info";
 
-  const title = document.createElement("p");
+  const title = document.createElement("div");
   title.className = "character-header-name";
   title.textContent = name;
   info.appendChild(title);
@@ -319,15 +319,18 @@ function renderTimeline(profile, body) {
   body.appendChild(list);
 }
 
-// An entry with both a summary and details distinct from it renders as a
-// click-to-expand row (summary always visible, details revealed on toggle).
-// An older/simpler entry — just a heading + one block of text — still
-// renders as a plain, non-interactive block, so hand-curated data written
-// before the summary/details split keeps working unchanged.
+// A session journal entry (one with an `href`, see buildSessionJournal)
+// shows only its summary, who was there, and the XP the logged-in character
+// earned that session, with a button through to the full account on
+// session.html. Any other entry with both a summary and details distinct
+// from it renders as a click-to-expand row (summary always visible, details
+// revealed on toggle). An older/simpler entry — just a heading + one block of
+// text — still renders as a plain, non-interactive block, so hand-curated
+// data written before the summary/details split keeps working unchanged.
 function timelineEntry(entry, index) {
   const summary = entry.summary;
   const details = entry.details !== undefined ? entry.details : entry.text;
-  const expandable = !!summary && !!details && details !== summary;
+  const expandable = !entry.href && !!summary && !!details && details !== summary;
 
   const item = document.createElement("div");
   item.className = "timeline-entry";
@@ -340,16 +343,37 @@ function timelineEntry(entry, index) {
   heading.textContent = entry.heading;
   toggle.appendChild(heading);
 
+  if (entry.dates && entry.dates.length) toggle.appendChild(sessionDatesLine(entry.dates, "timeline-entry-dates"));
+
   const summaryText = document.createElement("p");
   summaryText.className = "timeline-entry-summary";
-  summaryText.textContent = summary || details || "";
-  toggle.appendChild(summaryText);
+  summaryText.textContent = summary || (entry.href ? "" : details) || "";
+  if (summaryText.textContent) toggle.appendChild(summaryText);
 
   if (entry.attendees && entry.attendees.length) {
     const present = document.createElement("p");
     present.className = "timeline-entry-attendees";
     present.textContent = "Present: " + entry.attendees.join(", ");
     toggle.appendChild(present);
+  }
+
+  if (entry.href) {
+    const earned = sessionXpFor(entry.xp, viewerCharacterName());
+    if (earned !== undefined) {
+      const xpLine = document.createElement("p");
+      xpLine.className = "timeline-entry-xp";
+      xpLine.textContent = formatXp(earned) + " XP earned";
+      toggle.appendChild(xpLine);
+    }
+
+    const link = document.createElement("a");
+    link.className = "timeline-entry-link";
+    link.href = entry.href;
+    link.textContent = "Read the full account";
+    toggle.appendChild(link);
+
+    item.appendChild(toggle);
+    return item;
   }
 
   if (expandable) {
@@ -386,6 +410,105 @@ function timelineEntry(entry, index) {
   }
 
   return item;
+}
+
+// A session's in-game and real-world dates ({ label, value } pairs, see
+// sessionDates() in character-data.js) as one line: "In game 3433-05-14 ·
+// Played 2025-06-22".
+function sessionDatesLine(dates, className) {
+  const line = document.createElement("p");
+  line.className = "session-dates " + className;
+  dates.forEach(function (date) {
+    const part = document.createElement("span");
+    part.className = "session-date";
+    const label = document.createElement("span");
+    label.className = "session-date-label";
+    label.textContent = date.label;
+    part.appendChild(label);
+    part.appendChild(document.createTextNode(" " + date.value));
+    line.appendChild(part);
+  });
+  return line;
+}
+
+// The logged-in player's character name (auth.js's session username), or
+// undefined on a page without a session.
+function viewerCharacterName() {
+  const session = typeof getSession === "function" ? getSession() : null;
+  return session && session.username ? session.username : undefined;
+}
+
+function formatXp(value) {
+  return Number(value).toLocaleString("en-US");
+}
+
+// A session's "XP awarded" ledger ({ columns, rows }, see data-schema.json)
+// as a table: one row per encounter, the TOTAL row set apart at the foot, and
+// `highlight` (the viewer's own character on their Session Journals page)
+// marking that character's column. Wide ledgers scroll sideways rather than
+// squeezing every column.
+function xpTable(xp, highlight) {
+  const wrap = document.createElement("div");
+  wrap.className = "xp-ledger";
+
+  const title = document.createElement("div");
+  title.className = "xp-ledger-title";
+  title.textContent = "XP awarded";
+  wrap.appendChild(title);
+
+  const scroller = document.createElement("div");
+  scroller.className = "xp-ledger-scroll";
+  const table = document.createElement("table");
+  table.className = "xp-table";
+
+  const highlightKey = highlight ? String(highlight).trim().toLowerCase() : "";
+  const highlightIndex = highlightKey
+    ? xp.columns.findIndex(function (c) { return String(c).trim().toLowerCase() === highlightKey; })
+    : -1;
+  const markCell = function (cell, i) {
+    if (i === 0) cell.className = "xp-table-label";
+    if (i === highlightIndex) cell.classList.add("xp-table-own");
+  };
+
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  xp.columns.forEach(function (column, i) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = column;
+    markCell(th, i);
+    headRow.appendChild(th);
+  });
+  head.appendChild(headRow);
+  table.appendChild(head);
+
+  const bodyRows = [];
+  const totalRows = [];
+  xp.rows.forEach(function (row) {
+    (/^\s*total\s*$/i.test(row[0] || "") ? totalRows : bodyRows).push(row);
+  });
+  const section = function (tag, rows) {
+    if (!rows.length) return;
+    const group = document.createElement(tag);
+    rows.forEach(function (row) {
+      const tr = document.createElement("tr");
+      xp.columns.forEach(function (_column, i) {
+        const cell = document.createElement(i === 0 ? "th" : "td");
+        if (i === 0) cell.scope = "row";
+        cell.textContent = row[i] !== undefined && row[i] !== null ? String(row[i]) : "";
+        markCell(cell, i);
+        tr.appendChild(cell);
+      });
+      group.appendChild(tr);
+    });
+    table.appendChild(group);
+  };
+  section("tbody", bodyRows);
+  section("tfoot", totalRows);
+
+  scroller.appendChild(table);
+  wrap.appendChild(scroller);
+  return wrap;
 }
 
 function renderQuests(profile, body) {
