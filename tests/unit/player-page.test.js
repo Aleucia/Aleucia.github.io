@@ -51,13 +51,12 @@ describe("player-page.js randomSubset", () => {
 });
 
 describe("player-page.js playerHeroFacts", () => {
-  it("lists only the facts set on the profile", () => {
-    const facts = playerHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", hp: 50, maxHp: 71 });
+  it("lists only the facts set on the profile, leaving out combat stats", () => {
+    const facts = playerHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", ac: 15, hp: 50, maxHp: 71, passivePerception: 13 });
     expect(facts).toEqual([
       ["Player", "Bex"],
       ["Race", "Elf"],
       ["Level", "4"],
-      ["Hit Points", "50 / 71"],
     ]);
   });
 });
