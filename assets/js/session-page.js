@@ -70,14 +70,78 @@ function renderSession(session, characters, body) {
     article.appendChild(p);
   }
 
-  if (session.body) {
-    const text = document.createElement("div");
-    text.className = "session-account-body";
-    text.textContent = session.body;
-    article.appendChild(text);
-  }
+  if (session.body) article.appendChild(accountBody(session.body));
 
   if (isXpTable(session.xp)) article.appendChild(xpTable(session.xp, viewer));
 
   body.appendChild(article);
+}
+
+// The write-up (data-schema.json's sessions.body, exported with
+// keepStructure): "# Heading" lines become headings, "- " items become
+// bulleted lists nested two spaces per level, and other lines become
+// paragraphs, a run of them broken by blank lines. A body from an older
+// export has no "#" markers; its headings simply read as short paragraphs.
+// Everything is set as text, never as HTML.
+function accountBody(text) {
+  const root = document.createElement("div");
+  root.className = "session-account-body";
+
+  const lines = text.split("\n");
+  const levels = lines
+    .map(function (line) { const m = /^(#{1,6})\s+\S/.exec(line); return m ? m[1].length : 0; })
+    .filter(Boolean);
+  const topLevel = levels.length ? Math.min.apply(null, levels) : 1;
+
+  let paragraph = null;
+  let lists = []; // open <ul>s, outermost first
+
+  const closeParagraph = function () { paragraph = null; };
+  const closeLists = function () { lists = []; };
+
+  lines.forEach(function (line) {
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    const item = /^(\s*)(?:[-*+]|\d+[.)])\s+(.*)$/.exec(line);
+
+    if (heading) {
+      closeParagraph();
+      closeLists();
+      const level = Math.min(2 + heading[1].length - topLevel, 4);
+      const h = document.createElement("h" + level);
+      h.className = "session-account-heading";
+      h.textContent = heading[2].trim();
+      root.appendChild(h);
+    } else if (item) {
+      closeParagraph();
+      const depth = Math.min(Math.floor(item[1].length / 2), lists.length);
+      lists = lists.slice(0, depth + 1);
+      if (!lists[depth]) {
+        const ul = document.createElement("ul");
+        ul.className = "session-account-list";
+        if (depth === 0) root.appendChild(ul);
+        else {
+          const parent = lists[depth - 1].lastElementChild || lists[depth - 1].appendChild(document.createElement("li"));
+          parent.appendChild(ul);
+        }
+        lists[depth] = ul;
+      }
+      const li = document.createElement("li");
+      li.textContent = item[2].trim();
+      lists[depth].appendChild(li);
+    } else if (!line.trim()) {
+      closeParagraph();
+      closeLists();
+    } else {
+      closeLists();
+      if (paragraph) {
+        paragraph.appendChild(document.createElement("br"));
+        paragraph.appendChild(document.createTextNode(line.trim()));
+      } else {
+        paragraph = document.createElement("p");
+        paragraph.textContent = line.trim();
+        root.appendChild(paragraph);
+      }
+    }
+  });
+  return root;
 }

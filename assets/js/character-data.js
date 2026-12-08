@@ -324,9 +324,11 @@ function sessionDates(session) {
 // otherwise the whole write-up would sit open on the timeline.
 function sessionSummary(session) {
   if (session.summary && session.summary !== SESSION_SUMMARY_PLACEHOLDER) return session.summary;
-  const lines = (session.body || "").split("\n").map(function (line) {
-    return line.replace(/^\s*(?:[-*]|\d+\.)\s+/, "").trim();
-  });
+  const lines = (session.body || "").split("\n")
+    .filter(function (line) { return !/^#{1,6}\s/.test(line); })
+    .map(function (line) {
+      return line.replace(/^\s*(?:[-*]|\d+\.)\s+/, "").trim();
+    });
   // The body keeps headings as plain lines, so skip anything shorter than a
   // sentence ("Session Overview", "Events").
   const first = lines.find(function (line) { return line.length >= 40; }) || lines.find(Boolean);

@@ -725,6 +725,48 @@ button.timeline-entry-toggle:focus-visible {
   white-space: pre-wrap;
 }
 
+.session-account-body {
+  white-space: normal;
+}
+
+.session-account-body p {
+  margin: 0 0 12px;
+}
+
+.session-account-heading {
+  font-family: 'Cinzel', serif;
+  font-weight: normal;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  margin: 22px 0 8px;
+}
+
+.session-account-body > .session-account-heading:first-child {
+  margin-top: 0;
+}
+
+h2.session-account-heading { font-size: 1.15rem; }
+h3.session-account-heading { font-size: 1rem; }
+h4.session-account-heading { font-size: 0.9rem; color: var(--text-light); }
+
+.session-account-list {
+  margin: 0 0 12px 1.3em;
+  padding: 0;
+}
+
+.session-account-list .session-account-list {
+  margin: 4px 0 4px 1.3em;
+  list-style-type: circle;
+}
+
+.session-account-list li {
+  margin-bottom: 6px;
+}
+
+.session-account-list li::marker {
+  color: var(--gold-dim);
+}
+
 .session-account .xp-ledger {
   margin-top: 28px;
 }

@@ -243,6 +243,11 @@ describe("character-data.js buildSessionJournal", () => {
     ]);
   });
 
+  it("skips heading lines when taking a summary from the write-up", () => {
+    const sessions = [{ id: "s1", name: "Session 1", body: "# Recap / session intro: the longest heading of them all\n- The party wakes in the tavern and heads out." }];
+    expect(buildSessionJournal(sessions)[0].summary).toBe("The party wakes in the tavern and heads out.");
+  });
+
   it("truncates a summary taken from a long write-up", () => {
     const sessions = [{ id: "s1", name: "Session 1", body: "x".repeat(300) }];
     const summary = buildSessionJournal(sessions)[0].summary;

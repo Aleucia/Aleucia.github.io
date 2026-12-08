@@ -141,6 +141,12 @@ data shaped for a different schema version.
   session page show "In game" (a range when the end differs) beside "Played", the
   real-world `date` (see `sessionDates()` in `assets/js/character-data.js`). Reading a
   hyphenated frontmatter key needs Obsidian Cast 1.10.0; an older one omits both.
+  Schema 1.15.0 sets `keepStructure` on `sessions.body`, so the write-up keeps its
+  `#` heading lines, its bullets' nesting and its soft-wrapped bullets as one line
+  (the Session 12 layout: `# Events` over `### scene` headings and nested bullets).
+  `session.html` renders them as headings and nested lists (`accountBody()` in
+  `assets/js/session-page.js`); a body from an older plugin, with headings
+  flattened to plain lines, still shows, as paragraphs.
   The Quest Log is covered by `quests` via `connectedQuests` once that frontmatter field
   is actually populated in the vault.
 - Quest cards on the Quest Log (`world.html?table=quests`) use the `quests` table's `image`
