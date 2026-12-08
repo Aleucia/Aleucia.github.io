@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.12.0",
-  "generatedAt": "2026-12-05T12:03:47.448Z",
+  "schemaVersion": "1.16.0",
+  "generatedAt": "2026-12-08T02:35:35.412Z",
   "tables": {
     "recipes": {
       "path": "data/recipes.json",
@@ -32,7 +32,7 @@
     },
     "sessions": {
       "path": "data/sessions.json",
-      "count": 10
+      "count": 11
     },
     "characters": {
       "path": "data/characters.json",

@@ -88,7 +88,8 @@
     "subject": "1-party/the-filthy-casuals/yat",
     "type": "owns",
     "object": "3-mechanics/items/potion/potion-of-healing",
-    "generatedInverse": false
+    "generatedInverse": false,
+    "qty": 2
   },
   {
     "id": "1-party/the-filthy-casuals/yat::owns::3-mechanics/items/cloak/robe",
@@ -221,7 +222,8 @@
     "subject": "1-party/the-filthy-casuals/jeff",
     "type": "owns",
     "object": "3-mechanics/items/adventuring-gear/rope",
-    "generatedInverse": false
+    "generatedInverse": false,
+    "qty": 2
   },
   {
     "id": "1-party/the-filthy-casuals/jeff::owns::3-mechanics/items/weapon/shortbow/shortbow",

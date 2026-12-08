@@ -2,7 +2,7 @@
   {
     "id": "3-mechanics/recipes/food-and-drink/recipe-ale-mug-",
     "name": "Recipe - Ale (mug)",
-    "image": "assets/recipes/3-mechanics/recipes/food-and-drink/recipe-ale-mug-/Template_Item_Placeholder.png",
+    "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
     "rarity": "Common",
     "crafter": [
       "Brewer",
@@ -14,9 +14,32 @@
     ],
     "craftingTime": 2,
     "baseSuccess": 75,
-    "ingredients": [],
+    "recipeSource": "Default",
+    "ingredients": [
+      {
+        "name": "Wheat",
+        "required": true,
+        "qty": 10
+      },
+      {
+        "name": "Hops",
+        "required": true,
+        "qty": 5
+      },
+      {
+        "name": "Brewer's Yeast",
+        "required": true,
+        "qty": 1
+      },
+      {
+        "name": "Water",
+        "required": true,
+        "qty": 30
+      }
+    ],
     "output": [
       {
+        "name": "Ale (mug)",
         "item": "3-mechanics/items/drink/ale-mug-",
         "qty": 40
       }
@@ -24,9 +47,6 @@
     "connectedGroups": [],
     "tags": [
       "Category/Recipe"
-    ],
-    "imageHash": "f68b9be0b6acc279",
-    "thumbFile": "assets/recipes/3-mechanics/recipes/food-and-drink/recipe-ale-mug-/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "f68b9be0b6acc279"
+    ]
   }
 ]

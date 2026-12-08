@@ -2,26 +2,23 @@
   {
     "id": "2-world/quests/adventurers-guild/the-missing-clerk",
     "name": "The missing clerk",
-    "image": "assets/quests/2-world/quests/adventurers-guild/the-missing-clerk/Template_Quest_Placeholder.png",
+    "image": "assets/shared/z_assets/Template_Quest_Placeholder.jpg",
     "status": "In Progress",
-    "contact": "[[2-World/People/Illithor.md|Illithor]]",
+    "contact": "[[2-World/People/Osrik Pell.md|Osrik Pell]]",
     "location": "[[Horizion's Landing - Guildhall]]",
     "reward": "20 gp, Osrik Pell's seal-stamp (one use), Linnet's account of the League's plans",
-    "summary": "**THE MISSING CLERK**",
-    "body": "---\nQuest Info\n\nTHE MISSING CLERK\n\nA notice on the Guildhall board, in a small, very neat hand: *Linnet Cobb, apprentice clerk to the Arena Records, missing\nsince Thursday night. Last seen leaving the City Archive with a lamp. Twenty gold for word of her. Ask for Judge Pell.*\nOn the first morning of the tournament Aerin sent Skye to look for her. Skye has not come back.\n\nDifficulty: Easy to Moderate (a trail, then a rescue in the sewers) · Reward: 20 gp\nfrom Osrik Pell, his lasting gratitude, and whatever Linnet saw · Party Size: any · Estimated Duration: folds\ninto The-League-Returns; one evening on its own\n\nObjectives\n\n- [x] Take the notice from Illithor at the Guildhall\n- [ ] Speak to Osrik Pell about his apprentice\n- [ ] Search Linnet's desk in the arena records room\n- [ ] Follow Skye's trail into the sewers\n- [ ] Get past whatever is living in the Brickway\n- [ ] Find the Dry Cistern\n- [ ] Get Linnet and Skye out before Monday's tide\n- [ ] Hear what Linnet has been made to read\n- [ ] Return Linnet to Osrik\n\nClues\n\n- [ ] Linnet circled one line in a forty-year-old builder's account: bricks and lime for 'north drain, Prize Hall, to be bricked, not drawn'\n- [ ] A black crow's feather is caught in the storm grate by the fish market\n- [ ] Rooke Amberdown saw a crow in the Brickway on Saturday, and birds never go down there\n- [ ] The manticore let out of the menagerie on Thursday night was never found, and something big now feeds in the Brickway\n- [ ] Corbin Alaster bought an iron birdcage from the chandler on Saturday evening",
+    "summary": "**Name:** Linnet Cobb **About:** Apprentice clerk to the Arena Records. **Description**: Linnet is a small, seventeen year old girl. Brown hair, wearing a oversized grey smock. **Last seen:** Thursday night leaving the City Archive with a lamp.",
+    "body": "---\nQuest Info\n\nName: Linnet Cobb\nAbout: Apprentice clerk to the Arena Records.\nDescription: Linnet is a small, seventeen year old girl. Brown hair, wearing a oversized grey smock.\nLast seen: Thursday night leaving the City Archive with a lamp.\n\nShould anyone have information on Linnet's whereabouts, contact Osrik Pell.\n\nObjectives\n\n- [x] Take the notice from Illithor at the Guildhall\n- [ ] Speak to Osrik Pell about his apprentice\n- [ ] Search Linnet's desk in the arena records room\n- [x] Follow Skye's trail into the sewers\n- [x] Get past whatever is living in the Brickway\n- [ ] Find the Dry Cistern\n- [ ] Get Linnet and Skye out before Monday's tide\n- [x] Hear what Linnet has been made to read\n- [ ] Return Linnet to Osrik\n\nClues\n\n- [ ] Linnet circled one line in a forty-year-old builder's account: bricks and lime for 'north drain, Prize Hall, to be bricked, not drawn'\n- [ ] A black crow's feather is caught in the storm grate by the fish market\n- [ ] Rooke Amberdown saw a crow in the Brickway on Saturday, and birds never go down there\n- [ ] The manticore let out of the menagerie on Thursday night was never found, and something big now feeds in the Brickway\n- [ ] Corbin Alaster bought an iron birdcage from the chandler on Saturday evening\n\nSteps taken\nSession 8 - The tourney pt1\n- [ ] Dispatched skye to search for clues\nSession 12 - The tourney concluded\n- [x] Followed the vault's escape route through the sewers towards the harbour\n- [x] The guards came upon the manticore; Yat and Petra put it to sleep\n- [x] Found Linnet Cobb. She was kidnapped and forced to translate a ledger about the manor house's defences\n- [x] Linnet fed her captors half-truths, so the directions lead into a trap\n- [x] Linnet was taken away with some of the guards",
     "connectedGroups": [],
     "connectedPeople": [],
     "tags": [
       "Category/Quest"
-    ],
-    "imageHash": "d07aa1a8543e7c63",
-    "thumbFile": "assets/quests/2-world/quests/adventurers-guild/the-missing-clerk/Template_Quest_Placeholder-thumb.jpg",
-    "thumbHash": "d07aa1a8543e7c63"
+    ]
   },
   {
     "id": "2-world/quests/adventurers-guild/lighthouse-resupply",
     "name": "Lighthouse resupply",
-    "image": "assets/quests/2-world/quests/adventurers-guild/lighthouse-resupply/Template_Quest_Placeholder.png",
+    "image": "assets/shared/z_assets/Template_Quest_Placeholder.jpg",
     "status": "Complete",
     "contact": "[[2-World/People/Illithor.md|Illithor]]",
     "summary": "Provide a summary of the quest here.",
@@ -30,9 +27,6 @@
     "connectedPeople": [],
     "tags": [
       "Category/Quest"
-    ],
-    "imageHash": "d07aa1a8543e7c63",
-    "thumbFile": "assets/quests/2-world/quests/adventurers-guild/lighthouse-resupply/Template_Quest_Placeholder-thumb.jpg",
-    "thumbHash": "d07aa1a8543e7c63"
+    ]
   }
 ]
