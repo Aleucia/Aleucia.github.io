@@ -1,7 +1,7 @@
 /**
  * Aleucia Character Page Renderer
  *
- * Shared logic for character.html's sections (items, recipes,
+ * Shared logic for character.html's sections (items, recipes, crafting,
  * correspondence, timeline, quests, relationships, spellbook) — one generic page for every
  * roster character, mirroring how world.html already handles every other
  * entity table via ?table=&id= instead of a file per record.
@@ -20,6 +20,13 @@ const CHARACTER_PAGE_SECTIONS = {
     heading: "Recipes",
     lead: "The crafts and formulae you have learned.",
     render: renderRecipes
+  },
+  // crafting-planner.js; called through a wrapper since that script loads
+  // only on character.html.
+  crafting: {
+    heading: "Crafting Planner",
+    lead: "Choose what to make, and see what you hold and what you still need.",
+    render: function (profile, body) { return renderCrafting(profile, body); }
   },
   correspondence: {
     heading: "Correspondence",

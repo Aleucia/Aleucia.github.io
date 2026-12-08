@@ -805,7 +805,8 @@ function renderRecipeFields(record, index, body) {
 
 // Shared by the recipes table's ingredients/output lists: each entry names
 // another item plus an optional qty (and, for ingredients, a
-// required/optional flag).
+// required/optional flag). An ingredient that isn't a published item has
+// only a name, and shows as a plain (unlinked) card.
 function renderLinkedItemCards(entries, index, body, opts) {
   opts = opts || {};
   const grid = document.createElement("div");
@@ -815,7 +816,7 @@ function renderLinkedItemCards(entries, index, body, opts) {
     const card = document.createElement(info ? "a" : "div");
     card.className = "card";
     if (info) card.href = "world.html?table=items&id=" + encodeURIComponent(entry.item);
-    const name = info ? info.name : "Unknown item";
+    const name = info ? info.name : entry.name || "Unknown item";
     const parts = [];
     if (entry.qty) parts.push(entry.qty + "x");
     if (opts.showRequired) parts.push(entry.required ? "Required" : "Optional");

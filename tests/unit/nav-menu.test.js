@@ -74,6 +74,7 @@ describe("nav-menu.js", () => {
       "character.html?section=correspondence",
       "character.html?section=items",
       "character.html?section=recipes",
+      "character.html?section=crafting",
       "character.html?section=spellbook",
     ]);
     expect(subOf("The World")).toEqual([

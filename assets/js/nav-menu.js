@@ -33,6 +33,7 @@ var SITE_NAV = [
       { label: "Correspondence", href: "character.html?section=correspondence", lead: "Letters, notes, and rumours you've sent, received, or kept." },
       { label: "Items", href: "character.html?section=items", lead: "Artefacts and enchantments bound to your name." },
       { label: "Recipes", href: "character.html?section=recipes", lead: "The crafts and formulae you have learned." },
+      { label: "Crafting Planner", href: "character.html?section=crafting", lead: "Choose what to make, and see what you hold and what you still need." },
       { label: "Spells", href: "character.html?section=spellbook", lead: "The arcane formulae you have gathered and mastered." }
     ]
   },
