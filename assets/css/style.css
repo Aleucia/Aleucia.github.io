@@ -1155,6 +1155,34 @@ a.tag:hover {
   color: var(--text-muted);
 }
 
+.item-stats__link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted var(--gold-dim);
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.item-stats__link:hover,
+.item-stats__link:focus-visible {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+.item-card__heading {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 8px;
+}
+
+.item-description--empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
 .item-stats dd {
   margin: 0;
   text-align: right;
