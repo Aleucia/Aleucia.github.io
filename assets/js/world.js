@@ -567,7 +567,16 @@ async function renderDetail(table, id, meta) {
 
   document.title = "Aleucia — " + record.name;
   document.getElementById("pageTitle").textContent = record.name;
-  document.getElementById("pageLead").textContent = meta.label;
+  const lead = document.getElementById("pageLead");
+  lead.textContent = "";
+  detailBreadcrumb(table, record, meta).forEach(function (crumb, i) {
+    if (i) lead.appendChild(document.createTextNode(" \u203A "));
+    const a = document.createElement("a");
+    a.className = "page-lead__crumb";
+    a.href = crumb.href;
+    a.textContent = crumb.label;
+    lead.appendChild(a);
+  });
 
   const index = await ContentStore.getEntityIndex();
 
@@ -581,7 +590,8 @@ async function renderDetail(table, id, meta) {
       document.body.classList.add("quest-printable");
       body.appendChild(questPrintBar());
     }
-  } else if (record.image) {
+  } else if (record.image && !isPlaceholderImage(record.image) &&
+             (table !== "items" || itemHasBanner(record))) {
     const img = document.createElement("img");
     img.className = "entry-portrait";
     img.src = "data/" + record.image;
@@ -619,10 +629,38 @@ async function renderEntityFields(table, record, index, body) {
   if (table === "npcs") renderNpcFields(record, index, body);
   if (table === "organisations") appendFacts(body, organisationFacts(record));
 
-  if (record.tags && record.tags.length) {
+  const tags = visibleTags(record.tags);
+  if (tags.length) {
     body.appendChild(sectionHeading("Tags"));
-    body.appendChild(tagList(record.tags));
+    body.appendChild(tagList(tags));
   }
+}
+
+// Every exported note carries a Category/<Table> tag, which is how the
+// exporter files it — it means nothing to a reader of the page itself.
+function visibleTags(tags) {
+  return (tags || []).filter(function (tag) { return String(tag).indexOf("Category/") !== 0; });
+}
+
+// The vault's templates point a new note at a stock picture
+// (z_assets/Template_Item_Placeholder.jpg and friends) until real art is
+// added. On a detail page that reads as the wrong picture, so it's skipped.
+function isPlaceholderImage(path) {
+  return /(^|\/)Template_[^/]*Placeholder[^/]*$/i.test(path || "");
+}
+
+// The detail page's lead line: the list it sits in, then — for items — its
+// type and subtype, each a link to that list filtered down to it.
+function detailBreadcrumb(table, record, meta) {
+  const listHref = "world.html?table=" + encodeURIComponent(table);
+  const crumbs = [{ label: meta.label, href: table === "correspondence" ? "assets.html" : listHref }];
+  if (table === "items") {
+    const type = (record.itemType || [])[0];
+    const subtype = (record.itemSubType || [])[0];
+    if (type) crumbs.push({ label: type, href: listHref + "&type=" + encodeURIComponent(type) });
+    if (subtype) crumbs.push({ label: subtype, href: listHref + "&subtype=" + encodeURIComponent(subtype) });
+  }
+  return crumbs;
 }
 
 async function renderLocationFields(record, index, body) {
@@ -683,27 +721,104 @@ async function renderLocationMap(record, index, body) {
   body.appendChild(link);
 }
 
+// Artifacts and Rare-or-better items keep the full-width banner above their
+// stat card; everyday gear shows its picture small, beside the stats.
+const BANNER_RARITIES = ["rare", "very rare", "legendary", "artifact"];
+
+function itemHasBanner(record) {
+  if ((record.itemType || []).indexOf("Artifact") !== -1) return true;
+  return BANNER_RARITIES.indexOf(String(record.rarity || "").trim().toLowerCase()) !== -1;
+}
+
+function itemStatList(facts) {
+  const list = document.createElement("dl");
+  list.className = "item-stats";
+  facts.forEach(function (pair) {
+    const row = document.createElement("div");
+    row.className = "item-stats__row";
+    const dt = document.createElement("dt");
+    dt.textContent = pair[0];
+    const dd = document.createElement("dd");
+    dd.textContent = String(pair[1]);
+    row.appendChild(dt);
+    row.appendChild(dd);
+    list.appendChild(row);
+  });
+  return list;
+}
+
 function renderItemFields(record, index, body) {
   const facts = [];
   if (record.itemType && record.itemType.length) facts.push(["Type", record.itemType.join(", ")]);
   if (record.itemSubType && record.itemSubType.length) facts.push(["Subtype", record.itemSubType.join(", ")]);
   if (record.rarity) facts.push(["Rarity", record.rarity]);
   if (record.cost != null && record.cost !== "") facts.push(["Cost", formatCoins(record.cost)]);
-  if (record.weight !== undefined) facts.push(["Weight", record.weight]);
+  if (record.weight != null && record.weight !== "") facts.push(["Weight", formatWeight(record.weight)]);
   if (record.requiresAttunement) facts.push(["Attunement", "Required"]);
   if (record.cursed) facts.push(["Cursed", "Yes"]);
-  appendFacts(body, facts);
+
+  // A stat card: the item's own picture (when it has one and it isn't
+  // already the banner above) beside its stats and description.
+  const card = document.createElement("div");
+  card.className = "item-card";
+  const showImage = record.image && !isPlaceholderImage(record.image) && !itemHasBanner(record);
+  if (showImage) {
+    const img = document.createElement("img");
+    img.className = "item-card__image";
+    img.src = "data/" + record.image;
+    img.alt = record.name || "";
+    card.appendChild(img);
+  } else {
+    card.classList.add("item-card--no-image");
+  }
+
+  const details = document.createElement("div");
+  details.className = "item-card__details";
+  if (facts.length) details.appendChild(itemStatList(facts));
 
   // The note's own "# Description" section (damage/properties lines, lore),
   // line breaks kept — see data-schema.json's items.body.
-  if (record.body) {
+  const text = itemBodyText(record);
+  if (text) {
     const description = document.createElement("p");
     description.className = "item-description";
-    description.textContent = coinsInText(record.body);
-    body.appendChild(description);
+    description.textContent = coinsInText(text);
+    details.appendChild(description);
   }
+  card.appendChild(details);
+  if (showImage || details.children.length) body.appendChild(card);
 
   if ((record.itemType || []).indexOf("Recipe Book") !== -1) appendBookLink(record, body);
+}
+
+// "1 lb", "2.5 lb" — the vault stores weight as a bare number of pounds.
+function formatWeight(weight) {
+  const n = Number(weight);
+  if (!isFinite(n)) return String(weight);
+  return n + " lb";
+}
+
+// An item note's description often repeats its frontmatter as bullet lines
+// ("- Cost: 4 cp", "- Weight: 6.0 lbs."). Those already show as chips above,
+// so they're dropped here, along with any blank lines they leave behind.
+const ITEM_BODY_FIELDS = {
+  cost: function (r) { return r.cost != null && r.cost !== ""; },
+  weight: function (r) { return r.weight != null && r.weight !== ""; },
+  rarity: function (r) { return !!r.rarity; }
+};
+
+function itemBodyText(record) {
+  if (!record.body) return "";
+  return String(record.body)
+    .split("\n")
+    .filter(function (line) {
+      const m = /^\s*[-*]\s*([A-Za-z]+)\s*:/.exec(line);
+      const field = m && ITEM_BODY_FIELDS[m[1].toLowerCase()];
+      return !(field && field(record));
+    })
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 // A recipe book's item record shares its id with its data/books.json entry

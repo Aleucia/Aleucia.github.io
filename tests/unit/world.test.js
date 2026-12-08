@@ -739,6 +739,121 @@ describe("world.js coinsInText", () => {
   });
 });
 
+describe("world.js item detail cleanup", () => {
+  it("formats weight in pounds", () => {
+    expect(formatWeight(1)).toBe("1 lb");
+    expect(formatWeight(2.5)).toBe("2.5 lb");
+  });
+
+  it("drops body lines that repeat the cost/weight chips", () => {
+    expect(itemBodyText({ body: "- Cost: 4 cp", cost: 0.04 })).toBe("");
+    expect(itemBodyText({ body: "- Armor Class: 2\n- Cost: 10 gp\n- Weight: 6.0 lbs.", cost: 10, weight: 6 }))
+      .toBe("- Armor Class: 2");
+    expect(itemBodyText({ body: "- Cost: 1 gp\n\nA vial.", cost: 1 })).toBe("A vial.");
+  });
+
+  it("keeps a body line when its field has no chip", () => {
+    expect(itemBodyText({ body: "- Cost: 4 cp" })).toBe("- Cost: 4 cp");
+  });
+
+  it("hides Category/ tags", () => {
+    expect(visibleTags(["Category/Item", "Tavern"])).toEqual(["Tavern"]);
+    expect(visibleTags(undefined)).toEqual([]);
+  });
+
+  it("recognises template placeholder images", () => {
+    expect(isPlaceholderImage("assets/shared/z_assets/Template_Item_Placeholder.jpg")).toBe(true);
+    expect(isPlaceholderImage("assets/items/x/weapon-of-warning.webp")).toBe(false);
+  });
+
+  it("builds an item breadcrumb linking to filtered lists", () => {
+    const crumbs = detailBreadcrumb("items", { itemType: ["Consumable"], itemSubType: ["Drink"] }, { label: "Items" });
+    expect(crumbs.map((c) => c.label)).toEqual(["Items", "Consumable", "Drink"]);
+    expect(crumbs[2].href).toBe("world.html?table=items&subtype=Drink");
+  });
+
+  it("renders the ale page without placeholder art, duplicate cost, or category tags", async () => {
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    globalThis.ContentStore = {
+      getTable: vi.fn().mockResolvedValue([{
+        id: "ale", name: "Ale (mug)", image: "assets/shared/z_assets/Template_Item_Placeholder.jpg",
+        body: "- Cost: 4 cp", itemType: ["Consumable"], itemSubType: ["Drink"], rarity: "Basic - Limited",
+        cost: 0.04, weight: 1, tags: ["Category/Item"]
+      }]),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+    await renderDetail("items", "ale", { label: "Items" });
+    const body = document.getElementById("pageBody");
+    expect(body.querySelector("img")).toBeNull();
+    expect(body.querySelector(".item-description")).toBeNull();
+    expect(body.textContent).not.toContain("Tags");
+    expect(body.textContent).toContain("4 cp");
+    expect(body.textContent).toContain("1 lb");
+    expect(document.getElementById("pageLead").textContent).toBe("Items › Consumable › Drink");
+  });
+});
+
+describe("world.js item stat card", () => {
+  const index = new Map();
+  const art = "assets/items/x/ring.webp";
+
+  it("keeps the banner for artifacts and rare-or-better items only", () => {
+    expect(itemHasBanner({ itemType: ["Artifact"], rarity: "Common" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Rare" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Very Rare" })).toBe(true);
+    expect(itemHasBanner({ rarity: "Uncommon" })).toBe(false);
+    expect(itemHasBanner({ rarity: "Basic - Limited" })).toBe(false);
+    expect(itemHasBanner({})).toBe(false);
+  });
+
+  it("puts an everyday item's picture beside its stat list", () => {
+    const body = document.createElement("div");
+    renderItemFields({ name: "Ring", image: art, rarity: "Uncommon", weight: 1, body: "Shiny." }, index, body);
+    const card = body.querySelector(".item-card");
+    expect(card.classList.contains("item-card--no-image")).toBe(false);
+    expect(card.querySelector("img.item-card__image").getAttribute("src")).toBe("data/" + art);
+    const rows = [...card.querySelectorAll(".item-stats__row")].map((r) => [r.querySelector("dt").textContent, r.querySelector("dd").textContent]);
+    expect(rows).toEqual([["Rarity", "Uncommon"], ["Weight", "1 lb"]]);
+    expect(card.querySelector(".item-card__details .item-description").textContent).toBe("Shiny.");
+  });
+
+  it("leaves the picture out of the card when it's the banner or a placeholder", () => {
+    const rare = document.createElement("div");
+    renderItemFields({ name: "Ring", image: art, rarity: "Rare" }, index, rare);
+    expect(rare.querySelector(".item-card img")).toBeNull();
+    expect(rare.querySelector(".item-card--no-image")).not.toBeNull();
+
+    const placeholder = document.createElement("div");
+    renderItemFields({ name: "Ale", image: "assets/shared/z_assets/Template_Item_Placeholder.jpg", cost: 0.04 }, index, placeholder);
+    expect(placeholder.querySelector(".item-card img")).toBeNull();
+  });
+
+  it("adds no card for an item with nothing to show", () => {
+    const body = document.createElement("div");
+    renderItemFields({ name: "Blank" }, index, body);
+    expect(body.querySelector(".item-card")).toBeNull();
+  });
+
+  it("shows the banner portrait on the detail page only for banner items", async () => {
+    globalThis.ContentStore = {
+      getTable: vi.fn().mockResolvedValue([
+        { id: "a", name: "Ring", image: art, rarity: "Uncommon" },
+        { id: "b", name: "Crown", image: art, itemType: ["Artifact"] }
+      ]),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    await renderDetail("items", "a", { label: "Items" });
+    expect(document.querySelector(".entry-portrait")).toBeNull();
+    expect(document.querySelector(".item-card__image")).not.toBeNull();
+
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    await renderDetail("items", "b", { label: "Items" });
+    expect(document.querySelector(".entry-portrait")).not.toBeNull();
+    expect(document.querySelector(".item-card__image")).toBeNull();
+  });
+});
+
 describe("world.js coins outside item pages", () => {
   it("shows decimal gold as coins in a quest summary subtitle and an entry summary", () => {
     expect(cardSubtitle("organisations", { summary: "Entry is 1.5 gp per team." })).toBe("Entry is 1 gp 5 sp per team.");
