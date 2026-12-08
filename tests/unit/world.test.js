@@ -738,3 +738,57 @@ describe("world.js coinsInText", () => {
     expect(coinsInText(undefined)).toBe(undefined);
   });
 });
+
+describe("world.js item detail cleanup", () => {
+  it("formats weight in pounds", () => {
+    expect(formatWeight(1)).toBe("1 lb");
+    expect(formatWeight(2.5)).toBe("2.5 lb");
+  });
+
+  it("drops body lines that repeat the cost/weight chips", () => {
+    expect(itemBodyText({ body: "- Cost: 4 cp", cost: 0.04 })).toBe("");
+    expect(itemBodyText({ body: "- Armor Class: 2\n- Cost: 10 gp\n- Weight: 6.0 lbs.", cost: 10, weight: 6 }))
+      .toBe("- Armor Class: 2");
+    expect(itemBodyText({ body: "- Cost: 1 gp\n\nA vial.", cost: 1 })).toBe("A vial.");
+  });
+
+  it("keeps a body line when its field has no chip", () => {
+    expect(itemBodyText({ body: "- Cost: 4 cp" })).toBe("- Cost: 4 cp");
+  });
+
+  it("hides Category/ tags", () => {
+    expect(visibleTags(["Category/Item", "Tavern"])).toEqual(["Tavern"]);
+    expect(visibleTags(undefined)).toEqual([]);
+  });
+
+  it("recognises template placeholder images", () => {
+    expect(isPlaceholderImage("assets/shared/z_assets/Template_Item_Placeholder.jpg")).toBe(true);
+    expect(isPlaceholderImage("assets/items/x/weapon-of-warning.webp")).toBe(false);
+  });
+
+  it("builds an item breadcrumb linking to filtered lists", () => {
+    const crumbs = detailBreadcrumb("items", { itemType: ["Consumable"], itemSubType: ["Drink"] }, { label: "Items" });
+    expect(crumbs.map((c) => c.label)).toEqual(["Items", "Consumable", "Drink"]);
+    expect(crumbs[2].href).toBe("world.html?table=items&subtype=Drink");
+  });
+
+  it("renders the ale page without placeholder art, duplicate cost, or category tags", async () => {
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    globalThis.ContentStore = {
+      getTable: vi.fn().mockResolvedValue([{
+        id: "ale", name: "Ale (mug)", image: "assets/shared/z_assets/Template_Item_Placeholder.jpg",
+        body: "- Cost: 4 cp", itemType: ["Consumable"], itemSubType: ["Drink"], rarity: "Basic - Limited",
+        cost: 0.04, weight: 1, tags: ["Category/Item"]
+      }]),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+    await renderDetail("items", "ale", { label: "Items" });
+    const body = document.getElementById("pageBody");
+    expect(body.querySelector("img")).toBeNull();
+    expect(body.querySelector(".item-description")).toBeNull();
+    expect(body.textContent).not.toContain("Tags");
+    expect(body.textContent).toContain("4 cp");
+    expect(body.textContent).toContain("1 lb");
+    expect(document.getElementById("pageLead").textContent).toBe("Items › Consumable › Drink");
+  });
+});

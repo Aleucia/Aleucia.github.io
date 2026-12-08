@@ -269,6 +269,17 @@ html, body {
   margin-bottom: 36px;
 }
 
+.page-lead__crumb {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.page-lead__crumb:hover,
+.page-lead__crumb:focus-visible {
+  color: var(--gold);
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
