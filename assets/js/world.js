@@ -544,8 +544,8 @@ function cardSubtitle(table, record) {
   if (table === "items") return record.rarity || record.summary || "";
   if (table === "correspondence") return record.correspondenceType || record.summary || "";
   if (table === "recipes") return record.craftingTier || record.rarity || "";
-  if (table === "quests") return record.status || record.summary || "";
-  return record.summary || "";
+  if (table === "quests") return record.status || coinsInText(record.summary) || "";
+  return coinsInText(record.summary) || "";
 }
 
 function capitalize(s) {
@@ -1087,7 +1087,7 @@ function waxSeal(giverName) {
 }
 
 function questPoster(record, index) {
-  const parsed = parseQuestBody(record.body, record.name);
+  const parsed = parseQuestBody(coinsInText(record.body), record.name);
   const notes = parsed.notes.filter(function (n) { return n[0].toLowerCase() !== "reward"; });
   const bodyReward = parsed.notes.find(function (n) { return n[0].toLowerCase() === "reward"; });
 
@@ -1114,7 +1114,7 @@ function questPoster(record, index) {
     poster.appendChild(figure);
   }
 
-  const prose = parsed.prose.length ? parsed.prose : (record.summary ? [record.summary] : []);
+  const prose = parsed.prose.length ? parsed.prose : (record.summary ? [coinsInText(record.summary)] : []);
   prose.forEach(function (text) {
     const p = document.createElement("p");
     p.className = "quest-poster__text";
@@ -1122,7 +1122,7 @@ function questPoster(record, index) {
     poster.appendChild(p);
   });
 
-  const reward = linkText(record.reward) || (bodyReward ? bodyReward[1] : "");
+  const reward = coinsInText(linkText(record.reward)) || (bodyReward ? bodyReward[1] : "");
   const rewardBox = document.createElement("div");
   rewardBox.className = "quest-poster__reward";
   rewardBox.innerHTML = '<span class="quest-poster__label">Reward</span>' +
@@ -1488,7 +1488,7 @@ function appendFacts(body, facts) {
 function entrySummary(text) {
   const p = document.createElement("p");
   p.className = "entry-summary";
-  p.textContent = text;
+  p.textContent = coinsInText(text);
   return p;
 }
 
