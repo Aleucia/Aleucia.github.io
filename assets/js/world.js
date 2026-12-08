@@ -688,7 +688,7 @@ function renderItemFields(record, index, body) {
   if (record.itemType && record.itemType.length) facts.push(["Type", record.itemType.join(", ")]);
   if (record.itemSubType && record.itemSubType.length) facts.push(["Subtype", record.itemSubType.join(", ")]);
   if (record.rarity) facts.push(["Rarity", record.rarity]);
-  if (record.cost !== undefined) facts.push(["Cost", record.cost]);
+  if (record.cost != null && record.cost !== "") facts.push(["Cost", formatCoins(record.cost)]);
   if (record.weight !== undefined) facts.push(["Weight", record.weight]);
   if (record.requiresAttunement) facts.push(["Attunement", "Required"]);
   if (record.cursed) facts.push(["Cursed", "Yes"]);
@@ -699,7 +699,7 @@ function renderItemFields(record, index, body) {
   if (record.body) {
     const description = document.createElement("p");
     description.className = "item-description";
-    description.textContent = record.body;
+    description.textContent = coinsInText(record.body);
     body.appendChild(description);
   }
 
@@ -1442,6 +1442,34 @@ function linkNames(ids, index) {
 // an unresolved linkNames() entry.
 function entityHrefs(ids, index) {
   return (ids || []).map(function (id) { return ContentStore.getEntityHref(id, index); }).filter(Boolean);
+}
+
+// The vault stores every price as decimal gold: whole number = gp, tenths =
+// sp, hundredths = cp (0.15 = 1 sp 5 cp). The site shows the actual coins
+// instead, e.g. formatCoins(2.35) === "2 gp 3 sp 5 cp".
+function formatCoins(gp) {
+  const n = Number(gp);
+  if (gp == null || gp === "" || !isFinite(n)) return gp == null ? "" : String(gp);
+  let cp = Math.round(Math.abs(n) * 100);
+  if (cp === 0) return "0 gp";
+  const g = Math.floor(cp / 100);
+  const s = Math.floor((cp % 100) / 10);
+  const c = cp % 10;
+  const parts = [];
+  if (g) parts.push(g.toLocaleString("en-US") + " gp");
+  if (s) parts.push(s + " sp");
+  if (c) parts.push(c + " cp");
+  return (n < 0 ? "-" : "") + parts.join(" ");
+}
+
+// Rewrites decimal gold amounts in free text ("Cost: 0.15 gp") into coins
+// ("Cost: 1 sp 5 cp"). Whole-gold amounts such as "1,500 gp" are left as
+// written.
+function coinsInText(text) {
+  if (!text) return text;
+  return String(text).replace(/\b(\d[\d,]*\.\d+)\s?gp\b/g, function (match, amount) {
+    return formatCoins(amount.replace(/,/g, ""));
+  });
 }
 
 function appendFacts(body, facts) {

@@ -141,7 +141,7 @@
         { "name": "itemType", "type": "string[]", "source": "frontmatter:item_type" },
         { "name": "itemSubType", "type": "string[]", "source": "frontmatter:item_sub_type" },
         { "name": "rarity", "type": "string", "source": "frontmatter:rarity" },
-        { "name": "cost", "type": "number", "source": "frontmatter:cost" },
+        { "name": "cost", "type": "number", "source": "frontmatter:cost", "description": "Price in decimal gold as the vault writes it: whole number = gp, tenths = sp, hundredths = cp (0.15 = 1 sp 5 cp). The site shows it as coins (world.js formatCoins)." },
         { "name": "weight", "type": "number", "source": "frontmatter:weight" },
         { "name": "requiresAttunement", "type": "boolean", "source": "frontmatter:item_attunement" },
         { "name": "cursed", "type": "boolean", "source": "frontmatter:cursed" },
