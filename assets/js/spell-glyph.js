@@ -5,7 +5,7 @@
 //   every spell, with small "intermediate" circles for levels 1-3, a
 //   pentagram tier from 4th level, a ticked outer ring at 8th and corner
 //   brackets at 9th.
-// * Three inner circles hold the school, save and effect symbols.
+// * Three inner circles hold the school, save and effect, as alchemical sigils.
 // * Six symbols are written around the outer ring, clockwise from the top:
 //   components, area, duration, range, target, casting time (action).
 //
@@ -37,18 +37,37 @@ const GLYPH_SYMBOLS = {
     "Indefinite": "∞", "Special": "ß"
   },
   concentration: "☾",
+  // The three inner circles are written in alchemical sigils, each chosen
+  // for what the substance or vessel stood for.
   school: {
-    "Abjuration": "♄", "Conjuration": "♃", "Divination": "♆", "Enchantment": "♀",
-    "Evocation": "♂", "Illusion": "☿", "Necromancy": "♇", "Transmutation": "♅"
+    "Abjuration": "🝥",    // crucible: the vessel that holds against the fire
+    "Conjuration": "🝪",   // alembic: draws a thing forth
+    "Divination": "🝐",    // caduceus: Hermes, bearer of hidden knowledge
+    "Enchantment": "🜍",   // sulphur: the soul and its passions
+    "Evocation": "🜂",     // fire: raw elemental force
+    "Illusion": "🜐",      // sublimate of mercury: the ever-changing
+    "Necromancy": "🝎",    // caput mortuum: the "dead head", the residue of death
+    "Transmutation": "🜎"  // philosophers' sulphur: the transmuting stone
   },
   save: {
-    "None": "∅", "Strength": "σ", "Dexterity": "δ", "Constitution": "κ", "Intelligence": "ι",
-    "Wisdom": "ω", "Charisma": "χ", "Melee Attack": "†", "Ranged Attack": "➵"
+    "None": "∅",
+    "Strength": "🜜",      // iron ore
+    "Dexterity": "☿",     // quicksilver
+    "Constitution": "🜘",  // rock salt: the body
+    "Intelligence": "🝇",  // spirit
+    "Wisdom": "🜛",        // silver: the moon, reflection
+    "Charisma": "🜚",      // gold: the sun
+    "Melee Attack": "🜟",  // regulus of iron: the blade
+    "Ranged Attack": "🝑"  // trident
   },
-  partialEffect: "◪",
+  partialEffect: "🝲",     // half dram: half damage on a save
   effect: {
-    "Aggressive": "Λ", "Defensive": "⛉", "Control": "⚷", "Mobility": "⊱", "Utility": "⚙",
-    "Summoning": "Ϡ"
+    "Aggressive": "🜺",    // arsenic: poison, harm
+    "Defensive": "🝙",     // brick: walls
+    "Control": "🝓",       // lodestone: binds and compels
+    "Mobility": "🜁",      // air
+    "Utility": "🝭",       // retort: the working vessel
+    "Summoning": "🜈"      // aqua vitae: the water of life
   },
   target: {
     "None": "∅", "Self": "§", "Target(s)": "⊹", "Area": "⛶", "Objects": "❐", "Creature": "🜶",
@@ -361,7 +380,7 @@ function spellGlyphSvg(spell, uid) {
     ["school", 300, 184.53], ["save", 200, 357.735], ["effect", 400, 357.735]
   ].map(function (slot) {
     return glyphCircle(slot[1], slot[2], 30, 2, true) +
-      '<text class="glyph-symbol" x="' + slot[1] + '" y="' + slot[2] + '" font-size="32" text-anchor="middle"' +
+      '<text class="glyph-symbol" x="' + slot[1] + '" y="' + slot[2] + '" font-size="40" text-anchor="middle"' +
       ' dominant-baseline="central" fill="currentColor" stroke="none">' + glyphEscape(symbols[slot[0]]) + "</text>";
   });
 

@@ -63,7 +63,7 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     expect(svg.querySelector("desc").textContent).toContain("Save: Dexterity");
     // Level 3: tier 1 plus the bottom and two side intermediate circles.
     expect(svg.querySelectorAll("circle.glyph-fill")).toHaveLength(3 + 3);
-    expect([...svg.querySelectorAll(".glyph-symbol")].map((t) => t.textContent)).toEqual(["♂", "δ", "◪Λ"]);
+    expect([...svg.querySelectorAll(".glyph-symbol")].map((t) => t.textContent)).toEqual(["🜂", "☿", "🝲🜺"]);
     const ring = [...svg.querySelectorAll("textPath")];
     expect(ring.map((t) => t.textContent)).toEqual(["⍱ 🜔 🝗", "20◯", "ϟ", "150φ", "⛶", "⇒"]);
     const pathId = svg.querySelector("path[id]").id;
