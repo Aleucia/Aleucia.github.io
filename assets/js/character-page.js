@@ -336,6 +336,8 @@ function timelineEntry(entry, index) {
   heading.textContent = entry.heading;
   toggle.appendChild(heading);
 
+  if (entry.dates && entry.dates.length) toggle.appendChild(sessionDatesLine(entry.dates, "timeline-entry-dates"));
+
   const summaryText = document.createElement("p");
   summaryText.className = "timeline-entry-summary";
   summaryText.textContent = summary || (entry.href ? "" : details) || "";
@@ -401,6 +403,25 @@ function timelineEntry(entry, index) {
   }
 
   return item;
+}
+
+// A session's in-game and real-world dates ({ label, value } pairs, see
+// sessionDates() in character-data.js) as one line: "In game 3433-05-14 ·
+// Played 2025-06-22".
+function sessionDatesLine(dates, className) {
+  const line = document.createElement("p");
+  line.className = "session-dates " + className;
+  dates.forEach(function (date) {
+    const part = document.createElement("span");
+    part.className = "session-date";
+    const label = document.createElement("span");
+    label.className = "session-date-label";
+    label.textContent = date.label;
+    part.appendChild(label);
+    part.appendChild(document.createTextNode(" " + date.value));
+    line.appendChild(part);
+  });
+  return line;
 }
 
 // The logged-in player's character name (auth.js's session username), or

@@ -3,7 +3,7 @@ import { loadScript } from "../helpers/load-script.js";
 
 beforeEach(() => {
   document.body.innerHTML =
-    '<h1 id="sessionTitle">Session</h1><p id="sessionLead" hidden></p><div id="pageBody"></div>';
+    `<h1 id="sessionTitle">Session</h1><div id="sessionLead" hidden></div><div id="pageBody"></div>`;
   loadScript("assets/js/character-data.js");
   loadScript("assets/js/character-page.js");
   loadScript("assets/js/session-page.js");
@@ -34,6 +34,8 @@ const tables = {
       id: "1-session-journals/session-1",
       name: "Session 1 - The forgotten Isles",
       date: "2025-06-22",
+      gameDate: "3433-05-14",
+      gameDateEnd: "3433-05-15",
       summary: "Shipwrecked.",
       body: "Session intro\nThe storm came with no warning.",
       attendees: ["c1", "c2"],
@@ -50,7 +52,9 @@ describe("session-page.js initSessionPage", () => {
     await initSessionPage();
 
     expect(document.getElementById("sessionTitle").textContent).toBe("Session 1 - The forgotten Isles");
-    expect(document.getElementById("sessionLead").textContent).toBe("2025-06-22");
+    const dates = [...document.querySelectorAll("#sessionLead .session-date")].map((d) => d.textContent);
+    expect(dates).toEqual(["In game 3433-05-14 – 3433-05-15", "Played 2025-06-22"]);
+    expect(document.getElementById("sessionLead").hidden).toBe(false);
     expect(document.querySelector(".session-account-summary").textContent).toBe("Shipwrecked.");
     expect(document.querySelector(".session-account-attendees").textContent).toBe("Present: Jeff, Petra");
     expect(document.querySelector(".session-account-xp").textContent).toBe("Petra earned 2,079 XP this session");

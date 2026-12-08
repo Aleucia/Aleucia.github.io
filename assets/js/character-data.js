@@ -230,12 +230,13 @@ function buildSessionJournal(sessions, namesById) {
     })
     .map(function (entry) {
       const session = entry.session;
-      const date = sessionDate(session);
       const journal = {
-        heading: date ? session.name + " · " + date : session.name,
+        heading: session.name,
         summary: sessionSummary(session),
         href: sessionPageUrl(session.id),
       };
+      const dates = sessionDates(session);
+      if (dates.length) journal.dates = dates;
       if (isXpTable(session.xp)) journal.xp = session.xp;
       if (namesById) {
         journal.attendees = (session.attendees || [])
@@ -296,6 +297,26 @@ const SESSION_SUMMARY_PLACEHOLDER = "1 Line Summary";
 // When the session was played, or undefined for the template's placeholder.
 function sessionDate(session) {
   return session.date && session.date !== SESSION_DATE_PLACEHOLDER ? session.date : undefined;
+}
+
+// When the session's events happen in the campaign calendar (Fantasy
+// Calendar's fc-date / fc-end), as a single day or a "start – end" range.
+function sessionGameDate(session) {
+  const start = typeof session.gameDate === "string" ? session.gameDate.trim() : "";
+  const end = typeof session.gameDateEnd === "string" ? session.gameDateEnd.trim() : "";
+  if (!start) return end || undefined;
+  return end && end !== start ? start + " – " + end : start;
+}
+
+// Both of a session's dates, in-game first, as { label, value } pairs:
+// whichever the note has.
+function sessionDates(session) {
+  const dates = [];
+  const inGame = sessionGameDate(session);
+  if (inGame) dates.push({ label: "In game", value: inGame });
+  const played = sessionDate(session);
+  if (played) dates.push({ label: "Played", value: played });
+  return dates;
 }
 
 // The note's one-liner, or when it has none, an excerpt of the write-up's

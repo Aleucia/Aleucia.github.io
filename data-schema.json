@@ -1,5 +1,5 @@
 {
-  "version": "1.13.0",
+  "version": "1.14.0",
   "description": "Data contract for the Aleucia site. The Obsidian Cast plugin (thocking2/Obsidian-cast), running against the Aleucia vault, reads this file at build time and writes data/*.json to match it. This repo owns the contract and all layout/rendering; the plugin owns filling it from the vault.",
   "compat": {
     "policy": "semver. MAJOR = a table or field was removed/renamed/retyped (breaks existing exporters). MINOR = a new table or new optional field was added (old exporters still validate, just omit it). PATCH = docs/description changes only, no shape change.",
@@ -289,7 +289,9 @@
         { "name": "id", "type": "string", "required": true },
         { "name": "name", "type": "string", "required": true },
         { "name": "sessionNumber", "type": "number", "source": "frontmatter:sessionNumber", "description": "Orders the journal. No session note sets it today, so the site falls back to the leading number in the note's name ('Session 12 - ...'); a name with no number ('Session X - ...') sorts last." },
-        { "name": "date", "type": "string", "source": "frontmatter:sessionDate", "description": "When the session was played (YYYY-MM-DD), shown alongside its heading. The template's placeholder 2000-01-01 is treated as unset by the site." },
+        { "name": "date", "type": "string", "source": "frontmatter:sessionDate", "description": "When the session was played in the real world (YYYY-MM-DD), shown under its heading beside the in-game date. The template's placeholder 2000-01-01 is treated as unset by the site." },
+        { "name": "gameDate", "type": "string", "source": "frontmatter:fc-date", "description": "The in-game date the session's events start on, from the Fantasy Calendar 'fc-date' key, as the vault writes it (YYYY-MM-DD in the campaign calendar, e.g. '3433-05-14'). Shown beside the real-world date. Reading a hyphenated key needs Obsidian Cast 1.10.0; an older plugin leaves it out." },
+        { "name": "gameDateEnd", "type": "string", "source": "frontmatter:fc-end", "description": "The in-game date the session's events end on ('fc-end'). When it differs from gameDate the site shows the range." },
         { "name": "status", "type": "string", "source": "frontmatter:sessionstatus", "description": "'Occured' for a played session, 'Planned' for one still being prepared. The site hides Planned sessions, since their notes are the GM's prep." },
         { "name": "summary", "type": "string", "source": "frontmatter:OneLiner", "description": "The note's one-line summary, shown on the timeline itself. The template's placeholder '1 Line Summary' is treated as unset by the site." },
         { "name": "body", "type": "string", "excludeSections": ["Roster", "Absent", "Session planning", "XP awarded"], "description": "The whole write-up with the author's line breaks preserved as '\\n', minus the excludeSections (the roster widgets, the GM's planning checklist and the XP ledger) and any markdown tables. Headings are kept as plain-text lines. Shown on the session's own page (session.html?id=...), reached from its timeline entry's 'Read the full account' button." },

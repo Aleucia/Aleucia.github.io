@@ -201,10 +201,18 @@ describe("character-data.js buildSessionJournal", () => {
 
   it("maps a session into a heading, its summary and a link to its full account", () => {
     const sessions = [
-      { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", summary: "Short.", body: "Long\nwrite-up." },
+      { id: "s1", name: "Session 1 - The forgotten Isles", date: "2026-09-20", gameDate: "3433-05-14", gameDateEnd: "3433-05-14", summary: "Short.", body: "Long\nwrite-up." },
     ];
     expect(buildSessionJournal(sessions)).toEqual([
-      { heading: "Session 1 - The forgotten Isles · 2026-09-20", summary: "Short.", href: "session.html?id=s1" },
+      {
+        heading: "Session 1 - The forgotten Isles",
+        summary: "Short.",
+        href: "session.html?id=s1",
+        dates: [
+          { label: "In game", value: "3433-05-14" },
+          { label: "Played", value: "2026-09-20" },
+        ],
+      },
     ]);
   });
 
@@ -368,5 +376,22 @@ describe("character-data.js sessionXpFor", () => {
     expect(sessionXpFor(xp, "Encounter")).toBeUndefined();
     expect(sessionXpFor(undefined, "Jeff")).toBeUndefined();
     expect(sessionXpFor(xp, undefined)).toBeUndefined();
+  });
+});
+
+describe("character-data.js sessionDates", () => {
+  it("shows an in-game range when the session's events span several days", () => {
+    expect(sessionDates({ gameDate: "3433-05-15", gameDateEnd: "3433-05-26", date: "2025-10-05" })).toEqual([
+      { label: "In game", value: "3433-05-15 – 3433-05-26" },
+      { label: "Played", value: "2025-10-05" },
+    ]);
+  });
+
+  it("leaves out the template's placeholder real-world date", () => {
+    expect(sessionDates({ gameDate: "3433-06-01", date: "2000-01-01" })).toEqual([{ label: "In game", value: "3433-06-01" }]);
+  });
+
+  it("gives an empty list for a session with neither date", () => {
+    expect(sessionDates({})).toEqual([]);
   });
 });

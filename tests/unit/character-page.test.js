@@ -152,6 +152,12 @@ describe("character-page.js session journal entries", () => {
     expect(link.textContent).toBe("Read the full account");
   });
 
+  it("shows the in-game and real-world dates under the heading", () => {
+    const dated = { ...entry, dates: [{ label: "In game", value: "3433-05-14" }, { label: "Played", value: "2025-06-22" }] };
+    const parts = [...timelineEntry(dated, 0).querySelectorAll(".timeline-entry-dates .session-date")].map((d) => d.textContent);
+    expect(parts).toEqual(["In game 3433-05-14", "Played 2025-06-22"]);
+  });
+
   it("shows the XP the logged-in character earned that session", () => {
     logInAs("Jeff");
     expect(timelineEntry(entry, 0).querySelector(".timeline-entry-xp").textContent).toBe("160 XP earned");

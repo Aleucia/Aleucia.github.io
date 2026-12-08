@@ -8,8 +8,8 @@
  * My Character previews) shows only each session's summary and links here.
  *
  * Depends on content-store.js, character-data.js (buildSessionJournal's
- * helpers: sessionDate, sessionSummary, isXpTable, sessionXpFor) and character-page.js
- * (xpTable, emptyState, viewerCharacterName, formatXp).
+ * helpers: sessionDates, sessionSummary, isXpTable, sessionXpFor) and character-page.js
+ * (xpTable, sessionDatesLine, emptyState, viewerCharacterName, formatXp).
  */
 async function initSessionPage() {
   const body = document.getElementById("pageBody");
@@ -34,9 +34,10 @@ function renderSession(session, characters, body) {
 
   const lead = document.getElementById("sessionLead");
   if (lead) {
-    const date = sessionDate(session);
-    lead.textContent = date || "";
-    lead.hidden = !date;
+    const dates = sessionDates(session);
+    lead.textContent = "";
+    if (dates.length) lead.appendChild(sessionDatesLine(dates, "session-account-dates"));
+    lead.hidden = !dates.length;
   }
 
   const article = document.createElement("article");

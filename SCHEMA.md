@@ -135,6 +135,12 @@ data shaped for a different schema version.
   `body` and the ledger as a table, the `TOTAL` row set apart and the logged-in
   character's column highlighted (`assets/js/session-page.js`, `xpTable()` in
   `assets/js/character-page.js`).
+  Schema 1.14.0 added `gameDate` / `gameDateEnd`, the in-game dates from Fantasy
+  Calendar's `fc-date` / `fc-end` keys, kept as the vault writes them (`3433-05-14`),
+  since the vault holds no calendar definition to name its months by. The timeline and
+  session page show "In game" (a range when the end differs) beside "Played", the
+  real-world `date` (see `sessionDates()` in `assets/js/character-data.js`). Reading a
+  hyphenated frontmatter key needs Obsidian Cast 1.10.0; an older one omits both.
   The Quest Log is covered by `quests` via `connectedQuests` once that frontmatter field
   is actually populated in the vault.
 - Quest cards on the Quest Log (`world.html?table=quests`) use the `quests` table's `image`

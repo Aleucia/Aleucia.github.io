@@ -629,6 +629,28 @@ button.timeline-entry-toggle:focus-visible {
   color: var(--gold-dim);
 }
 
+/* A session's in-game and real-world dates, on the timeline and its page. */
+.session-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-family: 'Cinzel', serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--text-light);
+}
+
+.timeline-entry-dates {
+  margin: -2px 0 6px;
+}
+
+.session-date-label {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+}
+
 .timeline-entry-xp {
   margin-top: 6px;
   font-family: 'Cinzel', serif;
