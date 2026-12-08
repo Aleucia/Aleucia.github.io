@@ -5,7 +5,7 @@
 //   every spell, with small "intermediate" circles for levels 1-3, a
 //   pentagram tier from 4th level, a ticked outer ring at 8th and corner
 //   brackets at 9th.
-// * Three inner circles hold the school, save and effect, as alchemical sigils.
+// * Three inner circles hold the school, save and effect as drawn sigils.
 // * Six symbols are written around the outer ring, clockwise from the top:
 //   components, area, duration, range, target, casting time (action).
 //
@@ -37,43 +37,175 @@ const GLYPH_SYMBOLS = {
     "Indefinite": "∞", "Special": "ß"
   },
   concentration: "☾",
-  // The three inner circles are written in alchemical sigils, each chosen
-  // for what the substance or vessel stood for.
-  school: {
-    "Abjuration": "🝥",    // crucible: the vessel that holds against the fire
-    "Conjuration": "🝪",   // alembic: draws a thing forth
-    "Divination": "🝐",    // caduceus: Hermes, bearer of hidden knowledge
-    "Enchantment": "🜍",   // sulphur: the soul and its passions
-    "Evocation": "🜂",     // fire: raw elemental force
-    "Illusion": "🜐",      // sublimate of mercury: the ever-changing
-    "Necromancy": "🝎",    // caput mortuum: the "dead head", the residue of death
-    "Transmutation": "🜎"  // philosophers' sulphur: the transmuting stone
-  },
-  save: {
-    "None": "∅",
-    "Strength": "🜜",      // iron ore
-    "Dexterity": "☿",     // quicksilver
-    "Constitution": "🜘",  // rock salt: the body
-    "Intelligence": "🝇",  // spirit
-    "Wisdom": "🜛",        // silver: the moon, reflection
-    "Charisma": "🜚",      // gold: the sun
-    "Melee Attack": "🜟",  // regulus of iron: the blade
-    "Ranged Attack": "🝑"  // trident
-  },
-  partialEffect: "🝲",     // half dram: half damage on a save
-  effect: {
-    "Aggressive": "🜺",    // arsenic: poison, harm
-    "Defensive": "🝙",     // brick: walls
-    "Control": "🝓",       // lodestone: binds and compels
-    "Mobility": "🜁",      // air
-    "Utility": "🝭",       // retort: the working vessel
-    "Summoning": "🜈"      // aqua vitae: the water of life
-  },
   target: {
     "None": "∅", "Self": "§", "Target(s)": "⊹", "Area": "⛶", "Objects": "❐", "Creature": "🜶",
     "You can see": "∢", "Can understand you": "⛤", "Choose": "∵"
   }
 };
+
+// The three inner circles hold drawn sigils rather than font characters:
+// each is a stroked path in a 40-unit box centred on its circle, built from
+// a staff, crescents, rings, triangles and small terminal rings, in the
+// manner of a summoning circle's seals. Dots are filled.
+function sgLine(x1, y1, x2, y2) {
+  return "M" + x1 + " " + y1 + "L" + x2 + " " + y2;
+}
+function sgPoly(points, closed) {
+  return "M" + points.map(function (p) { return p[0] + " " + p[1]; }).join("L") + (closed ? "Z" : "");
+}
+function sgRing(cx, cy, r) {
+  return "M" + (cx - r) + " " + cy + "a" + r + " " + r + " 0 1 0 " + 2 * r + " 0a" + r + " " + r + " 0 1 0 " +
+    -2 * r + " 0";
+}
+// An arc from one point to another; sweep 1 bends clockwise.
+function sgArc(x1, y1, x2, y2, r, sweep, large) {
+  return "M" + x1 + " " + y1 + "A" + r + " " + r + " 0 " + (large ? 1 : 0) + " " + sweep + " " + x2 + " " + y2;
+}
+// A crescent of radius r whose horns point towards `deg` (0 = right, -90 = up).
+function sgCrescent(cx, cy, r, deg) {
+  const a = deg * Math.PI / 180;
+  const vx = -Math.sin(a) * r, vy = Math.cos(a) * r;
+  const h1 = [glyphFmt(cx + vx), glyphFmt(cy + vy)], h2 = [glyphFmt(cx - vx), glyphFmt(cy - vy)];
+  return "M" + h1.join(" ") + "A" + r + " " + r + " 0 0 1 " + h2.join(" ") +
+    "A" + r * 1.45 + " " + r * 1.45 + " 0 0 0 " + h1.join(" ");
+}
+// An open bowl of radius r whose mouth faces `deg` (-90 = up).
+function sgBowl(cx, cy, r, deg) {
+  const a = deg * Math.PI / 180;
+  const vx = -Math.sin(a) * r, vy = Math.cos(a) * r;
+  return "M" + glyphFmt(cx + vx) + " " + glyphFmt(cy + vy) + "A" + r + " " + r + " 0 0 1 " +
+    glyphFmt(cx - vx) + " " + glyphFmt(cy - vy);
+}
+
+const GLYPH_SIGILS = {
+  school: {
+    // A dome over a threshold: the ward.
+    "Abjuration": {
+      d: [sgArc(-14, 3, 14, 3, 14, 1), sgLine(-19, 3, 19, 3), sgLine(0, -18, 0, 13), sgLine(-6, 9, 6, 9),
+        sgRing(0, 16.5, 3.5)].join(""),
+      dots: [[0, -4, 2.5]]
+    },
+    // A vessel with a thing rising out of it.
+    "Conjuration": {
+      d: [sgPoly([[-15, -2], [15, -2], [0, 18]], true), sgLine(0, -2, 0, -18), sgLine(-6, -12, 0, -18),
+        sgLine(6, -12, 0, -18), sgLine(-8, -8, 8, -8)].join(""),
+      dots: [[0, 5, 2.5]]
+    },
+    // The open eye under a crowned staff.
+    "Divination": {
+      d: [sgArc(-18, 4, 18, 4, 24, 1), sgArc(-18, 4, 18, 4, 24, 0), sgRing(0, 4, 5), sgLine(0, -5, 0, -18),
+        sgLine(-5, -13, 5, -13)].join(""),
+      dots: [[0, 4, 2]]
+    },
+    // Horns over a ring, the staff splitting into a fork: the lure.
+    "Enchantment": {
+      d: [sgCrescent(0, -12, 9, -90), sgRing(0, 3, 6), sgLine(0, 9, 0, 13), sgLine(0, 13, -6, 19),
+        sgLine(0, 13, 6, 19)].join("")
+    },
+    // A burst of rays from a single point.
+    "Evocation": {
+      d: [sgRing(0, 0, 5)].concat([0, 45, 90, 135, 180, 225, 270, 315].map(function (deg, i) {
+        const a = deg * Math.PI / 180, r2 = i % 2 ? 13 : 19;
+        return sgLine(glyphFmt(8 * Math.cos(a)), glyphFmt(8 * Math.sin(a)),
+          glyphFmt(r2 * Math.cos(a)), glyphFmt(r2 * Math.sin(a)));
+      })).join(""),
+      dots: [[0, 0, 2]]
+    },
+    // Two crescents back to back on a line: the mirror.
+    "Illusion": {
+      d: [sgCrescent(-13, 0, 11, 180), sgCrescent(13, 0, 11, 0), sgLine(-19, 0, 19, 0)].join(""),
+      dots: [[-19, 0, 2], [19, 0, 2]]
+    },
+    // Downturned horns over an inverted cross.
+    "Necromancy": {
+      d: [sgCrescent(0, -8, 11, 90), sgLine(0, -8, 0, 13), sgLine(-8, 7, 8, 7), sgRing(0, 16.5, 3.5)].join(""),
+      dots: [[-8, 7, 1.8], [8, 7, 1.8]]
+    },
+    // The serpent's ring, turning back on itself.
+    "Transmutation": {
+      d: [sgArc(14.1, 5.1, 7.5, -13, 15, 1, true), sgLine(7.5, -13, 0.3, -12.5), sgLine(7.5, -13, 4.3, -19.5),
+        sgPoly([[0, -8], [7, 4], [-7, 4]], true)].join(""),
+      dots: [[0, 0, 1.8]]
+    }
+  },
+  save: {
+    "None": { d: [sgRing(0, 0, 13), sgLine(-14, 14, 14, -14)].join("") },
+    // The hammer.
+    "Strength": {
+      d: [sgPoly([[-11, -17], [11, -17], [11, -9], [-11, -9]], true), sgLine(0, -9, 0, 13), sgRing(0, 16.5, 3.5)].join("")
+    },
+    // The serpent: quick and turning.
+    "Dexterity": {
+      d: [sgArc(0, -16, 0, 0, 8, 0), sgArc(0, 0, 0, 16, 8, 1)].join(""),
+      dots: [[0, -16, 2.2], [0, 16, 2.2]]
+    },
+    // The square of the body, its heart within.
+    "Constitution": {
+      d: [sgPoly([[-12, -12], [12, -12], [12, 12], [-12, 12]], true), sgRing(0, 0, 5),
+        sgLine(-12, -12, -17, -17), sgLine(12, -12, 17, -17), sgLine(-12, 12, -17, 17), sgLine(12, 12, 17, 17)].join("")
+    },
+    // The triangle of the mind over its foundation.
+    "Intelligence": {
+      d: [sgPoly([[0, -17], [14, 8], [-14, 8]], true), sgLine(-18, 14, 18, 14), sgLine(0, 8, 0, 14)].join(""),
+      dots: [[0, -1, 2.5]]
+    },
+    // The moon, and what it shows.
+    "Wisdom": {
+      d: [sgCrescent(-3, 0, 14, 0)].join(""),
+      dots: [[8, 0, 3]]
+    },
+    // The crown.
+    "Charisma": {
+      d: [sgPoly([[-15, 8], [-15, -8], [-7.5, 1], [0, -14], [7.5, 1], [15, -8], [15, 8]], true),
+        sgLine(-15, 14, 15, 14)].join(""),
+      dots: [[-15, -11.5, 2], [0, -17.5, 2], [15, -11.5, 2]]
+    },
+    // The blade, point up.
+    "Melee Attack": {
+      d: [sgPoly([[-3, 6], [-3, -12], [0, -19], [3, -12], [3, 6]], false), sgLine(-10, 6, 10, 6), sgLine(0, 6, 0, 13),
+        sgRing(0, 16.5, 3.5)].join("")
+    },
+    // The bow and its arrow.
+    "Ranged Attack": {
+      d: [sgArc(-4, -17, -4, 17, 19, 0), sgLine(-4, -17, -4, 17), sgLine(-18, 0, 18, 0), sgLine(18, 0, 12, -5),
+        sgLine(18, 0, 12, 5), sgLine(-18, 0, -21, -4), sgLine(-14, 0, -17, -4)].join("")
+    }
+  },
+  effect: {
+    // The trident.
+    "Aggressive": {
+      d: [sgLine(0, -18, 0, 13), sgBowl(0, -12, 11, -90), sgLine(-11, -12, -11, -17), sgLine(11, -12, 11, -17),
+        sgLine(-4, -14, 0, -18), sgLine(4, -14, 0, -18), sgRing(0, 16.5, 3.5)].join("")
+    },
+    // The shield.
+    "Defensive": {
+      d: ["M-13 -15L13 -15L13 0Q13 12 0 18Q-13 12 -13 0Z", sgLine(0, -15, 0, 18), sgLine(-13, -4, 13, -4)].join("")
+    },
+    // Two rings bound together: the chain.
+    "Control": {
+      d: [sgRing(-6, 0, 9), sgRing(6, 0, 9), sgLine(0, -18, 0, 18)].join(""),
+      dots: [[0, -18, 2], [0, 18, 2]]
+    },
+    // Wings on a rising arrow.
+    "Mobility": {
+      d: [sgLine(0, 16, 0, -18), sgLine(-6, -12, 0, -18), sgLine(6, -12, 0, -18), sgArc(0, 0, -17, -8, 18, 1),
+        sgArc(0, 0, 17, -8, 18, 0), sgArc(0, 7, -13, 1, 15, 1), sgArc(0, 7, 13, 1, 15, 0)].join("")
+    },
+    // The key.
+    "Utility": {
+      d: [sgRing(-11, 0, 6), sgLine(-5, 0, 19, 0), sgLine(12, 0, 12, 7), sgLine(17, 0, 17, 6)].join(""),
+      dots: [[-11, 0, 2]]
+    },
+    // A crescent rising out of the ring: a thing called up.
+    "Summoning": {
+      d: [sgRing(0, 10, 7), sgLine(0, 3, 0, -9), sgCrescent(0, -9, 9, -90), sgLine(-4, 10, 4, 10)].join("")
+    }
+  }
+};
+
+// The mark for an effect that still lands on a successful save: a half-filled
+// seal on the rim of the effect's circle.
+const GLYPH_PARTIAL_SIGIL = { d: sgRing(0, 0, 7), half: true };
 
 const GLYPH_NUMBER_WORDS = {
   a: 1, an: 1, the: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
@@ -227,7 +359,7 @@ function spellGlyphAttributes(spell) {
   const slug = String(spell.id || "").split("/").pop();
   return Object.assign({
     level: Math.max(0, Math.min(9, Number(spell.level) || 0)),
-    school: GLYPH_SYMBOLS.school[spell.school] ? spell.school : null,
+    school: GLYPH_SIGILS.school[spell.school] ? spell.school : null,
     action: glyphCastingTime(spell),
     ritual: !!spell.ritual,
     range: range,
@@ -249,9 +381,6 @@ function glyphWithCount(attr, symbols) {
 function spellGlyphSymbols(attrs) {
   const c = attrs.components;
   return {
-    school: attrs.school ? GLYPH_SYMBOLS.school[attrs.school] : "",
-    save: GLYPH_SYMBOLS.save[attrs.save.value],
-    effect: (attrs.effect.partial ? GLYPH_SYMBOLS.partialEffect : "") + GLYPH_SYMBOLS.effect[attrs.effect.value],
     components: [
       c.verbal ? GLYPH_SYMBOLS.verbal : "",
       c.somatic ? GLYPH_SYMBOLS.somatic : "",
@@ -361,6 +490,26 @@ function glyphDescribe(attrs) {
   ].join("; ");
 }
 
+// The inner circles ("seals") and the scale their 40-unit sigils are drawn at.
+const GLYPH_SEAL_RADIUS = 42;
+const GLYPH_SIGIL_SCALE = 1.4;
+
+// One sigil, drawn centred on (cx, cy).
+function glyphSigil(sigil, name, cx, cy) {
+  const parts = ['<g class="glyph-sigil" data-sigil="' + glyphEscape(name) + '" transform="translate(' +
+    glyphFmt(cx) + " " + glyphFmt(cy) + ") scale(" + GLYPH_SIGIL_SCALE + ')">'];
+  if (sigil.half) {
+    parts.push('<circle r="7" stroke-width="2" class="glyph-fill"/>',
+      '<path d="M-7 0A7 7 0 0 0 7 0Z" fill="currentColor" stroke="none"/>');
+  }
+  parts.push('<path fill="none" stroke-width="2" stroke-linejoin="round" d="' + sigil.d + '"/>');
+  (sigil.dots || []).forEach(function (dot) {
+    parts.push('<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="' + dot[2] + '" fill="currentColor" stroke="none"/>');
+  });
+  parts.push("</g>");
+  return parts.join("");
+}
+
 // The glyph as an SVG string. `uid` keeps the ring path's id unique when
 // several glyphs share a page.
 function spellGlyphSvg(spell, uid) {
@@ -377,11 +526,15 @@ function spellGlyphSvg(spell, uid) {
   });
 
   const inner = [
-    ["school", 300, 184.53], ["save", 200, 357.735], ["effect", 400, 357.735]
+    ["school", attrs.school, 300, 184.53], ["save", attrs.save.value, 200, 357.735],
+    ["effect", attrs.effect.value, 400, 357.735]
   ].map(function (slot) {
-    return glyphCircle(slot[1], slot[2], 30, 2, true) +
-      '<text class="glyph-symbol" x="' + slot[1] + '" y="' + slot[2] + '" font-size="40" text-anchor="middle"' +
-      ' dominant-baseline="central" fill="currentColor" stroke="none">' + glyphEscape(symbols[slot[0]]) + "</text>";
+    let out = glyphCircle(slot[2], slot[3], GLYPH_SEAL_RADIUS, 2.5, true);
+    if (slot[1]) out += glyphSigil(GLYPH_SIGILS[slot[0]][slot[1]], slot[0] + " " + slot[1], slot[2], slot[3]);
+    if (slot[0] === "effect" && attrs.effect.partial) {
+      out += glyphSigil(GLYPH_PARTIAL_SIGIL, "partial", slot[2], slot[3] + GLYPH_SEAL_RADIUS);
+    }
+    return out;
   });
 
   return [
