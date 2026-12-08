@@ -117,11 +117,12 @@ function extractOwnedItems(record, edges, items) {
     });
 }
 
-// The recipes a character knows. There is no recipe field on the character
-// note, so this follows the same "owns" edges as items: a recipe owned
-// directly (a loose recipe card), and every recipe in a recipe book the
+// The recipes a character knows: a recipe owned directly (a loose recipe
+// card, via an "owns" edge like items), every recipe in a recipe book the
 // character owns (a book shares its id with its items-table record, and the
-// books table embeds its recipes — see data-schema.json's "books" table).
+// books table embeds its recipes — see data-schema.json's "books" table),
+// recipes on their knownRecipes list, and every Default recipe one of their
+// craftingSkills professions can attempt (its tier or below, or one above).
 // Deduplicated by recipe id; each entry lists the owned books it is found in
 // and whether it has its own page in the recipes table.
 function extractKnownRecipes(record, edges, recipes, books) {
@@ -162,6 +163,27 @@ function extractKnownRecipes(record, edges, recipes, books) {
         });
       }
     });
+
+  (record.knownRecipes || []).forEach(function (id) {
+    if (recipesById[id]) add(id);
+  });
+
+  const tiers = ["novice", "competent", "advanced", "master"];
+  const reach = {};
+  (record.craftingSkills || []).forEach(function (skill) {
+    if (!skill || !skill.profession) return;
+    const key = String(skill.profession).trim().toLowerCase();
+    reach[key] = Math.max(reach[key] === undefined ? -1 : reach[key], Math.max(0, tiers.indexOf(String(skill.tier || "").trim().toLowerCase())));
+  });
+  recipes.forEach(function (r) {
+    if (String(r.recipeSource || "").toLowerCase() !== "default") return;
+    const tier = Math.max(0, tiers.indexOf(String(r.craftingTier || "").trim().toLowerCase()));
+    const reachable = (r.crafter || []).some(function (c) {
+      const own = reach[String(c).trim().toLowerCase()];
+      return own !== undefined && tier <= own + 1;
+    });
+    if (reachable) add(r.id);
+  });
 
   return known.sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
 }

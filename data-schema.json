@@ -1,9 +1,9 @@
 {
-  "version": "1.12.0",
+  "version": "1.13.0",
   "description": "Data contract for the Aleucia site. The Obsidian Cast plugin (thocking2/Obsidian-cast), running against the Aleucia vault, reads this file at build time and writes data/*.json to match it. This repo owns the contract and all layout/rendering; the plugin owns filling it from the vault.",
   "compat": {
     "policy": "semver. MAJOR = a table or field was removed/renamed/retyped (breaks existing exporters). MINOR = a new table or new optional field was added (old exporters still validate, just omit it). PATCH = docs/description changes only, no shape change.",
-    "minPluginVersion": "1.5.0"
+    "minPluginVersion": "1.10.0"
   },
   "conventions": {
     "id": "Every entity's id is the vault-relative file path run through fileToSlug: strip a trailing '.md', replace any character outside [a-zA-Z0-9/_-] with '-', collapse repeated '-', lowercase. Path separators ('/') are preserved, so an id looks like '1-party/the-filthy-casuals/aerin'. This must match Obsidian-cast's src/publisher/markdown-processor.ts fileToSlug() exactly — the two repos share this function's behavior as part of the contract, not just its output.",
@@ -54,6 +54,8 @@
         { "name": "connectedGroups", "type": "link[] -> organisations", "source": "frontmatter:Connected_Groups" },
         { "name": "knownSpells", "type": "link[] -> spells", "source": "frontmatter:known_spells", "description": "Spells the character has learned (cantrips and spellbook). Only the spells listed here are exported to the spells table." },
         { "name": "preparedSpells", "type": "link[] -> spells", "source": "frontmatter:prepared_spells", "description": "Spells the character currently has prepared." },
+        { "name": "knownRecipes", "type": "link[] -> recipes", "source": "frontmatter:known_recipes", "description": "Recipes the character has been taught outright, beyond those their professions know by default and those in recipe books they own." },
+        { "name": "craftingSkills", "type": "array", "source": "frontmatter:crafting_skills", "shape": [{ "profession": "string", "tier": "string (Novice, Competent, Advanced or Master)" }], "description": "The character's crafting professions and their tier in each, from the vault's Crafting tab. Every Default recipe one of these professions can attempt (at its tier or below, or one tier above) is exported to the recipes table." },
         { "name": "tags", "type": "string[]", "source": "frontmatter:tags" }
       ],
       "relatedVia": "relationships table (subjectTable/objectTable == 'characters'); item and correspondence ownership are both 'owns' edges there, not fields on this record."
@@ -179,7 +181,7 @@
     "recipes": {
       "kind": "entity",
       "path": "data/recipes.json",
-      "description": "Crafting recipes, checked against a real vault note (a 'Recipe - Ale mug' note tagged Category/Recipe): a recipe is its own entity, distinct from the item(s) it produces, not an item record with 'crafting' populated. Declares what it consumes (crafting_ingredients) and what it produces (recipeOutput), both referencing entries in the items table.",
+      "description": "Crafting recipes, checked against a real vault note (a 'Recipe - Ale mug' note tagged Category/Recipe): a recipe is its own entity, distinct from the item(s) it produces, not an item record with 'crafting' populated. Declares what it consumes (crafting_ingredients) and what it produces (recipeOutput), both referencing entries in the items table. Published when folder rules select it, when a player character can craft it (a Default recipe one of their craftingSkills professions can attempt, or one on their known_recipes list), or embedded in a published recipe book (see books).",
       "vaultSource": {
         "match": "tags contains 'Category/Recipe'"
       },
@@ -194,13 +196,15 @@
         { "name": "craftingTools", "type": "string[]", "source": "frontmatter:crafting_tools" },
         { "name": "craftingTime", "type": "number", "source": "frontmatter:crafting_time" },
         { "name": "baseSuccess", "type": "number", "source": "frontmatter:baseSuccess" },
+        { "name": "recipeSource", "type": "string", "source": "frontmatter:recipe_source", "description": "'Default' (known to every crafter of the profession at its tier) or 'Manual' (learned from a recipe book or a teacher)." },
         {
           "name": "ingredients",
           "type": "array",
-          "description": "What this recipe consumes.",
+          "description": "What this recipe consumes. Every entry has the ingredient's name; item only when the ingredient is a published item (raw materials often aren't).",
           "shape": [
             {
-              "item": "link -> items",
+              "name": "string",
+              "item": "link -> items (omitted when not published)",
               "qty": "number",
               "required": "boolean (from the Required/Optional select field)"
             }
@@ -213,7 +217,8 @@
           "description": "What this recipe produces. An array since a recipe could in principle name more than one output item, though the checked example produces one.",
           "shape": [
             {
-              "item": "link -> items",
+              "name": "string",
+              "item": "link -> items (omitted when not published)",
               "qty": "number"
             }
           ],
@@ -342,6 +347,7 @@
         { "name": "object", "type": "link -> characters | npcs | organisations | locations | items | correspondence", "required": true, "description": "Items and correspondence are both valid objects for the 'owns' type — ownership/possession (e.g. a character's inventory, or a letter they've kept rather than sent/received) is expressed here rather than as a field on the character record." },
         { "name": "rank", "type": "number | omitted", "description": "Only present on membership-style edges (member, member-of, employee, ...), from a membership entry's rank field." },
         { "name": "status", "type": "string | omitted", "description": "Only present on membership-style edges, e.g. 'Active', 'Banned'." },
+        { "name": "qty", "type": "number | omitted", "description": "Only on 'owns' edges from a character's char_items: how many of the item they hold, when it isn't 1 (an {item, qty} stack, or the same item listed more than once)." },
         { "name": "generatedInverse", "type": "boolean", "description": "true if this edge was synthesized from another edge's declared inverse (per relationship-types.json), rather than read directly from frontmatter." }
       ]
     },
