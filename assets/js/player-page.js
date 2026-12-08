@@ -193,7 +193,7 @@ const PLAYER_SECTION_PREVIEWS = {
 
 function previewItems(profile, preview) {
   if (!profile.items.length) {
-    preview.appendChild(emptyState("No magic items recorded yet — check back as the chronicle grows."));
+    preview.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
   const grid = document.createElement("div");

@@ -89,7 +89,7 @@ describe("player-page.js buildPlayerSection", () => {
     const items = [1, 2, 3, 4, 5].map((n) => ({ id: "i" + n, name: "Item " + n }));
     const section = buildPlayerSection("items", profileWith({ items }));
 
-    expect(section.querySelector(".player-section-title").textContent).toBe("Magic Items");
+    expect(section.querySelector(".player-section-title").textContent).toBe("Inventory");
     expect(section.querySelectorAll(".card")).toHaveLength(PLAYER_PAGE_PREVIEW_SIZE);
     const button = section.querySelector(".player-section-btn");
     expect(button.getAttribute("href")).toBe("character.html?section=items");
