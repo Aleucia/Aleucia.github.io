@@ -119,7 +119,7 @@ function renderCharacterHeader(profile, name) {
   const info = document.createElement("div");
   info.className = "character-header-info";
 
-  const title = document.createElement("p");
+  const title = document.createElement("div");
   title.className = "character-header-name";
   title.textContent = name;
   info.appendChild(title);
@@ -320,7 +320,8 @@ function renderTimeline(profile, body) {
 function timelineEntry(entry, index) {
   const summary = entry.summary;
   const details = entry.details !== undefined ? entry.details : entry.text;
-  const expandable = !!summary && !!details && details !== summary;
+  const xp = entry.xp;
+  const expandable = !!summary && ((!!details && details !== summary) || !!xp);
 
   const item = document.createElement("div");
   item.className = "timeline-entry";
@@ -361,9 +362,12 @@ function timelineEntry(entry, index) {
     panel.className = "timeline-entry-details";
     panel.id = panelId;
     panel.hidden = true;
-    const detailsText = document.createElement("p");
-    detailsText.textContent = details;
-    panel.appendChild(detailsText);
+    if (details && details !== summary) {
+      const detailsText = document.createElement("p");
+      detailsText.textContent = details;
+      panel.appendChild(detailsText);
+    }
+    if (xp) panel.appendChild(xpTable(xp, entry.xpHighlight));
 
     toggle.addEventListener("click", function () {
       const isOpen = toggle.getAttribute("aria-expanded") === "true";
@@ -379,6 +383,75 @@ function timelineEntry(entry, index) {
   }
 
   return item;
+}
+
+// A session's "XP awarded" ledger ({ columns, rows }, see data-schema.json)
+// as a table: one row per encounter, the TOTAL row set apart at the foot, and
+// `highlight` (the viewer's own character on their Session Journals page)
+// marking that character's column. Wide ledgers scroll sideways rather than
+// squeezing every column.
+function xpTable(xp, highlight) {
+  const wrap = document.createElement("div");
+  wrap.className = "xp-ledger";
+
+  const title = document.createElement("div");
+  title.className = "xp-ledger-title";
+  title.textContent = "XP awarded";
+  wrap.appendChild(title);
+
+  const scroller = document.createElement("div");
+  scroller.className = "xp-ledger-scroll";
+  const table = document.createElement("table");
+  table.className = "xp-table";
+
+  const highlightKey = highlight ? String(highlight).trim().toLowerCase() : "";
+  const highlightIndex = highlightKey
+    ? xp.columns.findIndex(function (c) { return String(c).trim().toLowerCase() === highlightKey; })
+    : -1;
+  const markCell = function (cell, i) {
+    if (i === 0) cell.className = "xp-table-label";
+    if (i === highlightIndex) cell.classList.add("xp-table-own");
+  };
+
+  const head = document.createElement("thead");
+  const headRow = document.createElement("tr");
+  xp.columns.forEach(function (column, i) {
+    const th = document.createElement("th");
+    th.scope = "col";
+    th.textContent = column;
+    markCell(th, i);
+    headRow.appendChild(th);
+  });
+  head.appendChild(headRow);
+  table.appendChild(head);
+
+  const bodyRows = [];
+  const totalRows = [];
+  xp.rows.forEach(function (row) {
+    (/^\s*total\s*$/i.test(row[0] || "") ? totalRows : bodyRows).push(row);
+  });
+  const section = function (tag, rows) {
+    if (!rows.length) return;
+    const group = document.createElement(tag);
+    rows.forEach(function (row) {
+      const tr = document.createElement("tr");
+      xp.columns.forEach(function (_column, i) {
+        const cell = document.createElement(i === 0 ? "th" : "td");
+        if (i === 0) cell.scope = "row";
+        cell.textContent = row[i] !== undefined && row[i] !== null ? String(row[i]) : "";
+        markCell(cell, i);
+        tr.appendChild(cell);
+      });
+      group.appendChild(tr);
+    });
+    table.appendChild(group);
+  };
+  section("tbody", bodyRows);
+  section("tfoot", totalRows);
+
+  scroller.appendChild(table);
+  wrap.appendChild(scroller);
+  return wrap;
 }
 
 function renderQuests(profile, body) {

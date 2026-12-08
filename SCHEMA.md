@@ -126,6 +126,12 @@ data shaped for a different schema version.
   are hidden. See `buildTimeline()` in `assets/js/character-data.js`. The
   `excludeSections` key needs Obsidian Cast 1.5.0, so `compat.minPluginVersion` is 1.5.0.
   An older plugin would export the whole note, GM sections included.
+  Schema 1.13.0 added `xp`: the note's `XP awarded` ledger, which `body` leaves out, as
+  `{ columns, rows }` (a field of type `table` reading its `sections`; needs Obsidian Cast
+  1.10.0, and an older plugin simply omits it, so `minPluginVersion` stays 1.5.0). It is
+  shown as a table under the write-up in each expanded journal entry, with the `TOTAL`
+  row set apart and the viewer's own character's column highlighted on their own
+  Session Journals page (see `xpTable()` in `assets/js/character-page.js`).
   The Quest Log is covered by `quests` via `connectedQuests` once that frontmatter field
   is actually populated in the vault.
 - Quest cards on the Quest Log (`world.html?table=quests`) use the `quests` table's `image`

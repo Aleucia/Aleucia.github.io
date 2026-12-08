@@ -673,6 +673,79 @@ button.timeline-entry-toggle:focus-visible {
   white-space: pre-wrap;
 }
 
+/* A session's "XP awarded" ledger, under the write-up in an expanded entry
+   (see xpTable() in character-page.js). */
+.xp-ledger {
+  margin-top: 18px;
+}
+
+.xp-ledger-title {
+  font-size: 0.8rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.xp-ledger-scroll {
+  overflow-x: auto;
+}
+
+.xp-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: 'IM Fell English', 'Georgia', serif;
+  font-size: 0.95rem;
+  color: var(--text-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-table th,
+.xp-table td {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(200, 168, 75, 0.18);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.xp-table thead th {
+  font-family: 'Cinzel', serif;
+  font-size: 0.72rem;
+  font-weight: normal;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  border-bottom: 1px solid var(--gold-dim);
+  vertical-align: bottom;
+}
+
+.xp-table .xp-table-label {
+  text-align: left;
+  font-weight: normal;
+  white-space: normal;
+  min-width: 10em;
+}
+
+.xp-table tbody tr:hover {
+  background: var(--gold-glow);
+}
+
+.xp-table tfoot th,
+.xp-table tfoot td {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  border-top: 1px solid var(--gold-dim);
+  border-bottom: none;
+}
+
+.xp-table .xp-table-own {
+  background: rgba(200, 168, 75, 0.1);
+}
+
+.xp-table thead .xp-table-own,
+.xp-table tfoot .xp-table-own {
+  color: #f0d98a;
+}
+
 .tag-list {
   display: flex;
   flex-wrap: wrap;

@@ -203,10 +203,14 @@ function extractCorrespondence(record, edges, correspondence) {
 // A character's session journals: only the sessions that list them as an
 // attendee. A session with no attendees recorded appears only in the full
 // list (journals.html, see buildSessionJournal).
+// Each entry's XP ledger highlights this character's own column.
 function buildTimeline(record, sessions) {
   return buildSessionJournal(sessions.filter(function (session) {
     return (session.attendees || []).indexOf(record.id) !== -1;
-  }));
+  })).map(function (entry) {
+    if (entry.xp && record.name) entry.xpHighlight = record.name;
+    return entry;
+  });
 }
 
 // Session journals come from the `sessions` table (see data-schema.json). A
@@ -236,6 +240,7 @@ function buildSessionJournal(sessions, namesById) {
         summary: sessionSummary(session),
         details: session.body,
       };
+      if (isXpTable(session.xp)) journal.xp = session.xp;
       if (namesById) {
         journal.attendees = (session.attendees || [])
           .map(function (id) { return namesById[id]; })
@@ -243,6 +248,15 @@ function buildSessionJournal(sessions, namesById) {
       }
       return journal;
     });
+}
+
+// A session's `xp` ledger is { columns: string[], rows: string[][] } (see
+// data-schema.json). Anything else (an older export, a hand edit) is ignored
+// rather than half-rendered.
+function isXpTable(xp) {
+  return !!xp && Array.isArray(xp.columns) && xp.columns.length > 0 &&
+    Array.isArray(xp.rows) && xp.rows.length > 0 &&
+    xp.rows.every(function (row) { return Array.isArray(row); });
 }
 
 // The Session Journal template's own defaults, left in notes nobody has

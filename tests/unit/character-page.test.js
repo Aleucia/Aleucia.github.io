@@ -117,3 +117,37 @@ describe("character-page.js renderSpellbook", () => {
     expect(card.querySelector("summary.spell-row")).not.toBeNull();
   });
 });
+
+describe("character-page.js session XP ledger", () => {
+  const xp = {
+    columns: ["Encounter", "encounter xp", "Jeff", "Petra"],
+    rows: [
+      ["Ruins", "600", "100", "200"],
+      ["Shipwreck", "300", "60", ""],
+      ["TOTAL", "", "160", "200"],
+    ],
+  };
+
+  it("renders the ledger in the expanded entry, TOTAL row in the footer", () => {
+    const item = timelineEntry({ heading: "Session 1", summary: "Short.", details: "Long write-up.", xp }, 0);
+    const table = item.querySelector(".timeline-entry-details table.xp-table");
+    expect(table).not.toBeNull();
+    expect([...table.querySelectorAll("thead th")].map((th) => th.textContent)).toEqual(xp.columns);
+    expect(table.querySelectorAll("tbody tr")).toHaveLength(2);
+    expect([...table.querySelectorAll("tfoot tr > *")].map((c) => c.textContent)).toEqual(["TOTAL", "", "160", "200"]);
+    expect(item.querySelector(".timeline-entry-details p").textContent).toBe("Long write-up.");
+  });
+
+  it("highlights the viewer's own character column", () => {
+    const item = timelineEntry({ heading: "Session 1", summary: "Short.", details: "Long.", xp, xpHighlight: "Petra" }, 0);
+    const own = [...item.querySelectorAll(".xp-table-own")].map((c) => c.textContent);
+    expect(own).toEqual(["Petra", "200", "", "200"]);
+  });
+
+  it("is expandable for a session with a ledger but no write-up", () => {
+    const item = timelineEntry({ heading: "Session 1", summary: "Short.", xp }, 0);
+    expect(item.querySelector("button.timeline-entry-toggle")).not.toBeNull();
+    expect(item.querySelector(".timeline-entry-details p")).toBeNull();
+    expect(item.querySelector(".xp-table")).not.toBeNull();
+  });
+});

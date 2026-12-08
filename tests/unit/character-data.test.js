@@ -313,3 +313,33 @@ describe("character-data.js extractKnownRecipes", () => {
     expect(extractKnownRecipes(record, edges, recipes, books)).toEqual([]);
   });
 });
+
+describe("character-data.js session XP ledgers", () => {
+  const xp = {
+    columns: ["Encounter", "encounter xp", "Jeff", "Petra"],
+    rows: [
+      ["Ruins", "600", "100", "200"],
+      ["TOTAL", "", "100", "200"],
+    ],
+  };
+
+  it("passes a session's xp table through to its journal entry", () => {
+    const [entry] = buildSessionJournal([{ id: "s1", name: "Session 1", summary: "Short.", xp }]);
+    expect(entry.xp).toEqual(xp);
+  });
+
+  it("ignores an xp value that isn't a { columns, rows } table", () => {
+    const [a, b] = buildSessionJournal([
+      { id: "s1", name: "Session 1", xp: "Ruins 600" },
+      { id: "s2", name: "Session 2", xp: { columns: ["Encounter"], rows: [] } },
+    ]);
+    expect(a.xp).toBeUndefined();
+    expect(b.xp).toBeUndefined();
+  });
+
+  it("marks the character's own column on their timeline", () => {
+    const record = { id: "c1", name: "Petra" };
+    const [entry] = buildTimeline(record, [{ id: "s1", name: "Session 1", attendees: ["c1"], xp }]);
+    expect(entry.xpHighlight).toBe("Petra");
+  });
+});
