@@ -702,3 +702,39 @@ describe("world.js renderDetail relationship graph", () => {
     expect(calls[0].options.tables).toEqual(["characters", "npcs", "organisations"]);
   });
 });
+
+describe("world.js formatCoins", () => {
+  it("splits decimal gold into gp, sp and cp", () => {
+    expect(formatCoins(0.15)).toBe("1 sp 5 cp");
+    expect(formatCoins(0.04)).toBe("4 cp");
+    expect(formatCoins(0.5)).toBe("5 sp");
+    expect(formatCoins(2.3)).toBe("2 gp 3 sp");
+    expect(formatCoins(2.35)).toBe("2 gp 3 sp 5 cp");
+    expect(formatCoins(1.05)).toBe("1 gp 5 cp");
+  });
+
+  it("formats whole gold with thousands separators", () => {
+    expect(formatCoins(10)).toBe("10 gp");
+    expect(formatCoins(60005)).toBe("60,005 gp");
+  });
+
+  it("handles zero, strings and non-numbers", () => {
+    expect(formatCoins(0)).toBe("0 gp");
+    expect(formatCoins("0.12")).toBe("1 sp 2 cp");
+    expect(formatCoins(null)).toBe("");
+    expect(formatCoins("priceless")).toBe("priceless");
+  });
+});
+
+describe("world.js coinsInText", () => {
+  it("rewrites decimal gold amounts and leaves whole gold alone", () => {
+    expect(coinsInText("- Cost: 0.15 gp\n- Weight: 1 lb.")).toBe("- Cost: 1 sp 5 cp\n- Weight: 1 lb.");
+    expect(coinsInText("- Cost: 1,500 gp")).toBe("- Cost: 1,500 gp");
+    expect(coinsInText("Costs 2.5 gp or 0.03 gp")).toBe("Costs 2 gp 5 sp or 3 cp");
+  });
+
+  it("passes empty values through", () => {
+    expect(coinsInText("")).toBe("");
+    expect(coinsInText(undefined)).toBe(undefined);
+  });
+});
