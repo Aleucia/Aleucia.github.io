@@ -1190,6 +1190,47 @@ a.tag:hover {
   margin-bottom: 20px;
 }
 
+.card-grid--related {
+  margin-bottom: 32px;
+}
+
+.item-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--gold-dim);
+}
+
+.item-pager__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 48%;
+  color: var(--text-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.item-pager__link--next {
+  text-align: right;
+  margin-left: auto;
+}
+
+.item-pager__link:hover,
+.item-pager__link:focus-visible {
+  color: var(--gold);
+}
+
+.item-pager__hint {
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
 .item-description--empty {
   font-style: italic;
   opacity: 0.7;

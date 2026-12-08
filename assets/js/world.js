@@ -605,6 +605,8 @@ async function renderDetail(table, id, meta) {
 
   await renderEntityFields(table, record, index, body);
 
+  if (table === "items") renderItemNeighbours(record, records, body);
+
   if (["npcs", "organisations", "locations"].indexOf(table) !== -1) {
     body.appendChild(sectionHeading("Relationships"));
     const graphContainer = document.createElement("div");
@@ -764,6 +766,70 @@ async function renderItemSources(record, index, body) {
     body.appendChild(label);
     body.appendChild(linkedTagList(group.entries));
   });
+}
+
+// Up to RELATED_ITEM_LIMIT other items like this one: same subtype first,
+// then same type, each tier in name order.
+const RELATED_ITEM_LIMIT = 4;
+
+function relatedItems(record, records) {
+  const types = record.itemType || [];
+  const subtypes = record.itemSubType || [];
+  const shares = function (a, b) { return (a || []).some(function (v) { return b.indexOf(v) !== -1; }); };
+  const byName = function (a, b) { return (a.name || "").localeCompare(b.name || ""); };
+  const others = (records || []).filter(function (r) { return r.id !== record.id; });
+  const sameSubtype = others.filter(function (r) { return shares(r.itemSubType, subtypes); }).sort(byName);
+  const sameType = others
+    .filter(function (r) { return sameSubtype.indexOf(r) === -1 && shares(r.itemType, types); })
+    .sort(byName);
+  return sameSubtype.concat(sameType).slice(0, RELATED_ITEM_LIMIT);
+}
+
+// The items either side of this one in the items list's own (name) order,
+// so a reader can page through without going back to the list.
+function itemNeighbours(record, records) {
+  const sorted = (records || []).slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
+  const i = sorted.findIndex(function (r) { return r.id === record.id; });
+  if (i === -1) return { prev: null, next: null };
+  return { prev: sorted[i - 1] || null, next: sorted[i + 1] || null };
+}
+
+function renderItemNeighbours(record, records, body) {
+  const related = relatedItems(record, records);
+  if (related.length) {
+    body.appendChild(sectionHeading("Related items"));
+    const grid = document.createElement("div");
+    grid.className = "card-grid card-grid--related";
+    related.forEach(function (r) { grid.appendChild(itemCard(r)); });
+    body.appendChild(grid);
+  }
+
+  const near = itemNeighbours(record, records);
+  if (!near.prev && !near.next) return;
+  const nav = document.createElement("nav");
+  nav.className = "item-pager";
+  nav.setAttribute("aria-label", "Browse items");
+  [["prev", "\u2190 ", ""], ["next", "", " \u2192"]].forEach(function (spec) {
+    const target = near[spec[0]];
+    if (!target) {
+      nav.appendChild(document.createElement("span"));
+      return;
+    }
+    const a = document.createElement("a");
+    a.className = "item-pager__link item-pager__link--" + spec[0];
+    a.href = "world.html?table=items&id=" + encodeURIComponent(target.id);
+    a.setAttribute("rel", spec[0]);
+    const hint = document.createElement("span");
+    hint.className = "item-pager__hint";
+    hint.textContent = spec[0] === "prev" ? "Previous" : "Next";
+    const name = document.createElement("span");
+    name.className = "item-pager__name";
+    name.textContent = spec[1] + target.name + spec[2];
+    a.appendChild(hint);
+    a.appendChild(name);
+    nav.appendChild(a);
+  });
+  body.appendChild(nav);
 }
 
 // One link per value to the items list with that facet ticked (the facet

@@ -930,3 +930,45 @@ describe("world.js item sources (Where to find it)", () => {
     getTable.mockRestore();
   });
 });
+
+describe("world.js related items and paging", () => {
+  const ale = { id: "ale", name: "Ale (mug)", itemType: ["Consumable"], itemSubType: ["Drink"] };
+  const records = [
+    ale,
+    { id: "wine", name: "Wine", itemType: ["Consumable"], itemSubType: ["Drink"] },
+    { id: "mead", name: "Mead", itemType: ["Consumable"], itemSubType: ["Drink"] },
+    { id: "bread", name: "Bread", itemType: ["Consumable"], itemSubType: ["Food"] },
+    { id: "apple", name: "Apple", itemType: ["Consumable"], itemSubType: ["Food"] },
+    { id: "cheese", name: "Cheese", itemType: ["Consumable"], itemSubType: ["Food"] },
+    { id: "sword", name: "Sword", itemType: ["Equipment"], itemSubType: ["Weapon"] },
+  ];
+
+  it("lists same-subtype items first, then same type, capped at four", () => {
+    expect(relatedItems(ale, records).map((r) => r.id)).toEqual(["mead", "wine", "apple", "bread"]);
+    expect(relatedItems(records[6], records)).toEqual([]);
+  });
+
+  it("finds the neighbours in name order", () => {
+    // Ale, Apple, Bread, Cheese, Mead, Sword, Wine
+    expect(itemNeighbours(records[3], records)).toEqual({ prev: records[4], next: records[5] });
+    const first = itemNeighbours(ale, records);
+    expect(first.prev).toBeNull();
+    expect(first.next.id).toBe("apple");
+    expect(itemNeighbours(records[1], records).next).toBeNull();
+  });
+
+  it("renders related cards and previous/next links", () => {
+    const body = document.createElement("div");
+    renderItemNeighbours(records[3], records, body);
+    expect(body.querySelector(".section-heading").textContent).toBe("Related items");
+    expect(body.querySelectorAll(".card-grid--related > *")).toHaveLength(4);
+    expect(body.querySelector("a[rel=prev]").getAttribute("href")).toBe("world.html?table=items&id=apple");
+    expect(body.querySelector("a[rel=next] .item-pager__name").textContent).toBe("Cheese →");
+  });
+
+  it("renders nothing for a lone item", () => {
+    const body = document.createElement("div");
+    renderItemNeighbours(ale, [ale], body);
+    expect(body.children).toHaveLength(0);
+  });
+});
