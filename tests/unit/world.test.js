@@ -853,3 +853,10 @@ describe("world.js item stat card", () => {
     expect(document.querySelector(".item-card__image")).toBeNull();
   });
 });
+
+describe("world.js coins outside item pages", () => {
+  it("shows decimal gold as coins in a quest summary subtitle and an entry summary", () => {
+    expect(cardSubtitle("organisations", { summary: "Entry is 1.5 gp per team." })).toBe("Entry is 1 gp 5 sp per team.");
+    expect(entrySummary("Patch-ups at 0.5 gp a wound.").textContent).toBe("Patch-ups at 5 sp a wound.");
+  });
+});

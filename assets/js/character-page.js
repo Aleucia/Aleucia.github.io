@@ -12,8 +12,8 @@
 
 const CHARACTER_PAGE_SECTIONS = {
   items: {
-    heading: "Magic Items",
-    lead: "Artefacts and enchantments bound to your name.",
+    heading: "Inventory",
+    lead: "Everything you carry — the gear, treasures, and trinkets you own.",
     render: renderItems
   },
   recipes: {
@@ -219,7 +219,7 @@ function renderItems(profile, body) {
   body.appendChild(catalogLink);
 
   if (!profile.items.length) {
-    body.appendChild(emptyState("No magic items recorded yet — check back as the chronicle grows."));
+    body.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
   const grid = document.createElement("div");
@@ -654,6 +654,12 @@ function spellCard(spell) {
     // No circle generated for this spell yet: show nothing, not a broken image.
     circle.addEventListener("error", function () { circle.remove(); });
     notation.appendChild(circle);
+    // A lazy image that is hidden (the Glyph notation is showing) is never
+    // fetched, so switching to Wizard would show an empty box until the
+    // download finished. Fetch it as soon as the card opens instead.
+    card.addEventListener("toggle", function () {
+      if (card.open) circle.loading = "eager";
+    });
   }
   // The glyph notation (assets/js/spell-glyph.js), drawn from the spell's
   // own stats; shown instead of the circle when the reader picks "Glyph".

@@ -51,13 +51,12 @@ describe("player-page.js randomSubset", () => {
 });
 
 describe("player-page.js playerHeroFacts", () => {
-  it("lists only the facts set on the profile", () => {
-    const facts = playerHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", hp: 50, maxHp: 71 });
+  it("lists only the facts set on the profile, leaving out combat stats", () => {
+    const facts = playerHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", ac: 15, hp: 50, maxHp: 71, passivePerception: 13 });
     expect(facts).toEqual([
       ["Player", "Bex"],
       ["Race", "Elf"],
       ["Level", "4"],
-      ["Hit Points", "50 / 71"],
     ]);
   });
 });
@@ -90,7 +89,7 @@ describe("player-page.js buildPlayerSection", () => {
     const items = [1, 2, 3, 4, 5].map((n) => ({ id: "i" + n, name: "Item " + n }));
     const section = buildPlayerSection("items", profileWith({ items }));
 
-    expect(section.querySelector(".player-section-title").textContent).toBe("Magic Items");
+    expect(section.querySelector(".player-section-title").textContent).toBe("Inventory");
     expect(section.querySelectorAll(".card")).toHaveLength(PLAYER_PAGE_PREVIEW_SIZE);
     const button = section.querySelector(".player-section-btn");
     expect(button.getAttribute("href")).toBe("character.html?section=items");

@@ -960,7 +960,7 @@ a.tag:hover {
 .player-hero-portrait {
   width: 180px;
   height: 180px;
-  border-radius: 50%;
+  border-radius: 2px;
   object-fit: cover;
   border: 1px solid var(--gold-dim);
   box-shadow: 0 0 28px var(--gold-glow);

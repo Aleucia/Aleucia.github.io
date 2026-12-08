@@ -67,6 +67,18 @@ describe("character-page.js renderSpellbook", () => {
     expect(body.querySelector(".spell-circle")).toBeNull();
   });
 
+  it("fetches a spell's circle when its card opens, even while the glyph is showing", () => {
+    localStorage.setItem("aleucia.spellNotation", "glyph");
+    const body = document.createElement("div");
+    renderSpellbook({ spells: [{ ...spells[1], id: "3-mechanics/cli/spells/sleep-xphb" }] }, body);
+    const card = body.querySelector(".spell-card");
+    const img = card.querySelector("img.spell-circle");
+    expect(img.loading).toBe("lazy");
+    card.open = true;
+    card.dispatchEvent(new Event("toggle"));
+    expect(img.loading).toBe("eager");
+  });
+
   it("switches every spell between wizard and glyph notation, wizard by default", () => {
     const body = document.createElement("div");
     renderSpellbook({ spells }, body);
