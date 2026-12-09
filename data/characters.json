@@ -58,10 +58,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "63c1c2fdeefb7a28",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/yat/Yat-Portrait-thumb.jpg",
-    "thumbHash": "63c1c2fdeefb7a28"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/steve",
@@ -103,10 +100,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "e92c342a4d23c5bc",
-    "thumbFile": "assets/shared/z_assets/Template_Player_Placeholder-thumb.jpg",
-    "thumbHash": "e92c342a4d23c5bc"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/ser-gillard",
@@ -147,10 +141,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "bf95681c22c1da91",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/ser-gillard/Ser_Gillard-thumb.jpg",
-    "thumbHash": "bf95681c22c1da91"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/petra",
@@ -232,18 +223,13 @@
       "3-mechanics/cli/spells/flaming-sphere-xphb",
       "3-mechanics/cli/spells/hold-person-xphb",
       "3-mechanics/cli/spells/misty-step-xphb",
-      "3-mechanics/cli/spells/shield-xphb",
-      "3-mechanics/cli/spells/detect-magic-xphb",
-      "3-mechanics/cli/spells/find-familiar-xphb"
+      "3-mechanics/cli/spells/shield-xphb"
     ],
     "knownRecipes": [],
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "eb19f4a0896a20a8",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/petra/Petra-Portrait-thumb.jpg",
-    "thumbHash": "eb19f4a0896a20a8"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/jeff",
@@ -297,10 +283,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "9ab18e36c5aeacce",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/jeff/Jeff-Portrait-thumb.jpg",
-    "thumbHash": "9ab18e36c5aeacce"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/clueless",
@@ -364,10 +347,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "e92c342a4d23c5bc",
-    "thumbFile": "assets/shared/z_assets/Template_Player_Placeholder-thumb.jpg",
-    "thumbHash": "e92c342a4d23c5bc"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/alaric",
@@ -420,10 +400,7 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "831d7aaaec7f4de1",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/alaric/Alaric-Portrait-thumb.jpg",
-    "thumbHash": "831d7aaaec7f4de1"
+    ]
   },
   {
     "id": "1-party/the-filthy-casuals/aerin",
@@ -473,9 +450,6 @@
     "craftingSkills": [],
     "tags": [
       "Category/Player"
-    ],
-    "imageHash": "237329542ce0770d",
-    "thumbFile": "assets/characters/1-party/the-filthy-casuals/aerin/AerinWinged-Portrait-thumb.jpg",
-    "thumbHash": "237329542ce0770d"
+    ]
   }
 ]

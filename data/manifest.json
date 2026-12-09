@@ -1,6 +1,6 @@
 {
-  "schemaVersion": "1.16.0",
-  "generatedAt": "2026-12-08T22:49:03.350Z",
+  "schemaVersion": "1.17.0",
+  "generatedAt": "2026-12-09T10:29:25.542Z",
   "tables": {
     "recipes": {
       "path": "data/recipes.json",

@@ -510,6 +510,286 @@
         {
           "file": "Arm Band Floats",
           "entityId": "3-mechanics/items/adventuring-gear/arm-band-floats"
+        },
+        {
+          "file": "witch-bolt-xphb",
+          "entityId": "3-mechanics/cli/spells/witch-bolt-xphb"
+        },
+        {
+          "file": "water-walk-xphb",
+          "entityId": "3-mechanics/cli/spells/water-walk-xphb"
+        },
+        {
+          "file": "true-strike-xphb",
+          "entityId": "3-mechanics/cli/spells/true-strike-xphb"
+        },
+        {
+          "file": "thaumaturgy-xphb",
+          "entityId": "3-mechanics/cli/spells/thaumaturgy-xphb"
+        },
+        {
+          "file": "toll-the-dead-xphb",
+          "entityId": "3-mechanics/cli/spells/toll-the-dead-xphb"
+        },
+        {
+          "file": "thunderwave-xphb",
+          "entityId": "3-mechanics/cli/spells/thunderwave-xphb"
+        },
+        {
+          "file": "unseen-servant-xphb",
+          "entityId": "3-mechanics/cli/spells/unseen-servant-xphb"
+        },
+        {
+          "file": "thorn-whip-xphb",
+          "entityId": "3-mechanics/cli/spells/thorn-whip-xphb"
+        },
+        {
+          "file": "sleep-xphb",
+          "entityId": "3-mechanics/cli/spells/sleep-xphb"
+        },
+        {
+          "file": "shield-xphb",
+          "entityId": "3-mechanics/cli/spells/shield-xphb"
+        },
+        {
+          "file": "ray-of-sickness-xphb",
+          "entityId": "3-mechanics/cli/spells/ray-of-sickness-xphb"
+        },
+        {
+          "file": "ray-of-frost-xphb",
+          "entityId": "3-mechanics/cli/spells/ray-of-frost-xphb"
+        },
+        {
+          "file": "purify-food-and-drink-xphb",
+          "entityId": "3-mechanics/cli/spells/purify-food-and-drink-xphb"
+        },
+        {
+          "file": "protection-from-evil-and-good-xphb",
+          "entityId": "3-mechanics/cli/spells/protection-from-evil-and-good-xphb"
+        },
+        {
+          "file": "protection-from-energy-xphb",
+          "entityId": "3-mechanics/cli/spells/protection-from-energy-xphb"
+        },
+        {
+          "file": "prestidigitation-xphb",
+          "entityId": "3-mechanics/cli/spells/prestidigitation-xphb"
+        },
+        {
+          "file": "pass-without-trace-xphb",
+          "entityId": "3-mechanics/cli/spells/pass-without-trace-xphb"
+        },
+        {
+          "file": "message-xphb",
+          "entityId": "3-mechanics/cli/spells/message-xphb"
+        },
+        {
+          "file": "magic-missile-xphb",
+          "entityId": "3-mechanics/cli/spells/magic-missile-xphb"
+        },
+        {
+          "file": "mage-armor-xphb",
+          "entityId": "3-mechanics/cli/spells/mage-armor-xphb"
+        },
+        {
+          "file": "light-xphb",
+          "entityId": "3-mechanics/cli/spells/light-xphb"
+        },
+        {
+          "file": "ice-knife-xphb",
+          "entityId": "3-mechanics/cli/spells/ice-knife-xphb"
+        },
+        {
+          "file": "guidance-xphb",
+          "entityId": "3-mechanics/cli/spells/guidance-xphb"
+        },
+        {
+          "file": "flaming-sphere-xphb",
+          "entityId": "3-mechanics/cli/spells/flaming-sphere-xphb"
+        },
+        {
+          "file": "flame-blade-xphb",
+          "entityId": "3-mechanics/cli/spells/flame-blade-xphb"
+        },
+        {
+          "file": "fire-bolt-xphb",
+          "entityId": "3-mechanics/cli/spells/fire-bolt-xphb"
+        },
+        {
+          "file": "find-traps-xphb",
+          "entityId": "3-mechanics/cli/spells/find-traps-xphb"
+        },
+        {
+          "file": "find-steed-xphb",
+          "entityId": "3-mechanics/cli/spells/find-steed-xphb"
+        },
+        {
+          "file": "feather-fall-xphb",
+          "entityId": "3-mechanics/cli/spells/feather-fall-xphb"
+        },
+        {
+          "file": "false-life-xphb",
+          "entityId": "3-mechanics/cli/spells/false-life-xphb"
+        },
+        {
+          "file": "elementalism-xphb",
+          "entityId": "3-mechanics/cli/spells/elementalism-xphb"
+        },
+        {
+          "file": "summon-fey-xphb",
+          "entityId": "3-mechanics/cli/spells/summon-fey-xphb"
+        },
+        {
+          "file": "summon-beast-xphb",
+          "entityId": "3-mechanics/cli/spells/summon-beast-xphb"
+        },
+        {
+          "file": "starry-wisp-xphb",
+          "entityId": "3-mechanics/cli/spells/starry-wisp-xphb"
+        },
+        {
+          "file": "speak-with-animals-xphb",
+          "entityId": "3-mechanics/cli/spells/speak-with-animals-xphb"
+        },
+        {
+          "file": "spare-the-dying-xphb",
+          "entityId": "3-mechanics/cli/spells/spare-the-dying-xphb"
+        },
+        {
+          "file": "silent-image-xphb",
+          "entityId": "3-mechanics/cli/spells/silent-image-xphb"
+        },
+        {
+          "file": "shocking-grasp-xphb",
+          "entityId": "3-mechanics/cli/spells/shocking-grasp-xphb"
+        },
+        {
+          "file": "shining-smite-xphb",
+          "entityId": "3-mechanics/cli/spells/shining-smite-xphb"
+        },
+        {
+          "file": "shield-of-faith-xphb",
+          "entityId": "3-mechanics/cli/spells/shield-of-faith-xphb"
+        },
+        {
+          "file": "searing-smite-xphb",
+          "entityId": "3-mechanics/cli/spells/searing-smite-xphb"
+        },
+        {
+          "file": "scorching-ray-xphb",
+          "entityId": "3-mechanics/cli/spells/scorching-ray-xphb"
+        },
+        {
+          "file": "poison-spray-xphb",
+          "entityId": "3-mechanics/cli/spells/poison-spray-xphb"
+        },
+        {
+          "file": "moonbeam-xphb",
+          "entityId": "3-mechanics/cli/spells/moonbeam-xphb"
+        },
+        {
+          "file": "misty-step-xphb",
+          "entityId": "3-mechanics/cli/spells/misty-step-xphb"
+        },
+        {
+          "file": "magic-weapon-xphb",
+          "entityId": "3-mechanics/cli/spells/magic-weapon-xphb"
+        },
+        {
+          "file": "mage-hand-xphb",
+          "entityId": "3-mechanics/cli/spells/mage-hand-xphb"
+        },
+        {
+          "file": "jump-xphb",
+          "entityId": "3-mechanics/cli/spells/jump-xphb"
+        },
+        {
+          "file": "invisibility-xphb",
+          "entityId": "3-mechanics/cli/spells/invisibility-xphb"
+        },
+        {
+          "file": "hunters-mark-xphb",
+          "entityId": "3-mechanics/cli/spells/hunters-mark-xphb"
+        },
+        {
+          "file": "hold-person-xphb",
+          "entityId": "3-mechanics/cli/spells/hold-person-xphb"
+        },
+        {
+          "file": "hellish-rebuke-xphb",
+          "entityId": "3-mechanics/cli/spells/hellish-rebuke-xphb"
+        },
+        {
+          "file": "grease-xphb",
+          "entityId": "3-mechanics/cli/spells/grease-xphb"
+        },
+        {
+          "file": "find-familiar-xphb",
+          "entityId": "3-mechanics/cli/spells/find-familiar-xphb"
+        },
+        {
+          "file": "enlarge-reduce-xphb",
+          "entityId": "3-mechanics/cli/spells/enlarge-reduce-xphb"
+        },
+        {
+          "file": "elemental-weapon-xphb",
+          "entityId": "3-mechanics/cli/spells/elemental-weapon-xphb"
+        },
+        {
+          "file": "divine-smite-xphb",
+          "entityId": "3-mechanics/cli/spells/divine-smite-xphb"
+        },
+        {
+          "file": "disguise-self-xphb",
+          "entityId": "3-mechanics/cli/spells/disguise-self-xphb"
+        },
+        {
+          "file": "detect-magic-xphb",
+          "entityId": "3-mechanics/cli/spells/detect-magic-xphb"
+        },
+        {
+          "file": "detect-evil-and-good-xphb",
+          "entityId": "3-mechanics/cli/spells/detect-evil-and-good-xphb"
+        },
+        {
+          "file": "darkness-xphb",
+          "entityId": "3-mechanics/cli/spells/darkness-xphb"
+        },
+        {
+          "file": "cure-wounds-xphb",
+          "entityId": "3-mechanics/cli/spells/cure-wounds-xphb"
+        },
+        {
+          "file": "conjure-animals-xphb",
+          "entityId": "3-mechanics/cli/spells/conjure-animals-xphb"
+        },
+        {
+          "file": "comprehend-languages-xphb",
+          "entityId": "3-mechanics/cli/spells/comprehend-languages-xphb"
+        },
+        {
+          "file": "chromatic-orb-xphb",
+          "entityId": "3-mechanics/cli/spells/chromatic-orb-xphb"
+        },
+        {
+          "file": "charm-person-xphb",
+          "entityId": "3-mechanics/cli/spells/charm-person-xphb"
+        },
+        {
+          "file": "burning-hands-xphb",
+          "entityId": "3-mechanics/cli/spells/burning-hands-xphb"
+        },
+        {
+          "file": "blade-ward-xphb",
+          "entityId": "3-mechanics/cli/spells/blade-ward-xphb"
+        },
+        {
+          "file": "beast-sense-xphb",
+          "entityId": "3-mechanics/cli/spells/beast-sense-xphb"
+        },
+        {
+          "file": "bane-xphb",
+          "entityId": "3-mechanics/cli/spells/bane-xphb"
         }
       ]
     },

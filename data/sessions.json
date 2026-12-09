@@ -8,6 +8,14 @@
     "status": "Occured",
     "summary": "The tournament ends, Petra's body is found in the vault and the party chase the thieves through the sewers to the harbour.",
     "body": "# Recap / session intro\n\n- The last day of the Horizon's Landing Tournament of Champions. The party has fought through three events, lost Petra in the Heart of the Idol and got her back in the Crown of the King, more or less: her head came back, but her body walked out of the Cathedral with someone else inside it and has not been seen since. Two events remain, then the closing ceremony, the crowning of the champions, and the walk down to the arena's famous vault.\n\n# Session Overview\n\nThe tournament closes with the Salted Fangs sharing the cup and prize money, but the trip down to the vault turns up Petra's bloody body and a missing hoard. Cleared by the guards, the party follow a blood trail through a trapped smugglers' sewer to the harbour, where they find a corpse, a manticore and Linnet Cobb, the kidnapped clerk forced to translate a stolen ledger of the manor's defences. They return to the manor and drink in Petra's tavern before a long rest.\n\n# Events\n\n### Back to the bar\n- The party head to the bar together. Petra's head is propped up on a tankard beside her own drink, filled with booze, though her head feels none of the alcohol's effects.\n- The party split up to do their own things.\n  - Thieves: a pouch has gone missing.\n  - Guards: preparing for an event later that day.\n\n### The closing ceremony\n- The party attend the awards. The cup and the prize money are shared with Salted Fangs, the very team that killed Petra.\n- The hall tells the history of Horizon's Landing: a portrait of the first team that shaped the competition, portraits of the original team across the years, many more of winners from other years, and statues. The Dunmore Lances hold 6 wins in total.\n\n### The vault\n- The party descend to have their portrait painted, and instead find Petra's bloody body (Petra's body).\n- Investigating the room, they find odd blood patterns near the back wall.\n- The Salted Fangs draw weapons and a brief scuffle breaks out before Aerin defuses the situation and heals the injured. The alarm is raised.\n- Satisfied with the party, the guards let them continue to the treasure vault and share what they know. A 3ft \"door\" stands there, and no one is sure how to open it. Yat detects a great many creatures behind it.\n- In the vault, Petra chooses the Invisibility scroll.\n- Something, and someone, is missing. The party discover an escape route through the sewer, running under the church, the blacksmiths and part of the wall, out to the harbour.\n\n### The escape route\n- The party follow the escape route. It is full of rats; once a torch is lit, the rats keep a 15ft distance.\n- Blood trails and a hand print lead towards the harbour. The party pass beneath the stables.\n- At a fork they take the dead-end route and step over a wire trap. Above them is a trapdoor in the floor and a wooden block on one side, as though a crowd of people could have come through from there.\n- Following a T junction towards a dangling light, they wonder whether this is a smugglers' route. By a hanging torch they find an elven brooch (the beginning of all things).\n- They turn back at the T junction and take the other way, hoping to reach the harbour. A dagger with blood on the hilt is found, and Alaric collects it.\n- At another fork they come across writing in a language none of them know. Alaric takes fire damage, while Yat and Petra swim under the fire trap.\n- Further on they find a collapsed corpse, which Alaric searches. Petra recognises the dead man as the pickpocket who fled from the guards into the sewer a few days earlier.\n\n### The harbour\n- The party reach the harbour and spot boot prints in the sand.\n- Doubling back to find the missing Jeff, they locate him and report their findings.\n- The guards come upon a manticore. Yat and Petra combine to cast Sleep on the creature, and then discover Linnet Cobb, the missing clerk (The missing clerk).\n- Linnet tells them she was kidnapped and forced to translate a ledger about the manor house's defences. She fed her captors half-truths, so that anyone following the directions would walk into a trap. She is then taken away by some of the guards.\n\n### Home\n- The party make their way to the manor and find it wide open.\n- After washing up, Petra is once again perched on a tankard on the bar, drinking in her own tavern, the Velvet Sail (The Velvet Sail - Petra's tavern), and the party take a long rest.",
+    "mentions": [
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/jeff",
+      "2-world/quests/adventurers-guild/the-missing-clerk"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/aerin",
       "1-party/the-filthy-casuals/alaric",
@@ -112,6 +120,13 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/jeff"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/petra",
       "1-party/the-filthy-casuals/jeff",
@@ -262,6 +277,16 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/jeff",
+      "2-world/hubs/horizon-s-landing",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/petra",
+      "2-world/people/algris",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/aerin",
+      "2-world/quests/adventurers-guild/the-missing-clerk"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/petra",
       "1-party/the-filthy-casuals/jeff",
@@ -422,6 +447,14 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/ser-gillard",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/jeff"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/yat",
       "1-party/the-filthy-casuals/petra",
@@ -535,6 +568,17 @@
         ]
       ]
     },
+    "mentions": [
+      "2-world/hubs/horizon-s-landing",
+      "3-mechanics/items/relic/shield",
+      "2-world/planets/aleucia",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/jeff",
+      "2-world/quests/adventurers-guild/lighthouse-resupply",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/petra"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/petra",
       "1-party/the-filthy-casuals/yat",
@@ -599,6 +643,15 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/aerin",
+      "3-mechanics/cli/spells/thunderwave-xphb",
+      "2-world/hubs/horizon-s-landing",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/jeff"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/jeff",
       "1-party/the-filthy-casuals/yat",
@@ -699,6 +752,15 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/jeff",
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/steve",
+      "2-world/hubs/horizon-s-landing"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/aerin",
       "1-party/the-filthy-casuals/alaric",
@@ -857,6 +919,13 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/aerin",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/steve",
+      "1-party/the-filthy-casuals/petra"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/aerin",
       "1-party/the-filthy-casuals/alaric",
@@ -949,6 +1018,13 @@
         ]
       ]
     },
+    "mentions": [
+      "1-party/the-filthy-casuals/petra",
+      "1-party/the-filthy-casuals/jeff",
+      "1-party/the-filthy-casuals/yat",
+      "1-party/the-filthy-casuals/alaric",
+      "1-party/the-filthy-casuals/clueless"
+    ],
     "attendees": [
       "1-party/the-filthy-casuals/petra",
       "1-party/the-filthy-casuals/yat",
@@ -1119,6 +1195,7 @@
         ]
       ]
     },
+    "mentions": [],
     "attendees": [],
     "absent": [],
     "tags": [
@@ -1321,6 +1398,7 @@
         ]
       ]
     },
+    "mentions": [],
     "attendees": [
       "1-party/the-filthy-casuals/aerin",
       "1-party/the-filthy-casuals/alaric",

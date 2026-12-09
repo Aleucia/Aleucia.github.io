@@ -3,7 +3,7 @@
     "id": "3-mechanics/items/drink/ale-mug-",
     "name": "Ale (mug)",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 4 cp",
+    "body": "A mug of golden ale poured from a barrel.\n\n- Cost: 4 cp",
     "itemType": [
       "Consumable"
     ],
@@ -16,10 +16,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/war-pick/war-pick-of-warning",
@@ -38,10 +35,7 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "77e2b1a8db247bd5",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/war-pick/war-pick-of-warning/weapon-of-warning-thumb.jpg",
-    "thumbHash": "77e2b1a8db247bd5"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/unique/cryofang",
@@ -60,16 +54,13 @@
     "cursed": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/sickle/sickle",
     "name": "Sickle",
     "image": "assets/items/3-mechanics/items/weapon/sickle/sickle/sickle.webp",
-    "body": "- Damage: 1d4 slashing\n- Properties: Light\n- Cost: 1 gp\n- Weight: 2.0 lbs.",
+    "body": "A curved farming blade on a short handle, used to cut crops or foes.\n\n- Damage: 1d4 slashing\n- Properties: Light\n- Cost: 1 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -82,16 +73,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "72d161c9d9c6b8ae",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/sickle/sickle/sickle-thumb.jpg",
-    "thumbHash": "72d161c9d9c6b8ae"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword",
     "name": "Shortsword",
     "image": "assets/items/3-mechanics/items/weapon/shortsword/shortsword/shortsword.webp",
-    "body": "- Damage: 1d6 piercing\n- Properties: Finesse, Light\n- Cost: 10 gp\n- Weight: 2.0 lbs.",
+    "body": "A short, light, double-edged sword.\n\n- Damage: 1d6 piercing\n- Properties: Finesse, Light\n- Cost: 10 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -104,10 +92,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "52ce8bf398025cb9",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword/shortsword-thumb.jpg",
-    "thumbHash": "52ce8bf398025cb9"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword-moon-touched",
@@ -126,16 +111,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b8edb6a8d2f8c704",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword-moon-touched/moon-touched-sword-thumb.jpg",
-    "thumbHash": "b8edb6a8d2f8c704"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortbow/shortbow",
     "name": "Shortbow",
     "image": "assets/items/3-mechanics/items/weapon/shortbow/shortbow/shortbow.webp",
-    "body": "- Damage: 1d6 piercing\n- Range: 80/320\n- Properties: Ammunition, Two-Handed\n- Cost: 25 gp\n- Weight: 2.0 lbs.",
+    "body": "A small, curved bow that shoots arrows.\n\n- Damage: 1d6 piercing\n- Range: 80/320\n- Properties: Ammunition, Two-Handed\n- Cost: 25 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -148,16 +130,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "fa86d67ef28a0dba",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortbow/shortbow/shortbow-thumb.jpg",
-    "thumbHash": "fa86d67ef28a0dba"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/scimitar/scimitar",
     "name": "Scimitar",
     "image": "assets/items/3-mechanics/items/weapon/scimitar/scimitar/scimitar.webp",
-    "body": "- Damage: 1d6 slashing\n- Properties: Finesse, Light\n- Cost: 25 gp\n- Weight: 3.0 lbs.",
+    "body": "A light, curved, single-edged sword.\n\n- Damage: 1d6 slashing\n- Properties: Finesse, Light\n- Cost: 25 gp\n- Weight: 3.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -170,16 +149,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "61c9701fe6e22f0f",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/scimitar/scimitar/scimitar-thumb.jpg",
-    "thumbHash": "61c9701fe6e22f0f"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/rapier/rapier",
     "name": "Rapier",
     "image": "assets/items/3-mechanics/items/weapon/rapier/rapier/rapier.webp",
-    "body": "- Damage: 1d8 piercing\n- Properties: Finesse\n- Cost: 25 gp\n- Weight: 2.0 lbs.",
+    "body": "A slender, sharp-pointed sword made for quick thrusts.\n\n- Damage: 1d8 piercing\n- Properties: Finesse\n- Cost: 25 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -192,16 +168,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8616b9ca258638ca",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/rapier/rapier/rapier-thumb.jpg",
-    "thumbHash": "8616b9ca258638ca"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longsword/longsword",
     "name": "Longsword",
     "image": "assets/items/3-mechanics/items/weapon/longsword/longsword/longsword.webp",
-    "body": "- Damage:\n- One-handed: 1d8 slashing\n- Two-handed: 1d10 slashing\n- Properties: Versatile\n- Cost: 15 gp\n- Weight: 3.0 lbs.",
+    "body": "A straight, double-edged sword, swung in one hand or two.\n\n- Damage:\n- One-handed: 1d8 slashing\n- Two-handed: 1d10 slashing\n- Properties: Versatile\n- Cost: 15 gp\n- Weight: 3.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -214,16 +187,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "28ed8101543dd463",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longsword/longsword/longsword-thumb.jpg",
-    "thumbHash": "28ed8101543dd463"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longbow/longbow",
     "name": "Longbow",
     "image": "assets/items/3-mechanics/items/weapon/longbow/longbow/longbow.webp",
-    "body": "- Damage: 1d8 piercing\n- Range: 150/600\n- Properties: Ammunition, Heavy, Two-Handed\n- Cost: 50 gp\n- Weight: 2.0 lbs.",
+    "body": "A tall bow, as long as its wielder, that shoots arrows over great distances.\n\n- Damage: 1d8 piercing\n- Range: 150/600\n- Properties: Ammunition, Heavy, Two-Handed\n- Cost: 50 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -236,16 +206,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "ea7d4c0c9dc27797",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longbow/longbow/longbow-thumb.jpg",
-    "thumbHash": "ea7d4c0c9dc27797"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/javelin/javelin",
     "name": "Javelin",
     "image": "assets/items/3-mechanics/items/weapon/javelin/javelin/javelin.webp",
-    "body": "- Damage: 1d6 piercing\n- Range: 30/120\n- Properties: Thrown\n- Cost: 5 sp\n- Weight: 2.0 lbs.",
+    "body": "A light spear made for throwing.\n\n- Damage: 1d6 piercing\n- Range: 30/120\n- Properties: Thrown\n- Cost: 5 sp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -258,16 +225,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "a7488b2a0f42ed6e",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/javelin/javelin/javelin-thumb.jpg",
-    "thumbHash": "a7488b2a0f42ed6e"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/greatclub/greatclub",
     "name": "Greatclub",
     "image": "assets/items/3-mechanics/items/weapon/greatclub/greatclub/greatclub.webp",
-    "body": "- Damage: 1d8 bludgeoning\n- Properties: Two-Handed\n- Cost: 2 sp\n- Weight: 10.0 lbs.",
+    "body": "A massive, two-handed wooden club, often studded or knotted.\n\n- Damage: 1d8 bludgeoning\n- Properties: Two-Handed\n- Cost: 2 sp\n- Weight: 10.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -280,16 +244,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b7707380fece3739",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/greatclub/greatclub/greatclub-thumb.jpg",
-    "thumbHash": "b7707380fece3739"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/dagger/dagger",
     "name": "Dagger",
     "image": "assets/items/3-mechanics/items/weapon/dagger/dagger/dagger.webp",
-    "body": "- Damage: 1d4 piercing\n- Range: 20/60\n- Properties: Finesse, Light, Thrown\n- Cost: 2 gp\n- Weight: 1.0 lbs.",
+    "body": "A short, double-edged blade for stabbing or throwing.\n\n- Damage: 1d4 piercing\n- Range: 20/60\n- Properties: Finesse, Light, Thrown\n- Cost: 2 gp\n- Weight: 1.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -302,16 +263,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b007fd9f5853979d",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/dagger/dagger/dagger-thumb.jpg",
-    "thumbHash": "b007fd9f5853979d"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/blowgun/blowgun",
     "name": "Blowgun",
     "image": "assets/items/3-mechanics/items/weapon/blowgun/blowgun/blowgun.webp",
-    "body": "- Damage: 1 piercing\n- Range: 25/100\n- Properties: Ammunition, Loading\n- Cost: 10 gp\n- Weight: 1.0 lbs.",
+    "body": "A long, hollow tube used to blow small needles at a target.\n\n- Damage: 1 piercing\n- Range: 25/100\n- Properties: Ammunition, Loading\n- Cost: 10 gp\n- Weight: 1.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -324,10 +282,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "230ec5ad6d5a3d5c",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/blowgun/blowgun/blowgun-thumb.jpg",
-    "thumbHash": "230ec5ad6d5a3d5c"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/battleaxe/battleaxe-adamantine",
@@ -346,31 +301,25 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/unsorted/holy-symbol",
     "name": "Holy Symbol",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "Items in this group:\n\n- Amulet\n- Emblem\n- Reliquary",
+    "body": "A sacred emblem, such as an amulet, emblem or reliquary, that clerics and paladins use to channel divine magic.\n\nItems in this group:\n\n- Amulet\n- Emblem\n- Reliquary",
     "itemType": [],
     "itemSubType": [],
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/woodcarver-s-tools",
     "name": "Woodcarver's Tools",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 1 gp\n- Weight: 5.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Carve a pattern in wood (DC 10)\n- Craft. Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and  Sling), Arcane Focus, Arrow, Bolt, Druidic Focus, Ink Pen, Needle",
+    "body": "A knife, gouges and a small saw for carving wood.\n\n- Cost: 1 gp\n- Weight: 5.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Carve a pattern in wood (DC 10)\n- Craft. Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and  Sling), Arcane Focus, Arrow, Bolt, Druidic Focus, Ink Pen, Needle",
     "itemType": [
       "Tool"
     ],
@@ -383,16 +332,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/thieves-tools",
     "name": "Thieves' Tools",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 25 gp\n- Weight: 1.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Pick a lock (DC 15), or disarm a trap (DC 15)",
+    "body": "A set of lockpicks, a small mirror, narrow scissors and pliers for bypassing locks and traps.\n\n- Cost: 25 gp\n- Weight: 1.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Pick a lock (DC 15), or disarm a trap (DC 15)",
     "itemType": [
       "Tool"
     ],
@@ -405,16 +351,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/smith-s-tools",
     "name": "Smith's Tools",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 20 gp\n- Weight: 8.0 lbs.\n\n- Ability. Strength\n- Utilize. Pry open a door or container (DC 20)\n- Craft. Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide Armor), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullet, Grappling Hook, Iron Pot, Iron Spike, Sling Bullet.",
+    "body": "A hammer, tongs, charcoal and rags for working metal at a forge.\n\n- Cost: 20 gp\n- Weight: 8.0 lbs.\n\n- Ability. Strength\n- Utilize. Pry open a door or container (DC 20)\n- Craft. Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide Armor), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullet, Grappling Hook, Iron Pot, Iron Spike, Sling Bullet.",
     "itemType": [
       "Tool"
     ],
@@ -427,16 +370,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/leatherworker-s-tools",
     "name": "Leatherworker's Tools",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 gp\n- Weight: 5.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Add a design to a leather item (DC 10)\n- Craft. Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin",
+    "body": "A knife, mallet, edger, hole punch and thread for working leather.\n\n- Cost: 5 gp\n- Weight: 5.0 lbs.\n\n- Ability. Dexterity\n- Utilize. Add a design to a leather item (DC 10)\n- Craft. Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin",
     "itemType": [
       "Tool"
     ],
@@ -449,16 +389,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/herbalism-kit",
     "name": "Herbalism Kit",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 gp\n- Weight: 3.0 lbs.\n\n- Ability. Intelligence\n- Utilize. Identify a plant (DC 10)\n- Craft. Antitoxin, Candle, Healer's Kit, Potion of Healing",
+    "body": "Clippers, a mortar and pestle, pouches and vials for gathering and preparing herbs.\n\n- Cost: 5 gp\n- Weight: 3.0 lbs.\n\n- Ability. Intelligence\n- Utilize. Identify a plant (DC 10)\n- Craft. Antitoxin, Candle, Healer's Kit, Potion of Healing",
     "itemType": [
       "Tool"
     ],
@@ -471,16 +408,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/brewer-s-supplies",
     "name": "Brewer's Supplies",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 20 gp\n- Weight: 9.0 lbs.\n\n- Ability. Intelligence\n- Utilize. Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n- Craft. Antitoxin",
+    "body": "A kettle, tubing, hops and a fermenting jug for brewing ale and beer.\n\n- Cost: 20 gp\n- Weight: 9.0 lbs.\n\n- Ability. Intelligence\n- Utilize. Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n- Craft. Antitoxin",
     "itemType": [
       "Tool"
     ],
@@ -493,16 +427,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/staff/staff",
     "name": "Staff",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Damage:\n- One-handed: 1d6 bludgeoning\n- Two-handed: 1d8 bludgeoning\n- Properties: Versatile\n- Cost: 5 gp\n- Weight: 4.0 lbs.",
+    "body": "A long wooden staff, carved or capped, used as a walking stick, weapon and spellcasting focus.\n\n- Damage:\n- One-handed: 1d6 bludgeoning\n- Two-handed: 1d8 bludgeoning\n- Properties: Versatile\n- Cost: 5 gp\n- Weight: 4.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -515,10 +446,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/solar-shard",
@@ -536,10 +464,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/ring-of-jumping",
@@ -557,16 +482,13 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/shield",
     "name": "Shield",
     "image": "assets/items/3-mechanics/items/relic/shield/shield.webp",
-    "body": "- Armor Class: 2\n- Cost: 10 gp\n- Weight: 6.0 lbs.",
+    "body": "A shield painted or engraved with a holy symbol, used by clerics and paladins as a divine focus.\n\n- Armor Class: 2\n- Cost: 10 gp\n- Weight: 6.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -579,10 +501,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f25f8043542b38c9",
-    "thumbFile": "assets/items/3-mechanics/items/relic/shield/shield-thumb.jpg",
-    "thumbHash": "f25f8043542b38c9"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/soul-coin",
@@ -602,10 +521,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/clothes-of-mending",
@@ -623,10 +539,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-poison-resistance",
@@ -645,10 +558,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-healing",
@@ -667,10 +577,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f2f26909a4243408",
-    "thumbFile": "assets/items/3-mechanics/items/potion/potion-of-healing/potion-of-healing-thumb.jpg",
-    "thumbHash": "f2f26909a4243408"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-greater-healing",
@@ -689,10 +596,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-fire-resistance",
@@ -711,10 +615,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-comprehension",
@@ -733,10 +634,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-acid-resistance",
@@ -755,10 +653,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/perfume",
@@ -776,10 +671,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/basic-poison",
@@ -797,10 +689,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ingredient/ogre-hide",
@@ -820,10 +709,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/helm/tricorn-hat",
@@ -841,10 +727,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/small-diamond",
@@ -864,10 +747,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/emerald",
@@ -885,10 +765,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/fine-black-powder",
@@ -908,10 +785,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/bottle-of-monstrous-ichor",
@@ -931,10 +805,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/drink/golden-rum-bottle-",
@@ -953,10 +824,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/robe",
@@ -975,10 +843,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/pirate-cloak",
@@ -998,10 +863,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/cloak-of-the-falling-maple",
@@ -1019,10 +881,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/boots/the-grounded-spark",
@@ -1040,10 +899,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/signet-ring",
@@ -1063,10 +919,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/sapphire",
@@ -1085,16 +938,13 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/studded-leather-armor",
     "name": "Studded Leather Armor",
     "image": "assets/items/3-mechanics/items/armour/studded-leather-armor/studded-leather-armor.webp",
-    "body": "- Armor Class: 12 + Dex modifier\n- Cost: 45 gp\n- Weight: 13.0 lbs.",
+    "body": "Tough leather armour reinforced with close-set metal rivets and spikes.\n\n- Armor Class: 12 + Dex modifier\n- Cost: 45 gp\n- Weight: 13.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -1107,16 +957,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "1503568e10a431df",
-    "thumbFile": "assets/items/3-mechanics/items/armour/studded-leather-armor/studded-leather-armor-thumb.jpg",
-    "thumbHash": "1503568e10a431df"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/leather-armor",
     "name": "Leather Armor",
     "image": "assets/items/3-mechanics/items/armour/leather-armor/leather-armor.webp",
-    "body": "- Armor Class: 11 + Dex modifier\n- Cost: 10 gp\n- Weight: 10.0 lbs.",
+    "body": "A breastplate and shoulder guards of stiffened, oil-boiled leather.\n\n- Armor Class: 11 + Dex modifier\n- Cost: 10 gp\n- Weight: 10.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -1129,10 +976,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "7793e33eee85990e",
-    "thumbFile": "assets/items/3-mechanics/items/armour/leather-armor/leather-armor-thumb.jpg",
-    "thumbHash": "7793e33eee85990e"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/chain-mail-1",
@@ -1151,10 +995,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/smoke-arrow",
@@ -1174,10 +1015,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle",
@@ -1196,10 +1034,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle-walloping",
@@ -1218,10 +1053,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow",
@@ -1240,10 +1072,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow-walloping",
@@ -1262,10 +1091,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/waterskin",
@@ -1284,10 +1110,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial",
@@ -1305,10 +1128,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial-of-red-liquid",
@@ -1328,10 +1148,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/traveler-s-clothes",
@@ -1350,10 +1167,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/torch",
@@ -1372,10 +1186,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/tinderbox",
@@ -1394,10 +1205,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/steel-cable",
@@ -1417,10 +1225,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/seal-of-house-yandel",
@@ -1440,10 +1245,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rope",
@@ -1462,10 +1264,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rations",
@@ -1484,10 +1283,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/quiver",
@@ -1506,10 +1302,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/parchment",
@@ -1528,10 +1321,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/oil",
@@ -1550,10 +1340,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/mirror",
@@ -1572,10 +1359,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/lamp",
@@ -1594,10 +1378,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "abb06090f4c6614c",
-    "thumbFile": "assets/items/3-mechanics/items/adventuring-gear/lamp/lamp-thumb.jpg",
-    "thumbHash": "abb06090f4c6614c"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ink-pen",
@@ -1615,10 +1396,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hunting-trap",
@@ -1637,10 +1415,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hooded-lantern",
@@ -1659,10 +1434,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/holy-water",
@@ -1681,10 +1453,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/healer-s-kit",
@@ -1703,10 +1472,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fragmentation-grenade",
@@ -1725,10 +1491,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fine-clothes",
@@ -1747,10 +1510,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/crowbar",
@@ -1769,10 +1529,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/climber-s-kit",
@@ -1791,10 +1548,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/candle",
@@ -1813,10 +1567,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/caltrops",
@@ -1835,10 +1586,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/blanket",
@@ -1857,10 +1605,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bell",
@@ -1878,10 +1623,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bedroll",
@@ -1900,10 +1642,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ball-bearings",
@@ -1922,10 +1661,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/arm-band-floats",
@@ -1944,9 +1680,6 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   }
 ]
