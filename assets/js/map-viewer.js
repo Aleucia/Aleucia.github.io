@@ -38,15 +38,4 @@ async function initMapViewer() {
   }
 }
 
-function capitalize(s) {
-  return s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ");
-}
-
-function emptyState(text) {
-  const p = document.createElement("p");
-  p.className = "empty-state";
-  p.textContent = text;
-  return p;
-}
-
 document.addEventListener("DOMContentLoaded", initMapViewer);

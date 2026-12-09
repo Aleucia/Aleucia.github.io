@@ -467,10 +467,6 @@ function glyphLevelGeometry(level) {
   return byLevel[level].reduce(function (all, part) { return all.concat(part); }, []);
 }
 
-function glyphEscape(text) {
-  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
 function glyphDescribe(attrs) {
   const withCount = function (a, unit) { return (a.count ? a.count + " " + (unit || "") : "") + a.value; };
   const c = attrs.components;
@@ -496,7 +492,7 @@ const GLYPH_SIGIL_SCALE = 1.4;
 
 // One sigil, drawn centred on (cx, cy).
 function glyphSigil(sigil, name, cx, cy) {
-  const parts = ['<g class="glyph-sigil" data-sigil="' + glyphEscape(name) + '" transform="translate(' +
+  const parts = ['<g class="glyph-sigil" data-sigil="' + escapeHtml(name) + '" transform="translate(' +
     glyphFmt(cx) + " " + glyphFmt(cy) + ") scale(" + GLYPH_SIGIL_SCALE + ')">'];
   if (sigil.half) {
     parts.push('<circle r="7" stroke-width="2" class="glyph-fill"/>',
@@ -522,7 +518,7 @@ function spellGlyphSvg(spell, uid) {
     ["range", 58.333], ["target", 75], ["action", 91.667]
   ].map(function (slot) {
     return '<text class="glyph-ring-text" font-size="28"><textPath href="#' + id + '" startOffset="' + slot[1] +
-      '%" text-anchor="middle" dominant-baseline="middle">' + glyphEscape(symbols[slot[0]]) + "</textPath></text>";
+      '%" text-anchor="middle" dominant-baseline="middle">' + escapeHtml(symbols[slot[0]]) + "</textPath></text>";
   });
 
   const inner = [
@@ -539,8 +535,8 @@ function spellGlyphSvg(spell, uid) {
 
   return [
     '<svg class="spell-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">',
-    "<title>" + glyphEscape(spell.name || "Spell") + " spell glyph</title>",
-    "<desc>" + glyphEscape(glyphDescribe(attrs)) + "</desc>",
+    "<title>" + escapeHtml(spell.name || "Spell") + " spell glyph</title>",
+    "<desc>" + escapeHtml(glyphDescribe(attrs)) + "</desc>",
     '<path id="' + id + '" fill="none" stroke="none" d="M 300,70 A 230,230 0 1,1 300,530 A 230,230 0 1,1 300,70"/>',
     '<g stroke="currentColor" stroke-linecap="round">',
     glyphCircle(300, 300, 200, 3),

@@ -5,33 +5,7 @@ beforeEach(() => {
   loadScript("assets/js/content-store.js", { expose: ["ContentStore"] });
   loadScript("assets/js/person-card.js");
   loadScript("assets/js/world.js");
-});
-
-describe("world.js escapeHtml", () => {
-  it("escapes HTML-significant characters", () => {
-    expect(escapeHtml('<script>alert("x")</script>')).toBe(
-      "&lt;script&gt;alert(\"x\")&lt;/script&gt;"
-    );
-  });
-
-  it("treats null/undefined as an empty string", () => {
-    expect(escapeHtml(null)).toBe("");
-    expect(escapeHtml(undefined)).toBe("");
-  });
-
-  it("stringifies non-string values", () => {
-    expect(escapeHtml(42)).toBe("42");
-  });
-});
-
-describe("world.js capitalize", () => {
-  it("capitalizes the first letter and turns hyphens into spaces", () => {
-    expect(capitalize("horizon-s-landing")).toBe("Horizon s landing");
-  });
-
-  it("leaves an already-capitalized single word alone", () => {
-    expect(capitalize("region")).toBe("Region");
-  });
+  loadScript("assets/js/quest-poster.js");
 });
 
 describe("world.js cardSubtitle", () => {

@@ -5,5 +5,6 @@ export default defineConfig({
     environment: "jsdom",
     include: ["tests/**/*.test.js"],
     pool: "vmThreads",
+    setupFiles: ["tests/setup.js"],
   },
 });

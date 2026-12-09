@@ -1,54 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <!-- Auth guard MUST be first — hides the page until session is verified -->
-  <script src="assets/js/guard.js"></script>
-  <title>Aleucia — Session</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=18">
-</head>
-<body>
-
-  <div class="page-wrapper">
-
-    <!-- Navigation bar -->
-    <nav class="topbar" role="navigation" aria-label="Main navigation">
-      <a href="home.html" class="topbar-brand">Aleucia</a>
-      <div class="topbar-right">
-        <span class="topbar-user" id="sessionUser"></span>
-        <button class="logout-btn" onclick="logout()" type="button">Leave</button>
-      </div>
-    </nav>
-
-    <!-- Page body -->
-    <main class="page-content">
-
-      <a href="journals.html" class="back-link" id="backLink">&larr; Back to Session Journals</a>
-
+---
+layout: page
+title: Session
+back_href: journals.html
+back_label: Session Journals
+scripts:
+  - assets/js/character-data.js?v=11
+  - assets/js/character-page.js?v=14
+  - assets/js/session-page.js?v=1
+init: initSessionPage();
+---
       <h1 class="page-title" id="sessionTitle">Session</h1>
       <div class="page-lead" id="sessionLead" hidden></div>
 
       <div id="pageBody"></div>
-
-    </main>
-
-  </div>
-
-  <script src="assets/js/auth.js"></script>
-  <script src="assets/js/nav-menu.js?v=14"></script>
-  <script src="assets/js/back-link.js?v=10"></script>
-  <script src="assets/js/content-store.js?v=4"></script>
-  <script src="assets/js/character-data.js?v=11"></script>
-  <script src="assets/js/character-page.js?v=13"></script>
-  <script src="assets/js/session-page.js?v=1"></script>
-  <script>
-    initSessionPage();
-  </script>
-
-</body>
-</html>

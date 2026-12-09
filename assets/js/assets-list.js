@@ -178,20 +178,6 @@ function buildSearchFilter() {
   return wrap;
 }
 
-function buildCollapseToggle(label, list) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "filter-label filter-collapse-toggle";
-  btn.setAttribute("aria-expanded", "true");
-  btn.textContent = label;
-  btn.addEventListener("click", function () {
-    const collapsed = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
-    list.hidden = collapsed;
-  });
-  return btn;
-}
-
 function buildCheckboxFilter(label, options, selectedSet, formatFn) {
   if (!options.length) return null;
 
@@ -297,23 +283,6 @@ function assetCard(asset) {
       '<p class="card-title">' + escapeHtml(asset.name) + "</p>" +
     "</div>";
   return card;
-}
-
-function emptyState(text) {
-  const p = document.createElement("p");
-  p.className = "empty-state";
-  p.textContent = text;
-  return p;
-}
-
-function capitalize(s) {
-  return s.charAt(0).toUpperCase() + s.slice(1).replace(/-/g, " ");
-}
-
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str == null ? "" : String(str);
-  return div.innerHTML;
 }
 
 document.addEventListener("DOMContentLoaded", initAssetsList);

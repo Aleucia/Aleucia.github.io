@@ -214,32 +214,6 @@ function statChip(label, value) {
   return chip;
 }
 
-function emptyState(text) {
-  const p = document.createElement("p");
-  p.className = "empty-state";
-  p.textContent = text;
-  return p;
-}
-
-function sectionHeading(text) {
-  const h = document.createElement("p");
-  h.className = "section-heading";
-  h.textContent = text;
-  return h;
-}
-
-function tagList(names) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
-  names.forEach(function (n) {
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = n;
-    wrap.appendChild(tag);
-  });
-  return wrap;
-}
-
 // Splits a spell description into paragraph and "## Subheading" blocks.
 // Headings with no body after them (e.g. a dangling "## Summary") are dropped.
 function parseSpellDescription(description) {
@@ -251,12 +225,6 @@ function parseSpellDescription(description) {
   return blocks.filter(function (block, i) {
     return !(block.heading && (i === blocks.length - 1 || blocks[i + 1].heading));
   });
-}
-
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 // ---------------------------------------------------------------------------
