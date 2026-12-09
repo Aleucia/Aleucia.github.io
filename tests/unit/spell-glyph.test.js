@@ -62,8 +62,10 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     expect(svg.querySelector("title").textContent).toBe("Fireball spell glyph");
     expect(svg.querySelector("desc").textContent).toContain("Save: Dexterity");
     // Level 3: tier 1 plus the bottom and two side intermediate circles.
-    expect(svg.querySelectorAll("circle.glyph-fill")).toHaveLength(3 + 3);
-    expect([...svg.querySelectorAll(".glyph-symbol")].map((t) => t.textContent)).toEqual(["♂", "δ", "◪Λ"]);
+    expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3 + 3);
+    expect([...svg.querySelectorAll(".glyph-sigil")].map((g) => g.dataset.sigil))
+      .toEqual(["school Evocation", "save Dexterity", "effect Aggressive", "partial"]);
+    svg.querySelectorAll(".glyph-sigil path").forEach((path) => expect(path.getAttribute("d")).not.toMatch(/NaN|undefined/));
     const ring = [...svg.querySelectorAll("textPath")];
     expect(ring.map((t) => t.textContent)).toEqual(["⍱ 🜔 🝗", "20◯", "ϟ", "150φ", "⛶", "⇒"]);
     const pathId = svg.querySelector("path[id]").id;
@@ -77,6 +79,7 @@ describe("spell-glyph.js spellGlyphSvg", () => {
       host.innerHTML = spellGlyphSvg(spell, spell.id);
       expect(host.querySelectorAll("textPath"), spell.name).toHaveLength(6);
       expect(host.textContent, spell.name).not.toContain("undefined");
+      expect(host.querySelectorAll(".glyph-sigil").length, spell.name).toBeGreaterThanOrEqual(spell.school ? 3 : 2);
     });
   });
 });
