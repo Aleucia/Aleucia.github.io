@@ -2772,6 +2772,33 @@ body.nav-menu-open .nav-menu-panel {
   display: block;
 }
 
+/* The spell sigil (assets/js/spell-sigil.js): each school inks it in its
+   own colour (set on the SVG); the fills hide the lines beneath its seals,
+   and .sigil-cut hollows out Abjuration's double-walled lines. */
+.spell-sigil {
+  display: none;
+  width: 280px;
+  height: 280px;
+  color: var(--gold);
+  --sigil-bg: #0e0a04;
+}
+
+.spell-sigil .sigil-fill {
+  fill: var(--sigil-bg);
+}
+
+.spell-sigil .sigil-cut {
+  stroke: var(--sigil-bg);
+}
+
+.spell-list[data-notation="sigil"] .spell-circle {
+  display: none;
+}
+
+.spell-list[data-notation="sigil"] .spell-sigil {
+  display: block;
+}
+
 .notation-toggle {
   display: inline-flex;
   align-items: center;

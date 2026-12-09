@@ -72,7 +72,7 @@ circle is missing, orphaned or stale — rerun `npm run build` to fix.
 
 The Spell Book can also show each spell as a spell glyph instead of its
 writing circle: the "Notation" switch above the spell list flips every spell
-between **Wizard** (the circle, the default) and **Glyph**, and the browser
+between **Wizard** (the circle, the default), **Glyph** and **Sigil**, and the browser
 remembers the choice. Glyphs are drawn in the page by
 `assets/js/spell-glyph.js`, so there is nothing to build or commit. The
 spell's level picks the ornament, the three inner circles hold its school,
@@ -85,6 +85,34 @@ the same on every device.
 from the rules text; the glyph's `<desc>` lists the values used. When the
 rules text misleads the reader, add a correction for that spell to
 `GLYPH_OVERRIDES` in `spell-glyph.js`.
+
+## Spell sigils
+
+The third notation, **Sigil**, follows one rule set for every spell but is
+drawn in the hand of the spell's school (`SIGIL_STYLES` in
+`assets/js/spell-sigil.js`): Necromancy is thorned and horned, with fanged
+bands, an inverted pentagram and blood dripping from the rim. Illusion
+wavers, leaves faint after-images and frays into mist. Evocation crackles
+with lightning, burns with a crown of flame and is warped as if by heat.
+Abjuration is double-walled and battlemented, Conjuration chained with
+portal arches, Divination an astrolabe of eyes, Enchantment a vine of hearts
+and Transmutation a gear of alchemical elements. Read from the rim inwards:
+
+| Mark | Means |
+| --- | --- |
+| Nodes on the rim (horns, wisps, seals, …) | Level: one per level, none for a cantrip |
+| Mouth at 9 o'clock, hand at 3, diamond at 6 | Verbal, somatic, material (a filled diamond has a cost) |
+| Bands inside the rim | Duration: none instantaneous, 1 ≤ 1 minute, 2 ≤ 1 hour, 3 ≤ 1 day, 4 longer |
+| Tether down from the core to a crescent | Concentration |
+| Central figure | Area: circle sphere, triangle cone, square cube, stadium cylinder, bar line, rayed circle emanation, diamond point |
+| Small rings (squares for objects) round the core | Targets, when there is no area: one per creature |
+| Chevrons above the core | Range: none self, 1 touch, 2 ≤ 30 ft, 3 ≤ 60 ft, 4 ≤ 150 ft, 5 farther, 6 miles or sight |
+| Frame of the core | Casting time: ring action, double ring bonus action, barbed ring reaction, square minutes, hexagon hours; dotted halo ritual |
+| Sigil inside the core | The save (the glyph's save sigils) |
+
+The sigil reads the same attributes as the glyph (`spellGlyphAttributes`),
+so `spell-glyph.js` must load first and `GLYPH_OVERRIDES` correct both. The
+flourishes are seeded from the spell's id, so a spell always looks the same.
 
 ## Cache busting
 
