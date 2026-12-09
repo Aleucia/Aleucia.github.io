@@ -9,10 +9,8 @@
  * content — a different handful on every visit — with a button opening the
  * full sub-page (character.html?section=…).
  *
- * This used to be its own page, player.html, which only ever showed the
- * logged-in character; it now lives on character.html so the overview and
- * its sub-pages are one page, and any roster character has one.
- * player.html is kept only as a redirect for old bookmarks.
+ * Living on character.html makes the overview and its sub-pages one page,
+ * and gives every roster character an overview, not just the logged-in one.
  *
  * Depends on character-data.js (getCharacterData), character-page.js
  * (CHARACTER_PAGE_SECTIONS, characterSlug and the small DOM helpers) and

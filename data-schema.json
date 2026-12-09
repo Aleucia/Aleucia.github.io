@@ -284,7 +284,7 @@
     "sessions": {
       "kind": "entity",
       "path": "data/sessions.json",
-      "description": "Session journal entries, one per session note under '1-Session Journals/' (e.g. 'Session 1 - The forgotten Isles.md'), built from the vault's Session Journal template. Rendered as each character's Session Journals timeline on character.html and player.html. Checked against the real session notes: they tag themselves '#Category/Journal' (with a leading '#', which the plugin strips before matching).",
+      "description": "Session journal entries, one per session note under '1-Session Journals/' (e.g. 'Session 1 - The forgotten Isles.md'), built from the vault's Session Journal template. Rendered as each character's Session Journals timeline on character.html (and previewed on its overview). Checked against the real session notes: they tag themselves '#Category/Journal' (with a leading '#', which the plugin strips before matching).",
       "vaultSource": {
         "match": "tags contains 'Category/Journal'",
         "folderHint": "1-Session Journals/"
