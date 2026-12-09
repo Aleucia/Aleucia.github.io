@@ -83,7 +83,7 @@ function correspondenceAsset(record) {
     locationType: undefined,
     // Every correspondence note carries Category/Correspondence (it's how the
     // exporter finds them), so it says nothing the Type filter doesn't.
-    tags: (record.tags || []).filter(function (tag) { return tag.indexOf("Category/") !== 0; }),
+    tags: visibleTags(record.tags),
   };
 }
 

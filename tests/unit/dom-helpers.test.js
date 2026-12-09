@@ -82,3 +82,33 @@ describe("dom-helpers.js cards and links", () => {
     expect(hashString("")).toBe(2166136261);
   });
 });
+
+describe("dom-helpers.js page building", () => {
+  it("makes an element with a class and optional text", () => {
+    expect(el("p", "lead", "Hello").outerHTML).toBe('<p class="lead">Hello</p>');
+    expect(el("div", "box").outerHTML).toBe('<div class="box"></div>');
+  });
+
+  it("adds a heading and tags only when there are tags", () => {
+    const body = document.createElement("div");
+    appendTagSection(body, "Allies", []);
+    appendTagSection(body, "Links", document.createElement("div"));
+    expect(body.children).toHaveLength(0);
+    appendTagSection(body, "Allies", ["Vell"]);
+    expect([...body.children].map((c) => c.className)).toEqual(["section-heading", "tag-list"]);
+    expect(body.textContent).toBe("AlliesVell");
+  });
+
+  it("sets the tab title, heading and lead", () => {
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead">old</p>';
+    setPageHeading("Rope", "Rope");
+    expect(document.title).toBe("Aleucia — Rope");
+    expect(document.getElementById("pageTitle").textContent).toBe("Rope");
+    expect(document.getElementById("pageLead").textContent).toBe("");
+  });
+
+  it("hides the exporter's Category/ tags", () => {
+    expect(visibleTags(["Category/People", "Healer"])).toEqual(["Healer"]);
+    expect(visibleTags(undefined)).toEqual([]);
+  });
+});

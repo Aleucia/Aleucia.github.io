@@ -1,10 +1,19 @@
 /**
  * dom-helpers.js
  *
- * Small helpers shared by the page scripts: escaping, plain cards and card
- * grids, empty states, record pictures, a string hash and print-when-ready.
+ * Small helpers shared by the page scripts: building elements, plain cards
+ * and card grids, tag sections, the page heading, empty states, escaping,
+ * record pictures and tags, a string hash and print-when-ready.
  * The page layout loads this on every protected page, before any of them.
  */
+
+// A new element with a class, and its text when given.
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
 
 // Escapes text for use in HTML, including inside a quoted attribute.
 function escapeHtml(str) {
@@ -128,4 +137,24 @@ function printWhenReady(selector, waitMs, button) {
     if (button) button.disabled = false;
     window.print();
   });
+}
+
+// A section heading with tags beneath it, added to body only when there is
+// at least one tag. tags: names (shown as plain tags) or a ready tag list.
+function appendTagSection(body, heading, tags) {
+  const list = Array.isArray(tags) ? tagList(tags) : tags;
+  if (list.children.length) body.append(sectionHeading(heading), list);
+}
+
+// The page's tab title ("Aleucia — <title>"), heading and lead line.
+function setPageHeading(title, heading, lead) {
+  document.title = "Aleucia — " + title;
+  document.getElementById("pageTitle").textContent = heading;
+  document.getElementById("pageLead").textContent = lead || "";
+}
+
+// Every exported note carries a Category/<Table> tag, which is how the
+// exporter files it; it means nothing to a reader, so it's never shown.
+function visibleTags(tags) {
+  return (tags || []).filter(function (tag) { return String(tag).indexOf("Category/") !== 0; });
 }

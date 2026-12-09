@@ -103,9 +103,7 @@ function worldTableParent(table) {
 }
 
 function renderWorldHub() {
-  document.title = "Aleucia — The World";
-  document.getElementById("pageTitle").textContent = "The World";
-  document.getElementById("pageLead").textContent = "Lands, powers, people and the threads that bind them.";
+  setPageHeading("The World", "The World", "Lands, powers, people and the threads that bind them.");
   if (typeof renderSiteHub === "function") renderSiteHub("world", document.getElementById("pageBody"));
 }
 
@@ -144,7 +142,7 @@ const TABLE_FACETS = {
 const TAG_FACET = {
   key: "tag",
   label: "Tags",
-  value: function (r) { return (r.tags || []).filter(function (tag) { return tag.indexOf("Category/") !== 0; }); }
+  value: function (r) { return visibleTags(r.tags); }
 };
 
 function tableFacets(table) {
@@ -152,9 +150,7 @@ function tableFacets(table) {
 }
 
 async function renderList(table, meta) {
-  document.title = "Aleucia — " + meta.label;
-  document.getElementById("pageTitle").textContent = meta.label;
-  document.getElementById("pageLead").textContent = meta.lead;
+  setPageHeading(meta.label, meta.label, meta.lead);
 
   const [records, index, maps] = await Promise.all([
     ContentStore.getTable(table),
@@ -206,37 +202,26 @@ function recordCard(table, record) {
 // (an overlay with a backdrop-filter blur sitting on top of the thumbnail,
 // rather than a second blurred image). image is a path under the site root.
 function mediaCard(modifierClass, href, image, name, facts, emptyFactsText) {
-  const card = document.createElement("a");
-  card.className = "card " + modifierClass;
+  const card = el("a", "card " + modifierClass);
   card.href = href;
 
-  const thumb = document.createElement("div");
-  thumb.className = "card-thumb" + (image ? "" : " card-thumb--empty");
+  const thumb = el("div", "card-thumb" + (image ? "" : " card-thumb--empty"));
   if (image) thumb.style.backgroundImage = 'url("' + encodeURI(image) + '")';
   card.appendChild(thumb);
 
-  const overlay = document.createElement("div");
-  overlay.className = "card-media-overlay";
+  const overlay = el("div", "card-media-overlay");
 
-  const title = document.createElement("p");
-  title.className = "card-title";
-  title.textContent = name;
-  overlay.appendChild(title);
+  overlay.appendChild(el("p", "card-title", name));
 
-  const factsWrap = document.createElement("div");
-  factsWrap.className = "card-media-facts";
+  const factsWrap = el("div", "card-media-facts");
   if (facts.length) {
     facts.forEach(function (pair) {
-      const line = document.createElement("p");
-      line.className = "card-media-fact";
+      const line = el("p", "card-media-fact");
       line.innerHTML = escapeHtml(pair[0]) + ": <strong>" + escapeHtml(pair[1]) + "</strong>";
       factsWrap.appendChild(line);
     });
   } else {
-    const line = document.createElement("p");
-    line.className = "card-media-fact";
-    line.textContent = emptyFactsText;
-    factsWrap.appendChild(line);
+    factsWrap.appendChild(el("p", "card-media-fact", emptyFactsText));
   }
   overlay.appendChild(factsWrap);
 
@@ -354,20 +339,11 @@ async function renderDetail(table, id, meta) {
 
   // Two notes sharing a short id: let the reader pick rather than guess.
   if (matches.length > 1) {
-    document.title = "Aleucia — " + meta.label;
-    document.getElementById("pageTitle").textContent = meta.label;
-    document.getElementById("pageLead").textContent = "";
+    setPageHeading(meta.label, meta.label);
     body.appendChild(emptyState("More than one entry matches this link:"));
-    const list = document.createElement("div");
-    list.className = "tag-list";
-    matches.forEach(function (r) {
-      const a = document.createElement("a");
-      a.className = "tag";
-      a.href = "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(r.id);
-      a.textContent = r.name + " (" + r.id + ")";
-      list.appendChild(a);
-    });
-    body.appendChild(list);
+    body.appendChild(linkedTagList(matches.map(function (r) {
+      return { url: "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(r.id), label: r.name + " (" + r.id + ")" };
+    })));
     return;
   }
 
@@ -382,21 +358,16 @@ async function renderDetail(table, id, meta) {
   }
 
   if (!record) {
-    document.title = "Aleucia — " + meta.label;
-    document.getElementById("pageTitle").textContent = meta.label;
-    document.getElementById("pageLead").textContent = "";
+    setPageHeading(meta.label, meta.label);
     body.appendChild(emptyState("This entry could not be found."));
     return;
   }
 
-  document.title = "Aleucia — " + record.name;
-  document.getElementById("pageTitle").textContent = record.name;
+  setPageHeading(record.name, record.name);
   const lead = document.getElementById("pageLead");
-  lead.textContent = "";
   detailBreadcrumb(table, record, meta).forEach(function (crumb, i) {
     if (i) lead.appendChild(document.createTextNode(" \u203A "));
-    const a = document.createElement("a");
-    a.className = "page-lead__crumb";
+    const a = el("a", "page-lead__crumb");
     a.href = crumb.href;
     a.textContent = crumb.label;
     lead.appendChild(a);
@@ -463,17 +434,7 @@ async function renderEntityFields(table, record, index, body) {
   if (table === "npcs") await renderNpcFields(record, index, body);
   if (table === "organisations") appendFacts(body, organisationFacts(record));
 
-  const tags = visibleTags(record.tags);
-  if (tags.length) {
-    body.appendChild(sectionHeading("Tags"));
-    body.appendChild(tagList(tags));
-  }
-}
-
-// Every exported note carries a Category/<Table> tag, which is how the
-// exporter files it — it means nothing to a reader of the page itself.
-function visibleTags(tags) {
-  return (tags || []).filter(function (tag) { return String(tag).indexOf("Category/") !== 0; });
+  appendTagSection(body, "Tags", visibleTags(record.tags));
 }
 
 // The vault's templates point a new note at a stock picture
@@ -533,8 +494,7 @@ async function renderLocationMap(record, index, body) {
 
   body.appendChild(sectionHeading("Map"));
 
-  const container = document.createElement("div");
-  container.className = "map-container map-container--embedded";
+  const container = el("div", "map-container map-container--embedded");
   body.appendChild(container);
 
   // renderMap depends on Leaflet, loaded on demand (see map-render.js's
@@ -553,8 +513,7 @@ async function renderLocationMap(record, index, body) {
     try { showMap(); } catch (err) { mapFailed(err); }
   }
 
-  const link = document.createElement("a");
-  link.className = "map-container__expand";
+  const link = el("a", "map-container__expand");
   link.href = "map.html?id=" + encodeURIComponent(mapMeta.id);
   link.textContent = "Open full-screen map ↗";
   body.appendChild(link);
@@ -599,10 +558,7 @@ function renderLinkGroups(heading, groups, body) {
   if (!groups.length) return;
   body.appendChild(sectionHeading(heading));
   groups.forEach(function (group) {
-    const label = document.createElement("p");
-    label.className = "item-sources__label";
-    label.textContent = group.label;
-    body.appendChild(label);
+    body.appendChild(el("p", "item-sources__label", group.label));
     body.appendChild(linkedTagList(group.entries));
   });
 }
@@ -637,16 +593,12 @@ function renderItemNeighbours(record, records, body) {
   const related = relatedItems(record, records);
   if (related.length) {
     body.appendChild(sectionHeading("Related items"));
-    const grid = document.createElement("div");
-    grid.className = "card-grid card-grid--related";
-    related.forEach(function (r) { grid.appendChild(itemCard(r)); });
-    body.appendChild(grid);
+    body.appendChild(cardGrid(related, itemCard)).classList.add("card-grid--related");
   }
 
   const near = itemNeighbours(record, records);
   if (!near.prev && !near.next) return;
-  const nav = document.createElement("nav");
-  nav.className = "item-pager";
+  const nav = el("nav", "item-pager");
   nav.setAttribute("aria-label", "Browse items");
   [["prev", "\u2190 ", ""], ["next", "", " \u2192"]].forEach(function (spec) {
     const target = near[spec[0]];
@@ -654,16 +606,11 @@ function renderItemNeighbours(record, records, body) {
       nav.appendChild(document.createElement("span"));
       return;
     }
-    const a = document.createElement("a");
-    a.className = "item-pager__link item-pager__link--" + spec[0];
+    const a = el("a", "item-pager__link item-pager__link--" + spec[0]);
     a.href = ContentStore.detailHref("items", target.id);
     a.setAttribute("rel", spec[0]);
-    const hint = document.createElement("span");
-    hint.className = "item-pager__hint";
-    hint.textContent = spec[0] === "prev" ? "Previous" : "Next";
-    const name = document.createElement("span");
-    name.className = "item-pager__name";
-    name.textContent = spec[1] + target.name + spec[2];
+    const hint = el("span", "item-pager__hint", spec[0] === "prev" ? "Previous" : "Next");
+    const name = el("span", "item-pager__name", spec[1] + target.name + spec[2]);
     a.appendChild(hint);
     a.appendChild(name);
     nav.appendChild(a);
@@ -690,9 +637,7 @@ function sessionsMentioning(id, sessions) {
 
 async function renderAppearances(record, body) {
   const sessions = sessionsMentioning(record.id, await ContentStore.getTable("sessions"));
-  if (!sessions.length) return;
-  body.appendChild(sectionHeading("Appears in"));
-  body.appendChild(linkedTagList(sessions.map(function (s) {
+  appendTagSection(body, "Appears in", linkedTagList(sessions.map(function (s) {
     return { url: "session.html?id=" + encodeURIComponent(s.id), label: s.name };
   })));
 }
@@ -718,11 +663,9 @@ function itemHasBanner(record) {
 }
 
 function itemStatList(facts) {
-  const list = document.createElement("dl");
-  list.className = "item-stats";
+  const list = el("dl", "item-stats");
   facts.forEach(function (pair) {
-    const row = document.createElement("div");
-    row.className = "item-stats__row";
+    const row = el("div", "item-stats__row");
     const dt = document.createElement("dt");
     dt.textContent = pair[0];
     const dd = document.createElement("dd");
@@ -731,8 +674,7 @@ function itemStatList(facts) {
     if (Array.isArray(pair[1])) {
       pair[1].forEach(function (entry, i) {
         if (i) dd.appendChild(document.createTextNode(", "));
-        const a = document.createElement("a");
-        a.className = "item-stats__link";
+        const a = el("a", "item-stats__link");
         a.href = entry.href;
         a.textContent = entry.label;
         dd.appendChild(a);
@@ -759,12 +701,10 @@ function renderItemFields(record, index, body) {
 
   // A stat card: the item's own picture (when it has one and it isn't
   // already the banner above) beside its stats and description.
-  const card = document.createElement("div");
-  card.className = "item-card";
+  const card = el("div", "item-card");
   const showImage = record.image && !isPlaceholderImage(record.image) && !itemHasBanner(record);
   if (showImage) {
-    const img = document.createElement("img");
-    img.className = "item-card__image";
+    const img = el("img", "item-card__image");
     img.src = "data/" + record.image;
     img.alt = record.name || "";
     card.appendChild(img);
@@ -772,21 +712,16 @@ function renderItemFields(record, index, body) {
     card.classList.add("item-card--no-image");
   }
 
-  const details = document.createElement("div");
-  details.className = "item-card__details";
+  const details = el("div", "item-card__details");
   if (facts.length) details.appendChild(itemStatList(facts));
 
   // The note's own "# Description" section (damage/properties lines, lore),
   // line breaks kept — see data-schema.json's items.body.
   // Always shown, so an item still waiting on its write-up reads as
   // unfinished rather than as a broken page.
-  const heading = document.createElement("h3");
-  heading.className = "item-card__heading";
-  heading.textContent = "Description";
-  details.appendChild(heading);
+  details.appendChild(el("h3", "item-card__heading", "Description"));
   const text = itemBodyText(record);
-  const description = document.createElement("p");
-  description.className = "item-description";
+  const description = el("p", "item-description");
   if (text) {
     description.textContent = coinsInText(text);
   } else {
@@ -835,8 +770,7 @@ function itemBodyText(record) {
 // and printed. The link only appears once that entry is confirmed, since an
 // older export may not include books yet.
 function appendBookLink(record, body) {
-  const link = document.createElement("a");
-  link.className = "book-read-link";
+  const link = el("a", "book-read-link");
   link.href = "books.html?book=" + encodeURIComponent(record.id);
   link.textContent = "Read and print this book \u2192";
   return ContentStore.getTable("books").then(function (books) {
@@ -867,29 +801,10 @@ function renderCorrespondenceFields(record, index, body) {
   if (record.dateReceived) facts.push(["Received", record.dateReceived]);
   appendFacts(body, facts);
 
-  const senders = entityHrefs(record.sender, index);
-  if (senders.length) {
-    body.appendChild(sectionHeading("Sender"));
-    body.appendChild(linkedTagList(senders));
-  }
-
-  const recipients = entityHrefs(record.recipient, index);
-  if (recipients.length) {
-    body.appendChild(sectionHeading("Recipient"));
-    body.appendChild(linkedTagList(recipients));
-  }
-
-  const quests = linkNames(record.connectedQuests, index);
-  if (quests.length) {
-    body.appendChild(sectionHeading("Connected Quests"));
-    body.appendChild(tagList(quests));
-  }
-
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Sender", linkedTagList(entityHrefs(record.sender, index)));
+  appendTagSection(body, "Recipient", linkedTagList(entityHrefs(record.recipient, index)));
+  appendTagSection(body, "Connected Quests", linkNames(record.connectedQuests, index));
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // A Category/Recipe note (see data-schema.json's "recipes" table) is its own
@@ -920,11 +835,7 @@ function renderRecipeFields(record, index, body) {
     renderLinkedItemCards(output, index, body, { showRequired: false });
   }
 
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // Shared by the recipes table's ingredients/output lists: each entry names
@@ -946,17 +857,8 @@ function renderLinkedItemCards(entries, index, body, opts) {
 // The poster (questPoster) already carries the giver, status, reward and
 // location, so the fields below it are just who and what else is involved.
 function renderQuestFields(record, index, body) {
-  const people = linkNames(record.connectedPeople, index);
-  if (people.length) {
-    body.appendChild(sectionHeading("Connected People"));
-    body.appendChild(tagList(people));
-  }
-
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Connected People", linkNames(record.connectedPeople, index));
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // Statuses that mean the person is no longer alive: shown as a muted
@@ -968,17 +870,13 @@ function isDeceased(status) {
 }
 
 function statusBadge(status) {
-  const badge = document.createElement("span");
-  badge.className = "status-badge" + (isDeceased(status) ? " status-badge--deceased" : "");
-  badge.textContent = (isDeceased(status) ? "\u2020 " : "") + status;
-  return badge;
+  return el("span", "status-badge" + (isDeceased(status) ? " status-badge--deceased" : ""), (isDeceased(status) ? "\u2020 " : "") + status);
 }
 
 // Linked notes as clickable tags; any that the site has no page for still
 // show, as plain tags, rather than silently vanishing.
 function linkedOrPlainTags(ids, index) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
+  const wrap = el("div", "tag-list");
   (ids || []).forEach(function (id) {
     const href = ContentStore.getEntityHref(id, index);
     const name = linkedName(id, index);
@@ -994,28 +892,14 @@ function linkedOrPlainTags(ids, index) {
 
 async function renderNpcFields(record, index, body) {
   if (record.status) {
-    const row = document.createElement("div");
-    row.className = "stat-row";
+    const row = el("div", "stat-row");
     row.appendChild(statusBadge(record.status));
     body.appendChild(row);
   }
 
-  if (record.aliases && record.aliases.length) {
-    body.appendChild(sectionHeading("Also Known As"));
-    body.appendChild(tagList(record.aliases));
-  }
-
-  const quests = linkedOrPlainTags(record.connectedQuests, index);
-  if (quests.children.length) {
-    body.appendChild(sectionHeading("Connected Quests"));
-    body.appendChild(quests);
-  }
-
-  const groups = linkedOrPlainTags(record.connectedGroups, index);
-  if (groups.children.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(groups);
-  }
+  appendTagSection(body, "Also Known As", record.aliases || []);
+  appendTagSection(body, "Connected Quests", linkedOrPlainTags(record.connectedQuests, index));
+  appendTagSection(body, "Connected Groups", linkedOrPlainTags(record.connectedGroups, index));
 
   await renderNpcWhereabouts(record, index, body);
 }
@@ -1096,11 +980,9 @@ function coinsInText(text) {
 
 function appendFacts(body, facts) {
   if (!facts.length) return;
-  const row = document.createElement("div");
-  row.className = "stat-row";
+  const row = el("div", "stat-row");
   facts.forEach(function (pair) {
-    const chip = document.createElement("span");
-    chip.className = "stat-chip";
+    const chip = el("span", "stat-chip");
     chip.innerHTML = escapeHtml(pair[0]) + ": <strong>" + escapeHtml(String(pair[1])) + "</strong>";
     row.appendChild(chip);
   });
@@ -1108,22 +990,15 @@ function appendFacts(body, facts) {
 }
 
 function entrySummary(text) {
-  const p = document.createElement("p");
-  p.className = "entry-summary";
-  p.textContent = coinsInText(text);
-  return p;
+  return el("p", "entry-summary", coinsInText(text));
 }
 
 // A correspondence record's full letter text (see SCHEMA.md), rendered as a
 // page of parchment rather than the plain italic blurb every table's
 // .summary gets.
 function letterParchment(text) {
-  const wrap = document.createElement("div");
-  wrap.className = "letter-parchment";
-  const p = document.createElement("p");
-  p.className = "letter-parchment__text";
-  p.textContent = text;
-  wrap.appendChild(p);
+  const wrap = el("div", "letter-parchment");
+  wrap.appendChild(el("p", "letter-parchment__text", text));
   return wrap;
 }
 
@@ -1138,8 +1013,7 @@ function hasForeignScript(language) {
 }
 
 function foreignLetter(text, original, language) {
-  const wrap = document.createElement("div");
-  wrap.className = "foreign-letter";
+  const wrap = el("div", "foreign-letter");
   const originalText = LanguageScripts.encode(original || text, language);
   const english = text || original;
   const parchment = letterParchment(english);
@@ -1168,11 +1042,9 @@ function foreignLetter(text, original, language) {
 // Same visual tag as tagList(), but each entry ({url, label} from
 // ContentStore.getEntityHref) links to the referenced entity's page.
 function linkedTagList(entries) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
+  const wrap = el("div", "tag-list");
   entries.forEach(function (entry) {
-    const tag = document.createElement("a");
-    tag.className = "tag";
+    const tag = el("a", "tag");
     tag.href = entry.url;
     tag.textContent = entry.label;
     wrap.appendChild(tag);
