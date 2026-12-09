@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@1{% for font in page.fonts %}&family={{ font }}{% endfor %}&display=swap" rel="stylesheet">
 {%- if page.leaflet %}
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=1.9.4">
 {%- endif %}
   <link rel="stylesheet" href="assets/css/style.css?v=18">
 {%- for sheet in page.styles %}
@@ -46,7 +46,9 @@
   <script src="assets/js/back-link.js?v=10"></script>
   <script src="assets/js/content-store.js?v=4"></script>
 {%- if page.leaflet %}
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Leaflet 1.9.4, served from this site rather than a CDN: the CDN
+       sometimes stalls, and every script after this one waits for it. -->
+  <script src="assets/vendor/leaflet/leaflet.js?v=1.9.4"></script>
 {%- endif %}
 {%- for script in page.scripts %}
   <script src="{{ script }}"></script>

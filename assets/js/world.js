@@ -727,8 +727,8 @@ async function renderLocationMap(record, index, body) {
   container.className = "map-container map-container--embedded";
   body.appendChild(container);
 
-  // renderMap depends on the Leaflet global loading from its CDN; a blocked
-  // or offline request there shouldn't take out the rest of this page (tags,
+  // renderMap depends on the Leaflet global (assets/vendor/leaflet); if it
+  // failed to load, that shouldn't take out the rest of this page (tags,
   // relationships, etc. below still have nothing to do with maps).
   try {
     renderMap(container, map, index);
