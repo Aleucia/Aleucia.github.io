@@ -29,6 +29,17 @@ describe("nav-menu.js", () => {
     expect(links).toContain("character.html");
   });
 
+  it("shows the logged-in character in the topbar unless the page already named someone", () => {
+    login("Ser Gillard");
+    document.body.innerHTML = '<span id="sessionUser"></span>';
+    loadScript("assets/js/nav-menu.js");
+    expect(document.getElementById("sessionUser").textContent).toBe("Ser Gillard");
+
+    document.body.innerHTML = '<span id="sessionUser">Someone Else</span>';
+    loadScript("assets/js/nav-menu.js");
+    expect(document.getElementById("sessionUser").textContent).toBe("Someone Else");
+  });
+
   it("opens and closes the panel via the toggle button", () => {
     login("Aerin");
     loadScript("assets/js/nav-menu.js");

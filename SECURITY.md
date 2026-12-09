@@ -70,7 +70,17 @@ successful login, the user is sent to that saved URL automatically.
 
 ## Adding a New Protected Page
 
-Every new HTML page that should be behind the login wall needs:
+Build it from the shared layout, which loads the guard first in its
+`<head>` (see README's "Pages"):
+
+```
+---
+layout: page
+title: My New Page
+---
+```
+
+A page that can't use the layout needs the guard itself:
 
 ```html
 <!DOCTYPE html>
@@ -95,7 +105,7 @@ subdirectories (e.g. `lore/dragons.html`) must either:
 
 When adding new features, verify:
 
-- [ ] New content pages include `guard.js` as the first script.
+- [ ] New content pages use `layout: page`, or include `guard.js` as the first script.
 - [ ] No secrets, real names, or session tokens are committed to the repo.
 - [ ] Any new links from `index.html` (login page) do not expose protected content without a guard.
 - [ ] The `CHARACTERS` roster in `auth.js` is updated when players change names or new players join.

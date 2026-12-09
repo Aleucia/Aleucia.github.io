@@ -132,12 +132,12 @@ function addMapMarker(leafletMap, marker, toLatLng, index) {
   const leafletMarker = L.marker(latlng, { icon: icon }).addTo(leafletMap);
 
   let popupContent = "";
-  if (marker.label) popupContent += '<strong class="map-popup__title">' + escapeMapHtml(marker.label) + "</strong>";
-  if (marker.description) popupContent += '<p class="map-popup__desc">' + escapeMapHtml(marker.description) + "</p>";
+  if (marker.label) popupContent += '<strong class="map-popup__title">' + escapeHtml(marker.label) + "</strong>";
+  if (marker.description) popupContent += '<p class="map-popup__desc">' + escapeHtml(marker.description) + "</p>";
 
   const linkedHref = marker.linkedEntity ? ContentStore.getEntityHref(marker.linkedEntity, index) : undefined;
   if (linkedHref) {
-    popupContent += '<a class="map-popup__link" href="' + linkedHref.url + '">View ' + escapeMapHtml(linkedHref.label) + "</a>";
+    popupContent += '<a class="map-popup__link" href="' + linkedHref.url + '">View ' + escapeHtml(linkedHref.label) + "</a>";
   }
 
   if (popupContent) leafletMarker.bindPopup(popupContent, { maxWidth: 280 });
@@ -154,10 +154,4 @@ function addMapOverlay(leafletMap, overlay, toLatLng) {
 
   layer.addTo(leafletMap);
   if (overlay.label) layer.bindTooltip(overlay.label);
-}
-
-function escapeMapHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str == null ? "" : String(str);
-  return div.innerHTML;
 }
