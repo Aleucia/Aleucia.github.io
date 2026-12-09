@@ -727,8 +727,8 @@ async function renderLocationMap(record, index, body) {
   container.className = "map-container map-container--embedded";
   body.appendChild(container);
 
-  // renderMap depends on Leaflet loading from its CDN (see map-render.js's
-  // loadLeaflet). It isn't awaited: a slow or blocked request there shouldn't
+  // renderMap depends on Leaflet, loaded on demand (see map-render.js's
+  // loadLeaflet). It isn't awaited: a slow or failed request there shouldn't
   // hold up the rest of this page (tags, relationships, etc. below have
   // nothing to do with maps), so the map fills its slot when Leaflet arrives.
   const showMap = function () { renderMap(container, map, index); };
