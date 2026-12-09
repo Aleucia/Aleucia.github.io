@@ -265,6 +265,11 @@ function currentSiteNavEntry(location) {
     var session = typeof getSession === "function" ? getSession() : null;
     if (!session) return;
 
+    // Every page's topbar shows who is logged in. character-page.js may
+    // already have put the viewed character's name there, so keep that.
+    var sessionUser = document.getElementById("sessionUser");
+    if (sessionUser && !sessionUser.textContent) sessionUser.textContent = session.username;
+
     var toggle = document.createElement("button");
     toggle.type = "button";
     toggle.className = "nav-menu-toggle";
