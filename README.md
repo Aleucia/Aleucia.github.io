@@ -90,8 +90,10 @@ rules text misleads the reader, add a correction for that spell to
 
 The third notation, **Sigil**, follows one rule set for every spell but is
 drawn in the hand of the spell's school (`SIGIL_STYLES` in
-`assets/js/spell-sigil.js`): Necromancy is thorned and horned, with fanged
-bands, an inverted pentagram and blood dripping from the rim. Illusion
+`assets/js/spell-sigil.js`): Necromancy is carved like Norse runes, its rim
+a runestone band spelling the spell's name in the Elder Futhark (`sigilRunes`),
+reddened with blood, its nodes standing stones cut with the death runes and
+the Helm of Awe behind. Illusion
 wavers, leaves faint after-images and frays into mist. Evocation crackles
 with lightning, burns with a crown of flame and is warped as if by heat.
 Abjuration is double-walled and battlemented, Conjuration chained with
@@ -100,7 +102,7 @@ and Transmutation a gear of alchemical elements. Read from the rim inwards:
 
 | Mark | Means |
 | --- | --- |
-| Nodes on the rim (horns, wisps, seals, …) | Level: one per level, none for a cantrip |
+| Nodes on the rim (rune-stones, wisps, seals, …) | Level: one per level, none for a cantrip |
 | Mouth at 9 o'clock, hand at 3, diamond at 6 | Verbal, somatic, material (a filled diamond has a cost) |
 | Bands inside the rim | Duration: none instantaneous, 1 ≤ 1 minute, 2 ≤ 1 hour, 3 ≤ 1 day, 4 longer |
 | Tether down from the core to a crescent | Concentration |

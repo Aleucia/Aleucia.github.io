@@ -2,8 +2,10 @@
 // and the spell glyph. Its rules are the same for every spell, but each
 // school of magic draws them in its own hand:
 //
-//   Necromancy     thorned and horned, fanged bands, an inverted pentagram
-//                  behind and blood dripping from the rim.
+//   Necromancy     carved like Norse runes: a runestone band spelling the
+//                  spell's name in the Elder Futhark, blood running from it,
+//                  death runes on standing stones, notched bands, barbed
+//                  corners and the Helm of Awe behind.
 //   Illusion       wavering lines with faint after-images, a rim dissolving
 //                  into mist, wisps for nodes, all softly blurred.
 //   Evocation      crackling, lightning-jagged lines, a crown of flame,
@@ -17,7 +19,7 @@
 //
 // What the sigil says (the same in every school), from the rim inwards:
 //
-// * Level: the number of nodes on the rim (horns, wisps, elemental seals,
+// * Level: the number of nodes on the rim (rune-stones, wisps, elemental seals,
 //   shields, ...), the first at the top. A cantrip has none.
 // * Components: three fixed slots just inside the rim. A mouth at 9 o'clock
 //   (verbal), a hand at 3 o'clock (somatic) and a diamond at 6 o'clock
@@ -49,6 +51,7 @@ const SIGIL_CORE = 40;
 const SIGIL_FIGURE = 140;
 const SIGIL_BAND = 202; // the outermost band; the rest step inwards by 13
 const SIGIL_SLOT = 222; // the component slots
+const SIGIL_RUNE_BAND = 258; // the middle of Necromancy's runic band
 
 // Each school's ink; the CSS can override it through [data-school].
 const SIGIL_COLOURS = {
@@ -181,6 +184,67 @@ function sigilGlowFilter(id, blur) {
 //   flourish(rng)                    decoration behind, carrying no meaning
 //   filter(id, seed)                 an optional SVG filter over the drawing
 
+// The Elder Futhark, cut in straight strokes in a 12 x 20 box centred on
+// the origin, the stave's top towards -y (outwards, on the rim).
+const SIGIL_RUNE_SHAPES = (function () {
+  const d = {
+    fehu: "M-4 10V-10M-4 -3L4 -9M-4 3L4 -3",
+    uruz: "M-4 10V-10L4 -4V10",
+    thurisaz: "M-4 10V-10M-4 -5L3 0L-4 5",
+    ansuz: "M-4 10V-10M-4 -10L4 -4M-4 -4L4 2",
+    raido: "M-4 10V-10L3 -5L-4 0L4 10",
+    kaunan: "M3 -8L-3 0L3 8",
+    gebo: "M-5 -10L5 10M5 -10L-5 10",
+    wunjo: "M-4 10V-10L3 -5L-4 0",
+    hagalaz: "M-4 -10V10M4 -10V10M-4 -3L4 3",
+    naudiz: "M0 -10V10M-4 -3L4 3",
+    isa: "M0 -10V10",
+    jera: "M-1 -8L-5 -3L-1 2M1 -2L5 3L1 8",
+    eihwaz: "M0 -10V10M0 -10L4 -6M0 10L-4 6",
+    pertho: "M-4 -10V10M-4 -10L3 -4V-1M-4 10L3 4V1",
+    algiz: "M0 10V-10M0 -3L-5 -9M0 -3L5 -9",
+    sowilo: "M3 -10L-3 -3L3 3L-3 10",
+    tiwaz: "M0 -10V10M-5 -5L0 -10L5 -5",
+    berkanan: "M-4 -10V10L4 5L-4 0L4 -5L-4 -10",
+    ehwaz: "M-5 10V-10L0 -4L5 -10V10",
+    mannaz: "M-5 10V-10L5 0M5 10V-10L-5 0",
+    laguz: "M-3 10V-10L4 -4",
+    ingwaz: "M0 -6L5 0L0 6L-5 0Z",
+    dagaz: "M-5 -10V10M5 -10V10M-5 -10L5 10M5 -10L-5 10",
+    othala: "M0 -10L5 -3L-4 10M0 -10L-5 -3L4 10",
+    // The inverted Algiz, read as the rune of death.
+    death: "M0 -10V10M0 3L-5 9M0 3L5 9"
+  };
+  const out = {};
+  Object.keys(d).forEach(function (k) { out[k] = '<path fill="none" d="' + d[k] + '"/>'; });
+  out.sep = '<circle cy="-4" r="1.8" fill="currentColor" stroke="none"/><circle cy="4" r="1.8" fill="currentColor" stroke="none"/>';
+  return out;
+})();
+
+// A name spelled in the Elder Futhark, as SIGIL_RUNE_SHAPES keys: "th" and
+// "ng" have runes of their own, c and q are written with Kaunan, v with
+// Wunjo, x as k-s and y as Jera. Spaces part words with the two-dot mark.
+function sigilRunes(text) {
+  const letters = {
+    a: "ansuz", b: "berkanan", c: "kaunan", d: "dagaz", e: "ehwaz", f: "fehu", g: "gebo", h: "hagalaz",
+    i: "isa", j: "jera", k: "kaunan", l: "laguz", m: "mannaz", n: "naudiz", o: "othala", p: "pertho",
+    q: "kaunan", r: "raido", s: "sowilo", t: "tiwaz", u: "uruz", v: "wunjo", w: "wunjo", y: "jera", z: "algiz"
+  };
+  const s = String(text || "").toLowerCase();
+  const out = [];
+  for (let i = 0; i < s.length; i++) {
+    const pair = s.slice(i, i + 2);
+    if (pair === "th") { out.push("thurisaz"); i++; continue; }
+    if (pair === "ng") { out.push("ingwaz"); i++; continue; }
+    const ch = s[i];
+    if (ch === "x") out.push("kaunan", "sowilo");
+    else if (letters[ch]) out.push(letters[ch]);
+    else if (/\s|[-\/]/.test(ch) && out.length && out[out.length - 1] !== "sep") out.push("sep");
+  }
+  while (out.length && out[out.length - 1] === "sep") out.pop();
+  return out.length ? out : ["death"];
+}
+
 const SIGIL_PLAIN = {
   line: function (pts, closed, w) { return sigilPathTag(sigilStraight(pts, closed), w); },
   band: function (r, rng) { return this.line(sigilCirclePts(r, 120), true, 2.2, rng); },
@@ -200,9 +264,12 @@ function sigilStyle(overrides) {
 }
 
 const SIGIL_STYLES = {
-  // Demonic: heavy straight strokes barbed at every corner, bands lined with
-  // fangs, a rim of thorns with blood running from it, horns for nodes and
-  // an inverted pentagram smouldering behind it all.
+  // Norse death-magic: everything is cut in straight strokes, as runes are
+  // carved. The rim is a runestone band spelling the spell's name in the
+  // Elder Futhark, reddened with blood that runs from it. The nodes are
+  // rune-stones bearing the death runes, the bands are notched like carved
+  // borders, corners are barbed and the Helm of Awe, the stave that strikes
+  // terror, stands behind it all.
   Necromancy: sigilStyle({
     line: function (pts, closed, w, rng, opts) {
       let out = sigilPathTag(sigilStraight(pts, closed), w * 1.35, ' stroke-linejoin="miter"');
@@ -216,56 +283,67 @@ const SIGIL_STYLES = {
       }
       return out;
     },
+    // A carved border: a ring notched with a zigzag of knife cuts.
     band: function (r) {
-      let d = "";
-      const n = 30;
-      for (let i = 0; i < n; i++) {
-        const a = i * 360 / n;
-        d += sigilStraight([sigilPt(r, a - 3.2), sigilPt(r - 7, a), sigilPt(r, a + 3.2)], true);
-      }
+      const zig = [];
+      for (let i = 0; i < 64; i++) zig.push(sigilPt(i % 2 ? r - 7 : r, i * 360 / 64));
       return sigilPathTag(sigilStraight(sigilCirclePts(r, 120), true), 2) +
-        '<path d="' + d + '" fill="currentColor" stroke="none"/>';
+        sigilPathTag(sigilStraight(zig, true), 1.4, ' stroke-linejoin="miter"');
     },
-    rim: function (rng) {
-      let out = sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_RIM, 180), true), 4.5) +
-        sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_RIM - 9, 180), true), 1.5);
-      let thorns = "";
-      for (let i = 0; i < 60; i++) {
-        const a = i * 6 + rng.range(-1.5, 1.5);
-        const len = rng.range(6, 24);
-        thorns += sigilStraight([sigilPt(SIGIL_RIM, a - 1.7), sigilPt(SIGIL_RIM + len, a + rng.range(-1, 1)),
-          sigilPt(SIGIL_RIM, a + 1.7)], true);
+    rim: function (rng, spell) {
+      const inner = SIGIL_RUNE_BAND - 12, outer = SIGIL_RUNE_BAND + 12;
+      let out = sigilPathTag(sigilStraight(sigilCirclePts(outer, 180), true), 3.5) +
+        sigilPathTag(sigilStraight(sigilCirclePts(inner, 180), true), 2.5);
+      // The inscription: the spell's name, again and again, words parted by
+      // two dots, until the band is full; read clockwise from the top.
+      const word = sigilRunes(spell && spell.name).concat(["sep"]);
+      const slots = Math.floor(2 * Math.PI * SIGIL_RUNE_BAND / 15);
+      let runes = "";
+      for (let i = 0; i < slots; i++) {
+        const key = word[i % word.length];
+        runes += sigilAt(SIGIL_RUNE_BAND, i * 360 / slots, '<g transform="scale(0.85)">' + SIGIL_RUNE_SHAPES[key] + "</g>");
       }
-      out += '<path d="' + thorns + '" fill="currentColor" stroke="none"/>';
-      // A maw: fangs bared inwards from the inner rim.
-      let fangs = "";
-      for (let i = 0; i < 24; i++) {
-        const a = i * 15 + 7.5, len = i % 2 ? 9 : 17;
-        fangs += "M" + sigilStraight([sigilPt(SIGIL_RIM - 9, a - 3.2), sigilPt(SIGIL_RIM - 9 - len, a + 0.8),
-          sigilPt(SIGIL_RIM - 9, a + 3.2)], true).slice(1);
-      }
-      out += '<path d="' + fangs + '" fill="currentColor" stroke="none"/>';
-      // Blood runs down from the lower half of the rim.
+      out += '<g stroke-width="2.2" stroke-linejoin="miter">' + runes + "</g>";
+      // Blood runs from the lower half of the band.
       for (let i = 0; i < 12; i++) {
-        const p = sigilPt(SIGIL_RIM + 2, rng.range(100, 260));
-        const len = rng.range(8, 34);
+        const p = sigilPt(outer + 1, rng.range(100, 260));
+        const len = rng.range(5, 22);
         out += sigilPathTag("M" + sigilNum(p[0]) + " " + sigilNum(p[1]) + "V" + sigilNum(p[1] + len), 2) +
-          '<circle cx="' + sigilNum(p[0]) + '" cy="' + sigilNum(p[1] + len + 2) + '" r="2.8" fill="currentColor" stroke="none"/>';
+          '<circle cx="' + sigilNum(p[0]) + '" cy="' + sigilNum(p[1] + len + 2) + '" r="2.6" fill="currentColor" stroke="none"/>';
       }
       return out;
     },
-    // A curved demon's horn, curling alternately left and right.
+    // A rune-stone standing on the band, cut with one of the death runes:
+    // Eihwaz (the yew), Hagalaz (hail), Thurisaz (the thorn), Naudiz (need)
+    // and the inverted Algiz.
     node: function (deg, i) {
-      return sigilNodeAt(SIGIL_RIM, deg, '<g transform="scale(' + (i % 2 ? -1 : 1) + ' 1)">' +
-        sigilFilled("M-8 3C-8 -12 -3 -24 11 -33C3 -22 3 -11 8 3Z") + "</g>");
+      const runes = ["eihwaz", "hagalaz", "thurisaz", "naudiz", "death"];
+      return sigilAt(SIGIL_RUNE_BAND + 12, deg, '<g transform="scale(1.25)">' +
+        sigilPathTag("M-9 0V-19L0 -24L9 -19V0Z", 2.4, ' class="sigil-fill" stroke-linejoin="miter"') +
+        '<g transform="translate(0 -11.5) scale(0.75)" stroke-width="3" stroke-linejoin="miter">' +
+        SIGIL_RUNE_SHAPES[runes[i % runes.length]] + "</g></g>");
     },
+    // Ægishjálmur, the Helm of Awe: eight armed staves round a ring, each
+    // crossed twice and ending in a trident.
     flourish: function () {
-      // An inverted pentagram: every second point of a pentagon, one point down.
-      const pts = sigilRegular(5, SIGIL_RIM - 9, 180);
-      const inner = sigilRegular(5, (SIGIL_RIM - 9) * 0.382, 0);
-      return '<g opacity="0.5">' +
-        sigilPathTag(sigilStraight([pts[0], pts[2], pts[4], pts[1], pts[3]], true), 2.4, ' stroke-linejoin="miter"') +
-        sigilPathTag(sigilStraight(inner, true), 1.2, ' stroke-linejoin="miter"') + "</g>";
+      let d = "";
+      for (let k = 0; k < 8; k++) {
+        const a = 22.5 + k * 45;
+        const end = SIGIL_RUNE_BAND - 34;
+        d += sigilStraight([sigilPt(SIGIL_CORE + 14, a), sigilPt(end, a)], false);
+        [[110, 9], [160, 9]].forEach(function (bar) {
+          const half = Math.atan(bar[1] / bar[0]) * 180 / Math.PI;
+          d += sigilStraight([sigilPt(bar[0] - 6, a - half), sigilPt(bar[0], a - half), sigilPt(bar[0], a + half),
+            sigilPt(bar[0] - 6, a + half)], false);
+        });
+        const half = Math.atan(15 / end) * 180 / Math.PI;
+        d += sigilStraight([sigilPt(end, a - half), sigilPt(end, a + half)], false) +
+          sigilStraight([sigilPt(end, a - half), sigilPt(end + 12, a - half)], false) +
+          sigilStraight([sigilPt(end, a + half), sigilPt(end + 12, a + half)], false) +
+          sigilStraight([sigilPt(end, a), sigilPt(end + 14, a)], false);
+      }
+      return '<g opacity="0.5">' + sigilPathTag(d, 2.2, ' stroke-linejoin="miter"') +
+        sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_CORE + 14, 60), true), 1.6) + "</g>";
     },
     filter: function (id) { return sigilGlowFilter(id, 2.5); }
   }),
@@ -728,7 +806,7 @@ function spellSigilSvg(spell, uid) {
   const structure = [];
 
   structure.push('<g class="sigil-flourish">' + style.flourish(rng) + "</g>");
-  structure.push('<g class="sigil-rim">' + style.rim(rng) + "</g>");
+  structure.push('<g class="sigil-rim">' + style.rim(rng, spell) + "</g>");
   for (let i = 0; i < bands; i++) {
     structure.push('<g class="sigil-band">' + style.band(SIGIL_BAND - i * 13, rng) + "</g>");
   }

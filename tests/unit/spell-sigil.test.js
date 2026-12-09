@@ -75,6 +75,17 @@ describe("spell-sigil.js spellSigilSvg", () => {
     expect(draw({ ...fireball, school: "Necromancy" }).querySelector("filter")).not.toBeNull();
   });
 
+  it("carves Necromancy's rim with the spell's name in runes", () => {
+    expect(sigilRunes("Speak with Dead")).toEqual(["sowilo", "pertho", "ehwaz", "ansuz", "kaunan", "sep", "wunjo",
+      "isa", "thurisaz", "sep", "dagaz", "ehwaz", "ansuz", "dagaz"]);
+    expect(sigilRunes("Ring of Thorns")).toEqual(["raido", "isa", "ingwaz", "sep", "othala", "fehu", "sep", "thurisaz",
+      "othala", "raido", "naudiz", "sowilo"]);
+    expect(sigilRunes("")).toEqual(["death"]);
+    const svg = draw({ ...fireball, school: "Necromancy" });
+    expect(svg.querySelector(".sigil-rim").innerHTML).toContain("M-4 10V-10M-4 -3L4 -9M-4 3L4 -3"); // Fehu, for the F of Fireball
+    expect(svg.querySelectorAll(".sigil-node")).toHaveLength(3);
+  });
+
   it("produces a sigil for every spell in spells.json", () => {
     const spells = JSON.parse(readFileSync("data/spells.json", "utf-8"));
     const ids = new Set();
