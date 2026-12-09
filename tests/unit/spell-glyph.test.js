@@ -70,6 +70,23 @@ describe("spell-glyph.js glyphLevelGeometry", () => {
     expect(glyphLevelGeometry(4).filter((el) => el.startsWith("<polygon"))).toHaveLength(2);
     expect(glyphLevelGeometry(6).filter((el) => el.startsWith("<polygon"))).toHaveLength(4);
   });
+
+  it("sits the seals on the level figure's lines", () => {
+    // Cantrip to 2nd: on the circle through the seals.
+    expect(glyphSealCentres(0).school.map(Math.round)).toEqual([300, 185]);
+    // 3rd: on the triangle's corners.
+    const triangle = glyphRegular(3, 155, 0).map((p) => p.map(Math.round));
+    const c3 = glyphSealCentres(3);
+    expect([c3.school, c3.effect, c3.save].map((p) => p.map(Math.round))).toEqual(triangle);
+    // Higher levels: on the polygon's outline (between its inradius and circumradius).
+    for (let level = 4; level <= 9; level++) {
+      Object.values(glyphSealCentres(level)).forEach((p) => {
+        const r = Math.hypot(p[0] - 300, p[1] - 300);
+        expect(r, "level " + level).toBeLessThanOrEqual(155.001);
+        expect(r, "level " + level).toBeGreaterThanOrEqual(155 * Math.cos(Math.PI / level) - 0.001);
+      });
+    }
+  });
 });
 
 describe("spell-glyph.js glyphNumeral", () => {
