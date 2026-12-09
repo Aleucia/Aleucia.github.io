@@ -399,7 +399,7 @@ function buildPeopleIndex(characters, npcs) {
       };
     });
   }
-  add(npcs, function (r) { return "world.html?table=npcs&id=" + encodeURIComponent(r.id); });
+  add(npcs, function (r) { return ContentStore.detailHref("npcs", r.id); });
   add(characters, function (r) { return "character.html?character=" + encodeURIComponent(r.name); });
   return byId;
 }

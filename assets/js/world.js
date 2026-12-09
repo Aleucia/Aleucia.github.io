@@ -396,7 +396,7 @@ function renderWorldGrid() {
 function recordCard(table, record) {
   const card = document.createElement("a");
   card.className = "card";
-  card.href = "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(record.id);
+  card.href = ContentStore.detailHref(table, record.id);
   card.innerHTML =
     '<p class="card-title">' + escapeHtml(record.name) + "</p>" +
     '<p class="card-body">' + escapeHtml(cardSubtitle(table, record)) + "</p>";
@@ -455,7 +455,7 @@ function locationCard(record, index, maps) {
   const imageUrl = mapMeta ? encodeURI("data/" + (mapMeta.thumbFile || mapMeta.imageFile)) : null;
   return mediaCard(
     "card--location",
-    "world.html?table=locations&id=" + encodeURIComponent(record.id),
+    ContentStore.detailHref("locations", record.id),
     imageUrl,
     record.name,
     locationFacts(record, index),
@@ -468,7 +468,7 @@ function locationCard(record, index, maps) {
 function itemCard(record) {
   return mediaCard(
     "card--item",
-    "world.html?table=items&id=" + encodeURIComponent(record.id),
+    ContentStore.detailHref("items", record.id),
     (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
     record.name,
     itemFacts(record),
@@ -489,7 +489,7 @@ function itemFacts(record) {
 function organisationCard(record) {
   return mediaCard(
     "card--faction",
-    "world.html?table=organisations&id=" + encodeURIComponent(record.id),
+    ContentStore.detailHref("organisations", record.id),
     (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
     record.name,
     organisationFacts(record),
@@ -507,7 +507,7 @@ function organisationFacts(record) {
 // species/gender/age revealed on hover or tap (see person-card.js).
 function personCard(record) {
   return buildPersonCard({
-    href: "world.html?table=npcs&id=" + encodeURIComponent(record.id),
+    href: ContentStore.detailHref("npcs", record.id),
     image: (record.thumbFile || record.image) ? "data/" + (record.thumbFile || record.image) : null,
     name: record.name,
     species: record.race || record.species,
@@ -524,7 +524,7 @@ function personCard(record) {
 function questCard(record, index) {
   return mediaCard(
     "card--quest",
-    "world.html?table=quests&id=" + encodeURIComponent(record.id),
+    ContentStore.detailHref("quests", record.id),
     (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
     record.name,
     questFacts(record, index),
@@ -554,8 +554,38 @@ function capitalize(s) {
 
 async function renderDetail(table, id, meta) {
   const records = await ContentStore.getTable(table);
-  const record = (records || []).find(function (r) { return r.id === id; });
+  const matches = ContentStore.findRecords(records, id);
+  const record = matches.length === 1 ? matches[0] : null;
   const body = document.getElementById("pageBody");
+
+  // Two notes sharing a short id: let the reader pick rather than guess.
+  if (matches.length > 1) {
+    document.title = "Aleucia — " + meta.label;
+    document.getElementById("pageTitle").textContent = meta.label;
+    document.getElementById("pageLead").textContent = "";
+    body.appendChild(emptyState("More than one entry matches this link:"));
+    const list = document.createElement("div");
+    list.className = "tag-list";
+    matches.forEach(function (r) {
+      const a = document.createElement("a");
+      a.className = "tag";
+      a.href = "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(r.id);
+      a.textContent = r.name + " (" + r.id + ")";
+      list.appendChild(a);
+    });
+    body.appendChild(list);
+    return;
+  }
+
+  // An old full-id link: show the tidy short-id URL in the address bar,
+  // when that short id names only this record.
+  if (record && id !== ContentStore.shortId(record.id) &&
+      ContentStore.findRecords(records, ContentStore.shortId(record.id)).length === 1 &&
+      window.history && typeof window.history.replaceState === "function") {
+    const url = new URL(window.location.href);
+    url.searchParams.set("id", ContentStore.shortId(record.id));
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }
 
   if (!record) {
     document.title = "Aleucia — " + meta.label;
@@ -817,7 +847,7 @@ function renderItemNeighbours(record, records, body) {
     }
     const a = document.createElement("a");
     a.className = "item-pager__link item-pager__link--" + spec[0];
-    a.href = "world.html?table=items&id=" + encodeURIComponent(target.id);
+    a.href = ContentStore.detailHref("items", target.id);
     a.setAttribute("rel", spec[0]);
     const hint = document.createElement("span");
     hint.className = "item-pager__hint";
@@ -1074,7 +1104,7 @@ function renderLinkedItemCards(entries, index, body, opts) {
     const info = index.get(entry.item);
     const card = document.createElement(info ? "a" : "div");
     card.className = "card";
-    if (info) card.href = "world.html?table=items&id=" + encodeURIComponent(entry.item);
+    if (info) card.href = ContentStore.detailHref("items", entry.item);
     const name = info ? info.name : entry.name || "Unknown item";
     const parts = [];
     if (entry.qty) parts.push(entry.qty + "x");

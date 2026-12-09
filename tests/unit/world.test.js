@@ -334,7 +334,7 @@ describe("world.js organisationCard", () => {
 
     expect(card.className).toBe("card card--faction");
     expect(card.getAttribute("href")).toBe(
-      "world.html?table=organisations&id=" + encodeURIComponent(record.id)
+      "world.html?table=organisations&id=" + "adventures-guild"
     );
     expect(card.querySelector(".card-thumb").style.backgroundImage).toContain("assets/organisations/adventures-guild/symbol.png");
     expect(card.querySelector(".card-title").textContent).toBe("Adventures Guild");
@@ -372,7 +372,7 @@ describe("world.js itemCard", () => {
     const card = itemCard(record);
 
     expect(card.className).toBe("card card--item");
-    expect(card.getAttribute("href")).toBe("world.html?table=items&id=3-mechanics%2Fitems%2Fale-mug-");
+    expect(card.getAttribute("href")).toBe("world.html?table=items&id=ale-mug");
     const thumb = card.querySelector(".card-thumb");
     expect(thumb.style.backgroundImage).toContain("data/assets/items/ale-mug.png");
     expect(thumb.className).not.toContain("card-thumb--empty");
@@ -691,7 +691,7 @@ describe("world.js renderDetail relationship graph", () => {
       calls.push({ id, name, options });
       return Promise.resolve();
     };
-    globalThis.ContentStore = {
+    globalThis.ContentStore = { ...ContentStore,
       getTable: vi.fn().mockResolvedValue([{ id: "n1", name: "Tom" }]),
       getEntityIndex: vi.fn().mockResolvedValue(new Map()),
     };
@@ -774,7 +774,7 @@ describe("world.js item detail cleanup", () => {
 
   it("renders the ale page without placeholder art, duplicate cost, or category tags", async () => {
     document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
-    globalThis.ContentStore = {
+    globalThis.ContentStore = { ...ContentStore,
       getTable: vi.fn().mockResolvedValue([{
         id: "ale", name: "Ale (mug)", image: "assets/shared/z_assets/Template_Item_Placeholder.jpg",
         body: "- Cost: 4 cp", itemType: ["Consumable"], itemSubType: ["Drink"], rarity: "Basic - Limited",
@@ -857,7 +857,7 @@ describe("world.js item stat card", () => {
   });
 
   it("shows the banner portrait on the detail page only for banner items", async () => {
-    globalThis.ContentStore = {
+    globalThis.ContentStore = { ...ContentStore,
       getTable: vi.fn().mockResolvedValue([
         { id: "a", name: "Ring", image: art, rarity: "Uncommon" },
         { id: "b", name: "Crown", image: art, itemType: ["Artifact"] }
@@ -907,7 +907,7 @@ describe("world.js item sources (Where to find it)", () => {
       ["Held by", ["Aaron", "Bob"]],
       ["Carried by the party", ["Yat"]],
     ]);
-    expect(groups[0].entries[0].url).toBe("world.html?table=locations&id=w%2Finn");
+    expect(groups[0].entries[0].url).toBe("world.html?table=locations&id=inn");
     expect(groups[2].entries[0].url).toBe("character.html?character=yat&section=items");
   });
 
@@ -970,5 +970,56 @@ describe("world.js related items and paging", () => {
     const body = document.createElement("div");
     renderItemNeighbours(ale, [ale], body);
     expect(body.children).toHaveLength(0);
+  });
+});
+
+describe("short detail-page ids", () => {
+  const records = [
+    { id: "3-mechanics/items/drink/ale-mug-", name: "Ale (mug)" },
+    { id: "a/ring", name: "Ring" },
+    { id: "b/ring", name: "Ring" },
+  ];
+
+  it("uses the last path segment without stray dashes", () => {
+    expect(ContentStore.shortId("3-mechanics/items/drink/ale-mug-")).toBe("ale-mug");
+    expect(ContentStore.shortId("plain")).toBe("plain");
+    expect(ContentStore.shortId("x/---")).toBe("x/---");
+    expect(ContentStore.detailHref("items", "3-mechanics/items/drink/ale-mug-")).toBe("world.html?table=items&id=ale-mug");
+  });
+
+  it("finds a record by its full id or its short id", () => {
+    expect(ContentStore.findRecords(records, "3-mechanics/items/drink/ale-mug-")).toEqual([records[0]]);
+    expect(ContentStore.findRecords(records, "ale-mug")).toEqual([records[0]]);
+    expect(ContentStore.findRecords(records, "ring")).toEqual([records[1], records[2]]);
+    expect(ContentStore.findRecords(records, "a/ring")).toEqual([records[1]]);
+    expect(ContentStore.findRecords(null, "x")).toEqual([]);
+  });
+
+  function stub(list) {
+    document.body.innerHTML = '<h1 id="pageTitle"></h1><p id="pageLead"></p><div id="pageBody"></div>';
+    globalThis.ContentStore = {
+      ...ContentStore,
+      getTable: vi.fn().mockResolvedValue(list),
+      getEntityIndex: vi.fn().mockResolvedValue(new Map()),
+    };
+  }
+
+  it("opens an item from its short id and tidies an old full-id URL", async () => {
+    stub(records);
+    window.history.replaceState(null, "", "/world.html?table=items&id=" + encodeURIComponent(records[0].id));
+    await renderDetail("items", records[0].id, { label: "Items" });
+    expect(document.getElementById("pageTitle").textContent).toBe("Ale (mug)");
+    expect(window.location.search).toBe("?table=items&id=ale-mug");
+
+    stub(records);
+    await renderDetail("items", "ale-mug", { label: "Items" });
+    expect(document.getElementById("pageTitle").textContent).toBe("Ale (mug)");
+  });
+
+  it("asks which one when a short id names two records", async () => {
+    stub(records);
+    await renderDetail("items", "ring", { label: "Items" });
+    const links = [...document.querySelectorAll("#pageBody a.tag")].map((a) => a.getAttribute("href"));
+    expect(links).toEqual(["world.html?table=items&id=a%2Fring", "world.html?table=items&id=b%2Fring"]);
   });
 });
