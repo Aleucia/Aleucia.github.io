@@ -197,7 +197,7 @@ const ContentStore = (function () {
   }
 
   // Every roster character shares one page, character.html, driven by
-  // ?character=<slug>&section=<section> (see character-page.js's
+  // ?character=<slug>[&section=<section>] (see character-page.js's
   // initCharacterPageFromLocation) rather than a file per character — unlike
   // every other table, which resolves to world.html?table=&id=.
   // A detail page's URL carries a record's short id — the last segment of
@@ -228,7 +228,7 @@ const ContentStore = (function () {
     if (!entry) return undefined;
     if (entry.table === "characters") {
       const slug = entry.name.toLowerCase().replace(/\s+/g, "-");
-      return { url: "character.html?character=" + slug + "&section=items", label: entry.name };
+      return { url: "character.html?character=" + encodeURIComponent(slug), label: entry.name };
     }
     return { url: detailHref(entry.table, id), label: entry.name };
   }

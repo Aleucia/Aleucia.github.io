@@ -26,7 +26,7 @@ describe("nav-menu.js", () => {
 
     const links = Array.from(document.querySelectorAll(".nav-menu-link")).map((a) => a.getAttribute("href"));
     expect(links).toContain("character.html?section=timeline");
-    expect(links).toContain("player.html");
+    expect(links).toContain("character.html");
   });
 
   it("opens and closes the panel via the toggle button", () => {
@@ -143,7 +143,7 @@ describe("nav-menu.js currentSiteNavEntry", () => {
   });
 
   it("matches top-level pages and returns null for pages outside the menu", () => {
-    expect(at("player.html").section.key).toBe("character");
+    expect(at("character.html").section.key).toBe("character");
     expect(at("journals.html").section.key).toBe("journals");
     expect(at("books.html")).toBeNull();
   });

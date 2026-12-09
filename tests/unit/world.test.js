@@ -474,7 +474,7 @@ describe("world.js renderCorrespondenceFields", () => {
 
     const tags = body.querySelectorAll(".tag-list a.tag");
     expect(tags[1].textContent).toBe("Petra");
-    expect(tags[1].getAttribute("href")).toBe("character.html?character=petra&section=items");
+    expect(tags[1].getAttribute("href")).toBe("character.html?character=petra");
   });
 
   it("drops a sender/recipient id that has no matching entity page", () => {
@@ -908,7 +908,7 @@ describe("world.js item sources (Where to find it)", () => {
       ["Carried by the party", ["Yat"]],
     ]);
     expect(groups[0].entries[0].url).toBe("world.html?table=locations&id=inn");
-    expect(groups[2].entries[0].url).toBe("character.html?character=yat&section=items");
+    expect(groups[2].entries[0].url).toBe("character.html?character=yat");
   });
 
   it("returns nothing for an item no note links to", () => {

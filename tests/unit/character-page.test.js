@@ -17,6 +17,18 @@ describe("character-page.js characterSlug", () => {
   });
 });
 
+describe("character-page.js characterPageHref", () => {
+  it("is the bare page for the session's own overview", () => {
+    expect(characterPageHref(null)).toBe("character.html");
+  });
+
+  it("adds the section and character when given", () => {
+    expect(characterPageHref(null, "items")).toBe("character.html?section=items");
+    expect(characterPageHref("aerin")).toBe("character.html?character=aerin");
+    expect(characterPageHref("aerin", "items")).toBe("character.html?character=aerin&section=items");
+  });
+});
+
 describe("character-page.js renderSpellbook", () => {
   const spells = [
     { id: "a", name: "Blade Ward", level: 0, school: "Abjuration", castingTime: "1 Action", prepared: true },
