@@ -48,13 +48,13 @@ async function initBooksPage() {
   const id = new URLSearchParams(window.location.search).get("book");
 
   if (!books || books.length === 0) {
-    container.appendChild(bookEmptyState("No recipe books have been published yet."));
+    container.appendChild(emptyState("No recipe books have been published yet."));
     return;
   }
   if (id) {
     const book = books.find(function (b) { return b.id === id; });
     if (!book) {
-      container.appendChild(bookEmptyState("That book isn't on the shelf."));
+      container.appendChild(emptyState("That book isn't on the shelf."));
       return;
     }
     await renderBookReader(book, container);
@@ -83,7 +83,7 @@ function renderBookLibrary(books, container) {
     grid.textContent = "";
     const shown = books.filter(function (b) { return !q || bookSearchText(b).indexOf(q) !== -1; });
     shown.forEach(function (b) { grid.appendChild(bookCard(b)); });
-    if (shown.length === 0) grid.appendChild(bookEmptyState("No book matches that search."));
+    if (shown.length === 0) grid.appendChild(emptyState("No book matches that search."));
   }
   search.addEventListener("input", draw);
   draw();
@@ -262,24 +262,7 @@ function setBookPageSize(key) {
 // snapshots the page, or the first copy comes out in a fallback font with
 // empty picture frames.
 function printBook(button) {
-  if (button) button.disabled = true;
-  const images = Array.prototype.slice.call(document.querySelectorAll(".book-volume img"));
-  images.forEach(function (img) { img.loading = "eager"; });
-  const loaded = images.map(function (img) {
-    if (img.complete) return Promise.resolve();
-    return new Promise(function (resolve) {
-      img.addEventListener("load", resolve, { once: true });
-      img.addEventListener("error", resolve, { once: true });
-    });
-  });
-  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  // A sketch that never arrives (offline, a missing file the browser keeps
-  // retrying) mustn't hold the print dialog hostage.
-  const giveUp = new Promise(function (resolve) { setTimeout(resolve, BOOK_PRINT_WAIT_MS); });
-  return Promise.race([Promise.all([fonts].concat(loaded)), giveUp]).then(function () {
-    if (button) button.disabled = false;
-    window.print();
-  });
+  return printWhenReady(".book-volume", BOOK_PRINT_WAIT_MS, button);
 }
 
 function bookPages(book) {
@@ -528,14 +511,6 @@ function wobblyPath(points, rand, amp) {
   return out.map(function (p, i) { return (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1); }).join("");
 }
 
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
 
 // mulberry32: small, fast, and the same sequence for the same book.
 function seededRandom(seed) {
@@ -546,11 +521,4 @@ function seededRandom(seed) {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-}
-
-function bookEmptyState(text) {
-  const p = document.createElement("p");
-  p.className = "empty-state";
-  p.textContent = text;
-  return p;
 }

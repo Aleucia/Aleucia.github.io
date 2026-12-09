@@ -49,3 +49,36 @@ describe("dom-helpers.js element builders", () => {
     expect(list.hidden).toBe(false);
   });
 });
+
+describe("dom-helpers.js cards and links", () => {
+  it("builds a plain card, linked when given an href, with an optional subtitle", () => {
+    expect(simpleCard("Rope").outerHTML).toBe('<div class="card"><p class="card-title">Rope</p></div>');
+    expect(simpleCard("<Map>", "", "map.html").outerHTML).toBe(
+      '<a class="card" href="map.html"><p class="card-title">&lt;Map&gt;</p><p class="card-body"></p></a>'
+    );
+  });
+
+  it("puts one card per entry in a grid", () => {
+    const grid = cardGrid(["A", "B"], (name) => simpleCard(name));
+    expect(grid.className).toBe("card-grid");
+    expect([...grid.children].map((c) => c.textContent)).toEqual(["A", "B"]);
+  });
+
+  it("builds a section link", () => {
+    expect(sectionLink("assets.html", "Browse all Assets →").outerHTML).toBe(
+      '<a class="section-link" href="assets.html">Browse all Assets →</a>'
+    );
+  });
+
+  it("finds a record's picture, preferring its thumbnail", () => {
+    expect(recordImage({ image: "a/full.png", thumbFile: "a/thumb.jpg" })).toBe("data/a/thumb.jpg");
+    expect(recordImage({ image: "a/full.png" })).toBe("data/a/full.png");
+    expect(recordImage({})).toBeNull();
+  });
+
+  it("hashes a string to the same 32-bit number every time", () => {
+    expect(hashString("Vell")).toBe(hashString("Vell"));
+    expect(hashString("Vell")).not.toBe(hashString("Vela"));
+    expect(hashString("")).toBe(2166136261);
+  });
+});

@@ -187,12 +187,7 @@ function previewItems(profile, preview) {
     preview.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  randomSubset(profile.items, OVERVIEW_PREVIEW_SIZE).forEach(function (item) {
-    grid.appendChild(buildItemCard(item));
-  });
-  preview.appendChild(grid);
+  preview.appendChild(cardGrid(randomSubset(profile.items, OVERVIEW_PREVIEW_SIZE), buildItemCard));
 }
 
 // Same media card as the Item Catalog: thumbnail with the name over it, and
@@ -228,12 +223,7 @@ function buildItemCard(item) {
 }
 
 function previewRecipes(profile, preview) {
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  randomSubset(profile.recipes || [], OVERVIEW_PREVIEW_SIZE).forEach(function (recipe) {
-    grid.appendChild(recipeCard(recipe));
-  });
-  preview.appendChild(grid);
+  preview.appendChild(cardGrid(randomSubset(profile.recipes || [], OVERVIEW_PREVIEW_SIZE), recipeCard));
 }
 
 function previewCorrespondence(profile, preview) {
@@ -241,18 +231,7 @@ function previewCorrespondence(profile, preview) {
     preview.appendChild(emptyState("No correspondence recorded yet — no word has reached you."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  randomSubset(profile.correspondence, OVERVIEW_PREVIEW_SIZE).forEach(function (letter) {
-    const card = document.createElement("a");
-    card.className = "card";
-    card.href = ContentStore.detailHref("correspondence", letter.id);
-    card.innerHTML =
-      '<p class="card-title">' + escapeHtml(letter.name) + '</p>' +
-      '<p class="card-body">' + escapeHtml(letter.roles.join(" · ")) + '</p>';
-    grid.appendChild(card);
-  });
-  preview.appendChild(grid);
+  preview.appendChild(cardGrid(randomSubset(profile.correspondence, OVERVIEW_PREVIEW_SIZE), letterCard));
 }
 
 // Unlike the other previews this isn't random: it shows the two most recent
@@ -277,15 +256,7 @@ function previewQuests(profile, preview) {
     preview.appendChild(emptyState("No quests logged yet — your first thread awaits."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  randomSubset(profile.quests, OVERVIEW_PREVIEW_SIZE).forEach(function (quest) {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = '<p class="card-title">' + escapeHtml(quest) + '</p>';
-    grid.appendChild(card);
-  });
-  preview.appendChild(grid);
+  preview.appendChild(cardGrid(randomSubset(profile.quests, OVERVIEW_PREVIEW_SIZE), function (quest) { return simpleCard(quest); }));
 }
 
 // The full page draws a relationship graph; the preview is lighter — a few
@@ -313,12 +284,7 @@ function previewRelationships(profile, preview) {
     return;
   }
   if (people.length) {
-    const grid = document.createElement("div");
-    grid.className = "card-grid";
-    randomSubset(people, OVERVIEW_PREVIEW_SIZE).forEach(function (person) {
-      grid.appendChild(buildPersonCard(person));
-    });
-    preview.appendChild(grid);
+    preview.appendChild(cardGrid(randomSubset(people, OVERVIEW_PREVIEW_SIZE), buildPersonCard));
   }
   if (labelled.length) preview.appendChild(tagList(randomSubset(labelled, 6)));
 }

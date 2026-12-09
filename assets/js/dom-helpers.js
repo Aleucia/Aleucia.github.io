@@ -1,9 +1,9 @@
 /**
  * dom-helpers.js
  *
- * Small helpers shared by the page scripts (world.js, character-page.js,
- * assets-list.js, the map and spell scripts). The page layout loads this on
- * every protected page, before any of them.
+ * Small helpers shared by the page scripts: escaping, plain cards and card
+ * grids, empty states, record pictures, a string hash and print-when-ready.
+ * The page layout loads this on every protected page, before any of them.
  */
 
 // Escapes text for use in HTML, including inside a quoted attribute.
@@ -60,4 +60,72 @@ function buildCollapseToggle(label, list) {
     list.hidden = collapsed;
   });
   return btn;
+}
+
+// A plain card: a title, an optional line beneath it, and a link when href
+// is given.
+function simpleCard(title, subtitle, href) {
+  const card = document.createElement(href ? "a" : "div");
+  card.className = "card";
+  if (href) card.href = href;
+  card.innerHTML = '<p class="card-title">' + escapeHtml(title) + "</p>" +
+    (subtitle == null ? "" : '<p class="card-body">' + escapeHtml(subtitle) + "</p>");
+  return card;
+}
+
+// A card grid holding one card per entry.
+function cardGrid(entries, makeCard) {
+  const grid = document.createElement("div");
+  grid.className = "card-grid";
+  entries.forEach(function (entry) { grid.appendChild(makeCard(entry)); });
+  return grid;
+}
+
+// A "Browse … →"-style link to another page.
+function sectionLink(href, text) {
+  const link = document.createElement("a");
+  link.className = "section-link";
+  link.href = href;
+  link.textContent = text;
+  return link;
+}
+
+// A record's picture (its thumbnail when it has one) under data/, or null.
+function recordImage(record) {
+  const file = record.thumbFile || record.image;
+  return file ? "data/" + file : null;
+}
+
+// A small, stable number for a string (32-bit FNV-1a), for picking a look
+// that stays the same for the same name on every visit.
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+// Opens the print dialog once the fonts and the pictures inside `selector`
+// have loaded. A picture that never arrives (offline, a missing file the
+// browser keeps retrying) mustn't hold the dialog hostage, so it gives up
+// waiting after waitMs. The button is disabled while it waits.
+function printWhenReady(selector, waitMs, button) {
+  if (button) button.disabled = true;
+  const images = Array.prototype.slice.call(document.querySelectorAll(selector + " img"));
+  images.forEach(function (img) { img.loading = "eager"; });
+  const loaded = images.map(function (img) {
+    if (img.complete) return Promise.resolve();
+    return new Promise(function (resolve) {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
+  });
+  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  const giveUp = new Promise(function (resolve) { setTimeout(resolve, waitMs); });
+  return Promise.race([Promise.all([fonts].concat(loaded)), giveUp]).then(function () {
+    if (button) button.disabled = false;
+    window.print();
+  });
 }

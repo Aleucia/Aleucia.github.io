@@ -92,23 +92,7 @@ function navMenuLink(entry, className) {
  * children): the page's name and its one-line description.
  */
 function buildSiteCardGrid(pages) {
-  var grid = document.createElement("div");
-  grid.className = "card-grid";
-  (pages || []).forEach(function (page) {
-    var card = document.createElement("a");
-    card.className = "card";
-    card.href = page.href;
-    var title = document.createElement("p");
-    title.className = "card-title";
-    title.textContent = page.label;
-    var body = document.createElement("p");
-    body.className = "card-body";
-    body.textContent = page.lead || "";
-    card.appendChild(title);
-    card.appendChild(body);
-    grid.appendChild(card);
-  });
-  return grid;
+  return cardGrid(pages || [], function (page) { return simpleCard(page.label, page.lead || "", page.href); });
 }
 
 /**

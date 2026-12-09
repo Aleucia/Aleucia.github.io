@@ -128,15 +128,6 @@ const SEAL_WAXES = [
 // Titles that shouldn't become initials ("Merchant Aldric Thornweave" -> AT).
 const SEAL_TITLES = /^(the|of|merchant|keeper|guildmaster|guild|master|mistress|lord|lady|sir|ser|dame|captain|capt|magistrate|elder|brother|sister|father|mother|old|young|king|queen|prince|princess|duke|duchess|baron|baroness|count|countess|high|priest|priestess|mayor|commander|general|doctor|dr|professor|archmage|mage|sage|chief|warden|sheriff)$/i;
 
-function sealHash(text) {
-  let h = 2166136261;
-  for (let i = 0; i < text.length; i++) {
-    h ^= text.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
 function sealRandom(seed) {
   let x = seed || 1;
   return function () {
@@ -160,7 +151,7 @@ function sealInitials(name) {
 // SVG path of the poured wax, a wobbly circle seeded by the name.
 function sealDesign(giverName) {
   const name = (giverName || "").trim() || "Unknown";
-  const seed = sealHash(name.toLowerCase());
+  const seed = hashString(name.toLowerCase());
   const rand = sealRandom(seed);
   rand(); rand();
   const wax = SEAL_WAXES[Math.floor(rand() * SEAL_WAXES.length)];
@@ -375,7 +366,7 @@ function fitTornPoster(wrap, poster, highestTearPoint, lowestTearPoint) {
 // and the odd sharper snag. The fibre line is the same rip with its own
 // finer jitter, so the pale torn edge looks frayed rather than ruled.
 function tearLine(name) {
-  const rand = sealRandom(sealHash("tear:" + (name || "")));
+  const rand = sealRandom(hashString("tear:" + (name || "")));
   const edge = [];
   const fibre = [];
   const steps = 46;
@@ -466,21 +457,7 @@ function questPrintBar() {
 // snapshots the page, or it prints in a fallback font with an empty frame.
 // A picture that never arrives mustn't hold the dialog hostage, though.
 function printQuestPoster(button) {
-  if (button) button.disabled = true;
-  const images = Array.prototype.slice.call(document.querySelectorAll(".quest-poster img"));
-  const loaded = images.map(function (img) {
-    if (img.complete) return Promise.resolve();
-    return new Promise(function (resolve) {
-      img.addEventListener("load", resolve, { once: true });
-      img.addEventListener("error", resolve, { once: true });
-    });
-  });
-  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  const giveUp = new Promise(function (resolve) { setTimeout(resolve, QUEST_PRINT_WAIT_MS); });
-  return Promise.race([Promise.all([fonts].concat(loaded)), giveUp]).then(function () {
-    if (button) button.disabled = false;
-    window.print();
-  });
+  return printWhenReady(".quest-poster", QUEST_PRINT_WAIT_MS, button);
 }
 
 function addPosterDetail(list, label, id, fallback, index) {

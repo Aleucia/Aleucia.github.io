@@ -232,26 +232,15 @@ function parseSpellDescription(description) {
 // ---------------------------------------------------------------------------
 
 function renderItems(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "world.html?table=items";
-  catalogLink.textContent = "Browse the full Item Catalog →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("world.html?table=items", "Browse the full Item Catalog →"));
 
   if (!profile.items.length) {
     body.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.items.forEach(function (item) {
-    const card = document.createElement("a");
-    card.className = "card";
-    card.href = ContentStore.detailHref("items", item.id);
-    card.innerHTML = '<p class="card-title">' + escapeHtml(item.name) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.items, function (item) {
+    return simpleCard(item.name, null, ContentStore.detailHref("items", item.id));
+  }));
 }
 
 // Known recipes come from owned recipe cards and recipe books (see
@@ -259,38 +248,24 @@ function renderItems(profile, body) {
 // the recipes table links there; one only published inside a book links to
 // that book on books.html.
 function renderRecipes(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "world.html?table=recipes";
-  catalogLink.textContent = "Browse all Recipes →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("world.html?table=recipes", "Browse all Recipes →"));
 
   const recipes = profile.recipes || [];
   if (!recipes.length) {
     body.appendChild(emptyState("No recipes learned yet — find a recipe book or a master willing to teach."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  recipes.forEach(function (recipe) {
-    grid.appendChild(recipeCard(recipe));
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(recipes, recipeCard));
 }
 
 function recipeCard(recipe) {
-  const card = document.createElement(recipe.hasPage || recipe.books.length ? "a" : "div");
-  card.className = "card";
-  if (recipe.hasPage) card.href = ContentStore.detailHref("recipes", recipe.id);
-  else if (recipe.books.length) card.href = "books.html?book=" + encodeURIComponent(recipe.books[0].id);
-
+  const href = recipe.hasPage ? ContentStore.detailHref("recipes", recipe.id)
+    : recipe.books.length ? "books.html?book=" + encodeURIComponent(recipe.books[0].id)
+    : null;
   const subtitle = recipe.books.length
     ? "From " + recipe.books.map(function (b) { return b.name; }).join(", ")
-    : recipe.craftingTier || "";
-  card.innerHTML =
-    '<p class="card-title">' + escapeHtml(recipe.name || recipe.id) + '</p>' +
-    (subtitle ? '<p class="card-body">' + escapeHtml(subtitle) + '</p>' : "");
-  return card;
+    : recipe.craftingTier;
+  return simpleCard(recipe.name || recipe.id, subtitle || null, href);
 }
 
 // Sent/received come from the letter's own Sender/Recipient fields;
@@ -299,28 +274,17 @@ function recipeCard(recipe) {
 // can carry more than one role (e.g. kept after being received), shown as a
 // "Sent · Received"-style subtitle on its card.
 function renderCorrespondence(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "assets.html";
-  catalogLink.textContent = "Browse all Assets →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("assets.html", "Browse all Assets →"));
 
   if (!profile.correspondence.length) {
     body.appendChild(emptyState("No correspondence recorded yet — no word has reached you."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.correspondence.forEach(function (letter) {
-    const card = document.createElement("a");
-    card.className = "card";
-    card.href = ContentStore.detailHref("correspondence", letter.id);
-    card.innerHTML =
-      '<p class="card-title">' + escapeHtml(letter.name) + '</p>' +
-      '<p class="card-body">' + escapeHtml(letter.roles.join(" · ")) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.correspondence, letterCard));
+}
+
+function letterCard(letter) {
+  return simpleCard(letter.name, letter.roles.join(" · "), ContentStore.detailHref("correspondence", letter.id));
 }
 
 // Entries render in the order profile.timeline provides them —
@@ -536,15 +500,7 @@ function renderQuests(profile, body) {
     body.appendChild(emptyState("No quests logged yet — your first thread awaits."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.quests.forEach(function (quest) {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = '<p class="card-title">' + escapeHtml(quest) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.quests, function (quest) { return simpleCard(quest); }));
 }
 
 async function renderRelationships(profile, body) {

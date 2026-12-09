@@ -109,11 +109,8 @@ function renderWorldHub() {
   if (typeof renderSiteHub === "function") renderSiteHub("world", document.getElementById("pageBody"));
 }
 
-// Sidebar filters for each table's list view. Each facet names the URL
-// parameter that can preselect it (e.g. world.html?table=items&rarity=Rare)
-// and pulls a string or string[] off a record; values that resolve to
-// nothing are skipped, and a facet with no values at all isn't shown.
-// Every table also gets name/summary search and a Tags facet.
+// Sidebar filters for each table's list view (see filter-list.js for how a
+// facet works). Every table also gets search and a Tags facet.
 const TABLE_FACETS = {
   locations: [
     { key: "type", label: "Type", value: function (r) { return r.locationType; }, format: capitalize },
@@ -150,50 +147,8 @@ const TAG_FACET = {
   value: function (r) { return (r.tags || []).filter(function (tag) { return tag.indexOf("Category/") !== 0; }); }
 };
 
-const worldListState = {
-  table: null,
-  records: [],
-  index: new Map(),
-  maps: [],
-  facets: [],
-  search: "",
-  selected: {}
-};
-
 function tableFacets(table) {
   return (TABLE_FACETS[table] || []).concat([TAG_FACET]);
-}
-
-function facetValues(facet, record, index) {
-  const value = facet.value(record, index);
-  const values = Array.isArray(value) ? value : [value];
-  return values.filter(function (v) { return v !== undefined && v !== null && v !== ""; }).map(String);
-}
-
-// Distinct values (with counts against the full, unfiltered list) for one
-// facet, sorted alphabetically.
-function facetOptions(records, facet, index) {
-  const counts = new Map();
-  records.forEach(function (record) {
-    facetValues(facet, record, index).forEach(function (v) { counts.set(v, (counts.get(v) || 0) + 1); });
-  });
-  return Array.from(counts.keys())
-    .sort(function (a, b) { return a.localeCompare(b); })
-    .map(function (value) { return { value: value, count: counts.get(value) }; });
-}
-
-// A record passes when it matches the search text and, for every facet with
-// something ticked, carries at least one of the ticked values.
-function matchesWorldFilters(record, state) {
-  if (state.search) {
-    const haystack = ((record.name || "") + " " + (record.vaultName || "") + " " + (record.summary || "")).toLowerCase();
-    if (haystack.indexOf(state.search) === -1) return false;
-  }
-  return state.facets.every(function (facet) {
-    const selected = state.selected[facet.key];
-    if (!selected || selected.size === 0) return true;
-    return facetValues(facet, record, state.index).some(function (v) { return selected.has(v); });
-  });
 }
 
 async function renderList(table, meta) {
@@ -211,11 +166,7 @@ async function renderList(table, meta) {
   // Recipe books are read and printed whole on books.html; the Recipes
   // page is where they live in the site's structure.
   if (table === "recipes") {
-    const booksLink = document.createElement("a");
-    booksLink.className = "section-link";
-    booksLink.href = "books.html";
-    booksLink.textContent = "Read the Recipe Books →";
-    body.appendChild(booksLink);
+    body.appendChild(sectionLink("books.html", "Read the Recipe Books →"));
   }
 
   if (!records || records.length === 0) {
@@ -223,185 +174,45 @@ async function renderList(table, meta) {
     return;
   }
 
-  const params = new URLSearchParams(window.location.search);
-  worldListState.table = table;
-  worldListState.records = records.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
-  worldListState.index = index;
-  worldListState.maps = maps;
-  worldListState.search = "";
-  worldListState.facets = tableFacets(table);
-  worldListState.selected = {};
-  worldListState.facets.forEach(function (facet) {
-    worldListState.selected[facet.key] = new Set(params.getAll(facet.key));
-  });
-
   document.querySelector(".page-content").classList.add("page-content--wide");
-
-  const layout = document.createElement("div");
-  layout.className = "assets-layout";
-
-  const sidebar = document.createElement("aside");
-  sidebar.className = "assets-sidebar";
-  sidebar.appendChild(buildWorldSearchFilter(meta));
-  worldListState.facets.forEach(function (facet) {
-    const group = buildWorldCheckboxFilter(facet, facetOptions(worldListState.records, facet, index));
-    if (group) sidebar.appendChild(group);
+  renderFilterList(body, {
+    records: records.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); }),
+    facets: tableFacets(table),
+    index: index,
+    placeholder: "Search " + meta.label.toLowerCase() + "…",
+    countLabel: "shown",
+    emptyText: "Nothing matches the selected filters.",
+    card: function (record) { return listCard(table, record, index, maps); }
   });
-  sidebar.appendChild(buildWorldClearButton());
-
-  const results = document.createElement("div");
-  results.className = "assets-results";
-
-  const count = document.createElement("p");
-  count.className = "filter-results-count";
-  count.id = "worldResultsCount";
-  results.appendChild(count);
-
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  grid.id = "worldGrid";
-  results.appendChild(grid);
-
-  const empty = emptyState("Nothing matches the selected filters.");
-  empty.id = "worldEmptyState";
-  empty.hidden = true;
-  results.appendChild(empty);
-
-  layout.appendChild(sidebar);
-  layout.appendChild(results);
-  body.appendChild(layout);
-
-  renderWorldGrid();
 }
 
-function buildWorldSearchFilter(meta) {
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const label = document.createElement("label");
-  label.className = "filter-label";
-  label.setAttribute("for", "worldSearchInput");
-  label.textContent = "Search";
-  wrap.appendChild(label);
-
-  const input = document.createElement("input");
-  input.type = "search";
-  input.id = "worldSearchInput";
-  input.className = "filter-search-input";
-  input.placeholder = "Search " + meta.label.toLowerCase() + "…";
-  input.addEventListener("input", function () {
-    worldListState.search = input.value.trim().toLowerCase();
-    renderWorldGrid();
-  });
-  wrap.appendChild(input);
-
-  return wrap;
-}
-
-function buildWorldCheckboxFilter(facet, options) {
-  if (!options.length) return null;
-  const selectedSet = worldListState.selected[facet.key];
-
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const list = document.createElement("div");
-  list.className = "filter-checkbox-list";
-  wrap.appendChild(buildCollapseToggle(facet.label, list));
-  options.forEach(function (option) {
-    const optionLabel = document.createElement("label");
-    optionLabel.className = "filter-checkbox";
-
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.value = option.value;
-    input.checked = selectedSet.has(option.value);
-    input.addEventListener("change", function () {
-      if (input.checked) selectedSet.add(option.value);
-      else selectedSet.delete(option.value);
-      renderWorldGrid();
-    });
-    optionLabel.appendChild(input);
-
-    const text = document.createElement("span");
-    text.textContent = facet.format ? facet.format(option.value) : option.value;
-    optionLabel.appendChild(text);
-
-    const countTag = document.createElement("span");
-    countTag.className = "filter-checkbox-count";
-    countTag.textContent = "(" + option.count + ")";
-    optionLabel.appendChild(countTag);
-
-    list.appendChild(optionLabel);
-  });
-  wrap.appendChild(list);
-
-  return wrap;
-}
-
-function buildWorldClearButton() {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "filter-clear-btn";
-  btn.textContent = "Clear filters";
-  btn.addEventListener("click", function () {
-    worldListState.search = "";
-    Object.keys(worldListState.selected).forEach(function (key) { worldListState.selected[key].clear(); });
-    document.querySelectorAll(".assets-sidebar input").forEach(function (el) {
-      if (el.type === "checkbox") el.checked = false;
-      else el.value = "";
-    });
-    renderWorldGrid();
-  });
-  return btn;
-}
-
-function renderWorldGrid() {
-  const state = worldListState;
-  const grid = document.getElementById("worldGrid");
-  const empty = document.getElementById("worldEmptyState");
-  const count = document.getElementById("worldResultsCount");
-
-  const filtered = state.records.filter(function (record) { return matchesWorldFilters(record, state); });
-  count.textContent = filtered.length + " of " + state.records.length + " shown";
-
-  grid.innerHTML = "";
-  grid.hidden = filtered.length === 0;
-  empty.hidden = filtered.length !== 0;
-
-  filtered.forEach(function (record) {
-    if (state.table === "locations") grid.appendChild(locationCard(record, state.index, state.maps));
-    else if (state.table === "quests") grid.appendChild(questCard(record, state.index));
-    else if (state.table === "organisations") grid.appendChild(organisationCard(record));
-    else if (state.table === "items") grid.appendChild(itemCard(record));
-    else if (state.table === "npcs") grid.appendChild(personCard(record));
-    else grid.appendChild(recordCard(state.table, record));
-  });
+// One record's card on its table's list page.
+function listCard(table, record, index, maps) {
+  if (table === "locations") return locationCard(record, index, maps);
+  if (table === "quests") return questCard(record, index);
+  if (table === "organisations") return organisationCard(record);
+  if (table === "items") return itemCard(record);
+  if (table === "npcs") return personCard(record);
+  return recordCard(table, record);
 }
 
 function recordCard(table, record) {
-  const card = document.createElement("a");
-  card.className = "card";
-  card.href = ContentStore.detailHref(table, record.id);
-  card.innerHTML =
-    '<p class="card-title">' + escapeHtml(record.name) + "</p>" +
-    '<p class="card-body">' + escapeHtml(cardSubtitle(table, record)) + "</p>";
-  return card;
+  return simpleCard(record.name, cardSubtitle(table, record), ContentStore.detailHref(table, record.id));
 }
 
 // Shared by location, item, and faction cards: a background-image thumbnail
 // with just the name shown by default; hovering slides the name up and
 // reveals a list of facts over a blurred, darkened copy of the same image
 // (an overlay with a backdrop-filter blur sitting on top of the thumbnail,
-// rather than a second blurred image).
-function mediaCard(modifierClass, href, imageUrl, name, facts, emptyFactsText) {
+// rather than a second blurred image). image is a path under the site root.
+function mediaCard(modifierClass, href, image, name, facts, emptyFactsText) {
   const card = document.createElement("a");
   card.className = "card " + modifierClass;
   card.href = href;
 
   const thumb = document.createElement("div");
-  thumb.className = "card-thumb" + (imageUrl ? "" : " card-thumb--empty");
-  if (imageUrl) thumb.style.backgroundImage = 'url("' + imageUrl + '")';
+  thumb.className = "card-thumb" + (image ? "" : " card-thumb--empty");
+  if (image) thumb.style.backgroundImage = 'url("' + encodeURI(image) + '")';
   card.appendChild(thumb);
 
   const overlay = document.createElement("div");
@@ -438,11 +249,10 @@ function locationCard(record, index, maps) {
   // Cards show a small, cropped preview, so a compressed thumbFile (when the
   // export provides one) spares the list page from pulling every map's
   // full-resolution image — several MB apiece — just to paint a ~200px tile.
-  const imageUrl = mapMeta ? encodeURI("data/" + (mapMeta.thumbFile || mapMeta.imageFile)) : null;
   return mediaCard(
     "card--location",
     ContentStore.detailHref("locations", record.id),
-    imageUrl,
+    mapMeta ? "data/" + (mapMeta.thumbFile || mapMeta.imageFile) : null,
     record.name,
     locationFacts(record, index),
     record.summary || "No further details recorded."
@@ -455,7 +265,7 @@ function itemCard(record) {
   return mediaCard(
     "card--item",
     ContentStore.detailHref("items", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     itemFacts(record),
     record.summary || "No further details recorded."
@@ -476,7 +286,7 @@ function organisationCard(record) {
   return mediaCard(
     "card--faction",
     ContentStore.detailHref("organisations", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     organisationFacts(record),
     record.summary || "No further details recorded."
@@ -494,7 +304,7 @@ function organisationFacts(record) {
 function personCard(record) {
   return buildPersonCard({
     href: ContentStore.detailHref("npcs", record.id),
-    image: (record.thumbFile || record.image) ? "data/" + (record.thumbFile || record.image) : null,
+    image: recordImage(record),
     name: record.name,
     species: record.race || record.species,
     gender: record.gender,
@@ -513,7 +323,7 @@ function questCard(record, index) {
   return mediaCard(
     "card--quest",
     ContentStore.detailHref("quests", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     questFacts(record, index),
     ""
@@ -780,9 +590,14 @@ function itemSources(itemId, edges, index) {
 }
 
 async function renderItemSources(record, index, body) {
-  const groups = itemSources(record.id, await ContentStore.getTable("relationships"), index);
+  renderLinkGroups("Where to find it", itemSources(record.id, await ContentStore.getTable("relationships"), index), body);
+}
+
+// A heading over labelled groups of linked tags ({ label, entries }, as
+// itemSources() and npcWhereabouts() return them); nothing when empty.
+function renderLinkGroups(heading, groups, body) {
   if (!groups.length) return;
-  body.appendChild(sectionHeading("Where to find it"));
+  body.appendChild(sectionHeading(heading));
   groups.forEach(function (group) {
     const label = document.createElement("p");
     label.className = "item-sources__label";
@@ -1118,21 +933,14 @@ function renderRecipeFields(record, index, body) {
 // only a name, and shows as a plain (unlinked) card.
 function renderLinkedItemCards(entries, index, body, opts) {
   opts = opts || {};
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  entries.forEach(function (entry) {
+  body.appendChild(cardGrid(entries, function (entry) {
     const info = index.get(entry.item);
-    const card = document.createElement(info ? "a" : "div");
-    card.className = "card";
-    if (info) card.href = ContentStore.detailHref("items", entry.item);
-    const name = info ? info.name : entry.name || "Unknown item";
     const parts = [];
     if (entry.qty) parts.push(entry.qty + "x");
     if (opts.showRequired) parts.push(entry.required ? "Required" : "Optional");
-    card.innerHTML = '<p class="card-title">' + escapeHtml(name) + '</p><p class="card-body">' + escapeHtml(parts.join(" ")) + "</p>";
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+    return simpleCard(info ? info.name : entry.name || "Unknown item", parts.join(" "),
+      info ? ContentStore.detailHref("items", entry.item) : null);
+  }));
 }
 
 // The poster (questPoster) already carries the giver, status, reward and
@@ -1236,16 +1044,7 @@ function npcWhereabouts(personId, edges, index) {
 }
 
 async function renderNpcWhereabouts(record, index, body) {
-  const groups = npcWhereabouts(record.id, await ContentStore.getTable("relationships"), index);
-  if (!groups.length) return;
-  body.appendChild(sectionHeading("Where to find them"));
-  groups.forEach(function (group) {
-    const label = document.createElement("p");
-    label.className = "item-sources__label";
-    label.textContent = group.label;
-    body.appendChild(label);
-    body.appendChild(linkedTagList(group.entries));
-  });
+  renderLinkGroups("Where to find them", npcWhereabouts(record.id, await ContentStore.getTable("relationships"), index), body);
 }
 
 function linkedName(id, index) {
