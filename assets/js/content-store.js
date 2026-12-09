@@ -14,18 +14,44 @@
 const ContentStore = (function () {
   const cache = new Map();
 
+  // A request that never answers (seen on mobile when paging quickly from
+  // one detail page to the next) would otherwise leave the page stuck on
+  // its bare title forever, since every render awaits these. Each attempt
+  // is cut off after FETCH_TIMEOUT_MS and tried once more before giving up.
+  const FETCH_TIMEOUT_MS = 10000;
+  const FETCH_ATTEMPTS = 2;
+
+  function fetchOnce(path) {
+    const controller = typeof AbortController === "function" ? new AbortController() : null;
+    let timer = null;
+    const timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (controller) controller.abort();
+        reject(new Error("timed out: " + path));
+      }, FETCH_TIMEOUT_MS);
+    });
+    // "no-cache", not "no-store": the browser still checks with the
+    // server every time (so a fresh vault export shows up immediately),
+    // but reuses its saved copy when the file hasn't changed instead of
+    // downloading every table again on each page navigation.
+    const options = { cache: "no-cache" };
+    if (controller) options.signal = controller.signal;
+    const request = Promise.resolve(fetch(path, options)).then(function (res) {
+      return res.ok ? res.json() : null;
+    });
+    return Promise.race([request, timeout]).finally(function () { clearTimeout(timer); });
+  }
+
+  function fetchWithRetry(path, attemptsLeft) {
+    return fetchOnce(path).catch(function (err) {
+      if (attemptsLeft > 1) return fetchWithRetry(path, attemptsLeft - 1);
+      throw err;
+    });
+  }
+
   function fetchJson(path) {
     if (!cache.has(path)) {
-      cache.set(
-        path,
-        // "no-cache", not "no-store": the browser still checks with the
-        // server every time (so a fresh vault export shows up immediately),
-        // but reuses its saved copy when the file hasn't changed instead of
-        // downloading every table again on each page navigation.
-        fetch(path, { cache: "no-cache" })
-          .then(function (res) { return res.ok ? res.json() : null; })
-          .catch(function () { return null; })
-      );
+      cache.set(path, fetchWithRetry(path, FETCH_ATTEMPTS).catch(function () { return null; }));
     }
     return cache.get(path);
   }
