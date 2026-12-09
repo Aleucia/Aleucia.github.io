@@ -4,6 +4,7 @@ import { loadScript } from "../helpers/load-script.js";
 beforeEach(() => {
   localStorage.clear();
   loadScript("assets/js/spell-glyph.js");
+  loadScript("assets/js/spell-sigil.js");
   loadScript("assets/js/character-page.js");
 });
 
@@ -91,13 +92,15 @@ describe("character-page.js renderSpellbook", () => {
     expect(img.loading).toBe("eager");
   });
 
-  it("switches every spell between wizard and glyph notation, wizard by default", () => {
+  it("switches every spell between wizard, glyph and sigil notation, wizard by default", () => {
     const body = document.createElement("div");
     renderSpellbook({ spells }, body);
     const list = body.querySelector(".spell-list");
     expect(list.dataset.notation).toBe("wizard");
     expect(body.querySelectorAll(".spell-notation svg.spell-glyph")).toHaveLength(2);
-    const [wizard, glyph] = body.querySelectorAll(".notation-toggle button");
+    expect(body.querySelectorAll(".spell-notation svg.spell-sigil")).toHaveLength(2);
+    const [wizard, glyph, sigil] = body.querySelectorAll(".notation-toggle button");
+    expect(sigil.textContent).toBe("Sigil");
     expect(wizard.getAttribute("aria-pressed")).toBe("true");
     glyph.click();
     expect(list.dataset.notation).toBe("glyph");
@@ -108,6 +111,13 @@ describe("character-page.js renderSpellbook", () => {
     const again = document.createElement("div");
     renderSpellbook({ spells }, again);
     expect(again.querySelector(".spell-list").dataset.notation).toBe("glyph");
+
+    sigil.click();
+    expect(list.dataset.notation).toBe("sigil");
+    expect(glyph.getAttribute("aria-pressed")).toBe("false");
+    const third = document.createElement("div");
+    renderSpellbook({ spells }, third);
+    expect(third.querySelector(".spell-list").dataset.notation).toBe("sigil");
   });
 
   it("renders ## subheadings in spell descriptions and drops a dangling one", () => {

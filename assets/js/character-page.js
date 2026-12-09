@@ -674,7 +674,7 @@ function spellCard(spell) {
     // No circle generated for this spell yet: show nothing, not a broken image.
     circle.addEventListener("error", function () { circle.remove(); });
     notation.appendChild(circle);
-    // A lazy image that is hidden (the Glyph notation is showing) is never
+    // A lazy image that is hidden (another notation is showing) is never
     // fetched, so switching to Wizard would show an empty box until the
     // download finished. Fetch it as soon as the card opens instead.
     card.addEventListener("toggle", function () {
@@ -685,6 +685,11 @@ function spellCard(spell) {
   // own stats; shown instead of the circle when the reader picks "Glyph".
   if (typeof spellGlyphSvg === "function") {
     notation.insertAdjacentHTML("beforeend", spellGlyphSvg(spell, spell.id || spell.name));
+  }
+  // The sigil notation (assets/js/spell-sigil.js): the same stats drawn in
+  // the hand of the spell's school; shown when the reader picks "Sigil".
+  if (typeof spellSigilSvg === "function") {
+    notation.insertAdjacentHTML("beforeend", spellSigilSvg(spell, spell.id || spell.name));
   }
   if (notation.children.length) details.appendChild(notation);
 
@@ -724,10 +729,10 @@ function spellCard(spell) {
   return card;
 }
 
-// Spells can be shown in either notation: the wizard's spell writing circle
-// (the default) or the spell glyph. The reader's choice is remembered in
+// Spells can be shown in three notations: the wizard's spell writing circle
+// (the default), the spell glyph or the school's sigil. The reader's choice is remembered in
 // this browser only, and applies to every spell on the page at once.
-const SPELL_NOTATIONS = [["wizard", "Wizard"], ["glyph", "Glyph"]];
+const SPELL_NOTATIONS = [["wizard", "Wizard"], ["glyph", "Glyph"], ["sigil", "Sigil"]];
 const SPELL_NOTATION_KEY = "aleucia.spellNotation";
 
 function savedSpellNotation() {

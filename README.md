@@ -110,7 +110,7 @@ circle is missing, orphaned or stale — rerun `npm run build` to fix.
 
 The Spell Book can also show each spell as a spell glyph instead of its
 writing circle: the "Notation" switch above the spell list flips every spell
-between **Wizard** (the circle, the default) and **Glyph**, and the browser
+between **Wizard** (the circle, the default), **Glyph** and **Sigil**, and the browser
 remembers the choice. Glyphs are drawn in the page by
 `assets/js/spell-glyph.js`, so there is nothing to build or commit. The
 spell's level picks the ornament, the three inner circles hold its school,
@@ -123,6 +123,62 @@ the same on every device.
 from the rules text; the glyph's `<desc>` lists the values used. When the
 rules text misleads the reader, add a correction for that spell to
 `GLYPH_OVERRIDES` in `spell-glyph.js`.
+
+## Spell sigils
+
+The third notation, **Sigil**, writes every spell by one rule set but draws
+it in the hand of the spell's school (`SIGIL_STYLES` in
+`assets/js/spell-sigil.js`). Illusion wavers, leaves faint after-images and
+frays into mist. Evocation crackles with lightning, burns with a crown of
+flame and is warped as if by heat. Abjuration is double-walled and
+battlemented, Conjuration chained with portal arches, Divination an
+astrolabe of eyes, Enchantment a vine of hearts and Transmutation a gear of
+alchemical elements. Necromancy is carved like Norse runes and has a layout
+of its own (below). Every other school reads from the rim inwards:
+
+| Mark | Means |
+| --- | --- |
+| Nodes on the rim (wisps, seals, shields, …) | Level: one per level, none for a cantrip |
+| Mouth at 9 o'clock, hand at 3, diamond at 6 | Verbal, somatic, material (a filled diamond has a cost) |
+| Bands inside the rim | Duration: none instantaneous, 1 ≤ 1 minute, 2 ≤ 1 hour, 3 ≤ 1 day, 4 longer |
+| Tether down from the core to a crescent | Concentration |
+| Central figure | Area: circle sphere, triangle cone, square cube, stadium cylinder, bar line, rayed circle emanation, diamond point |
+| Small rings (squares for objects) round the core | Targets, when there is no area: one per creature |
+| Chevrons above the core | Range: none self, 1 touch, 2 ≤ 30 ft, 3 ≤ 60 ft, 4 ≤ 150 ft, 5 farther, 6 miles or sight |
+| Frame of the core | Casting time: ring action, double ring bonus action, barbed ring reaction, square minutes, hexagon hours; dotted halo ritual |
+| Sigil inside the core | The save (the glyph's save sigils) |
+
+### Necromancy: the Helm of Awe
+
+Nothing of a necromancy sigil reaches outside its circle, and every stroke
+is straight, as if carved. The rim is a runestone band spelling the spell's
+name in the Elder Futhark (`sigilRunes`), words parted by two dots; the
+**level** is the number of framed death-rune (inverted Algiz) cartouches set
+into it. Inside stands Ægishjálmur, the Helm of Awe. Each of its eight arms,
+clockwise from the top, carries one parameter: the shape at the arm's end
+says what kind, and the crossbars along it count. The Helm also grows more
+elaborate with each level, every level keeping the ornament of those below
+it: spurs below the arms' ends (1st), a second ring with diamonds at the
+centre (2nd), forked spur tips (3rd), short staves between the arms (4th),
+an octagon binding the arms (5th), the short staves lengthened, crossed and
+tipped with tridents (6th), barbs on the octagon (7th), diamonds on the short
+staves and a star at the centre (8th) and twin staves flanking every arm
+(9th). A cantrip's Helm is bare.
+
+| Arm | End | Crossbars |
+| --- | --- | --- |
+| Top: casting time | trident action, fork bonus action, inward barb reaction, square minutes, diamond hours; two dots ritual | — |
+| Range | bar self, T touch, arrow feet, double arrow miles, sight or other | as the chevrons above (0–6) |
+| Right: area | octagon sphere, triangle cone, square cube, pillar cylinder, long T-topped staff line, star emanation, small diamond point, bar none | size: 1 ≤ 10 ft, 2 ≤ 20, 3 ≤ 30, 4 ≤ 60, 5 more |
+| Duration | zigzag instantaneous, fork lasting, barred diamond (an eye) concentration | as the bands above (0–4) |
+| Bottom: components | bar; runes along the arm: Ansuz (speech) verbal, Mannaz (the body) somatic, Fehu (wealth) material, framed when it has a cost | — |
+| Save | framed rune: Uruz Str, Ehwaz Dex, Eihwaz Con, Kaunan Int, Laguz Wis, Sowilo Cha, Thurisaz melee attack, Tiwaz ranged attack, Isa none | — |
+| Left: effect | framed rune: Hagalaz aggressive, Algiz defensive, Naudiz control, Raido mobility, Jera utility, Pertho summoning; two dots for half damage on a save | — |
+| Target | diamond creature, barred diamond one you can see, square objects, triangle area, bar self or none | one per target |
+
+The sigil reads the same attributes as the glyph (`spellGlyphAttributes`),
+so `spell-glyph.js` must load first and `GLYPH_OVERRIDES` correct both. The
+flourishes are seeded from the spell's id, so a spell always looks the same.
 
 ## Cache busting
 
