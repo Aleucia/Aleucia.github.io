@@ -1129,3 +1129,24 @@ describe("Appears in (session mentions)", () => {
     getTable.mockRestore();
   });
 });
+
+describe("family-style NPC names", () => {
+  it("rewrites 'Name - family word' as a possessive", () => {
+    expect(ContentStore.tidyPersonName("Aerin - Mum")).toBe("Aerin's mother");
+    expect(ContentStore.tidyPersonName("Aerin - Dad")).toBe("Aerin's father");
+    expect(ContentStore.tidyPersonName("Petra – brother")).toBe("Petra's brother");
+    expect(ContentStore.tidyPersonName("Jess - Gran")).toBe("Jess' grandmother");
+  });
+
+  it("leaves other names alone", () => {
+    expect(ContentStore.tidyPersonName("Ser Gillard")).toBe("Ser Gillard");
+    expect(ContentStore.tidyPersonName("Corvin - the Elder")).toBe("Corvin - the Elder");
+    expect(ContentStore.tidyPersonName("Horizon - Captain")).toBe("Horizon - Captain");
+    expect(ContentStore.tidyPersonName(undefined)).toBe(undefined);
+  });
+
+  it("finds a renamed person by their vault name in list search", () => {
+    const state = { search: "aerin - mum", facets: [], selected: {}, index: new Map() };
+    expect(matchesWorldFilters({ name: "Aerin's mother", vaultName: "Aerin - Mum" }, state)).toBe(true);
+  });
+});

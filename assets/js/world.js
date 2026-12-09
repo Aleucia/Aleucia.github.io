@@ -186,7 +186,7 @@ function facetOptions(records, facet, index) {
 // something ticked, carries at least one of the ticked values.
 function matchesWorldFilters(record, state) {
   if (state.search) {
-    const haystack = ((record.name || "") + " " + (record.summary || "")).toLowerCase();
+    const haystack = ((record.name || "") + " " + (record.vaultName || "") + " " + (record.summary || "")).toLowerCase();
     if (haystack.indexOf(state.search) === -1) return false;
   }
   return state.facets.every(function (facet) {
