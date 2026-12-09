@@ -86,7 +86,7 @@ describe("spell-sigil.js spellSigilSvg", () => {
     expect(svg.querySelectorAll(".sigil-rim .sigil-node")).toHaveLength(3);
   });
 
-  it("raises the Helm of Awe over Necromancy's sigil, one parameter per arm, nothing outside the circle", () => {
+  it("writes Necromancy on the Helm of Awe, one parameter per arm, nothing outside the circle", () => {
     const svg = draw({ ...fireball, school: "Necromancy", concentration: true, duration: "Concentration, up to 1 minute" });
     const arms = [...svg.querySelectorAll(".sigil-arm")];
     expect(arms.map((a) => a.dataset.param)).toEqual(["casting time", "range", "area", "duration", "components", "save",
@@ -98,25 +98,10 @@ describe("spell-sigil.js spellSigilSvg", () => {
     expect(svg.querySelector('.sigil-arm[data-param="duration"]').dataset.value).toBe("Concentration, Minutes");
     expect([...svg.querySelectorAll(".sigil-rune")].map((r) => r.dataset.rune)).toEqual(["ansuz", "mannaz", "fehu"]);
     expect(svg.querySelector('.sigil-arm[data-param="save"]').dataset.value).toBe("Dexterity");
-    // The shared marks are drawn beneath the Helm as in every school.
-    ["sigil-band", "sigil-chevron", "sigil-figure", "sigil-mark", "sigil-core", "sigil-tether"].forEach((name) =>
-      expect(svg.querySelector("." + name), name).not.toBeNull());
-    // Its level is set into the runic band, which is outermost: no outer band, no scaling.
-    expect(svg.querySelector(".sigil-outer")).toBeNull();
-    expect(svg.querySelectorAll(".sigil-node")).toHaveLength(3);
+    // The shared marks are not drawn: the Helm says it all.
+    expect(svg.querySelector(".sigil-band, .sigil-chevron, .sigil-figure, .sigil-mark, .sigil-core, .sigil-tether")).toBeNull();
     // Nothing runs off the rim: its only round marks are the two-dot word separators.
     [...svg.querySelectorAll(".sigil-rim circle")].forEach((c) => expect(c.getAttribute("r")).toBe("1.8"));
-  });
-
-  it("holds every other school inside an outer band", () => {
-    ["Abjuration", "Conjuration", "Divination", "Enchantment", "Evocation", "Illusion", "Transmutation"].forEach((school) => {
-      const svg = draw({ ...fireball, school });
-      expect(svg.querySelector(".sigil-outer"), school).not.toBeNull();
-      // Everything else is drawn scaled down within it.
-      const scaled = [...svg.querySelectorAll('g[transform*="scale(0.86)"]')];
-      [".sigil-rim", ".sigil-node", ".sigil-flourish", ".sigil-core", ".sigil-mark"].forEach((sel) =>
-        svg.querySelectorAll(sel).forEach((el) => expect(scaled.some((g) => g.contains(el)), school + sel).toBe(true)));
-    });
   });
 
   it("produces a sigil for every spell in spells.json", () => {

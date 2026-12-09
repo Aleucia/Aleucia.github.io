@@ -95,10 +95,8 @@ frays into mist. Evocation crackles with lightning, burns with a crown of
 flame and is warped as if by heat. Abjuration is double-walled and
 battlemented, Conjuration chained with portal arches, Divination an
 astrolabe of eyes, Enchantment a vine of hearts and Transmutation a gear of
-alchemical elements. Necromancy is carved like Norse runes and also carries
-the Helm of Awe (below). Nothing is drawn outside the circle: each school's
-outer band, in its own line (Necromancy's is its runic band), holds
-everything else. Read from the rim inwards:
+alchemical elements. Necromancy is carved like Norse runes and has a layout
+of its own (below). Every other school reads from the rim inwards:
 
 | Mark | Means |
 | --- | --- |
@@ -114,27 +112,24 @@ everything else. Read from the rim inwards:
 
 ### Necromancy: the Helm of Awe
 
-Every stroke of a necromancy sigil is straight, as if carved. Its outer band
-is a runestone band spelling the spell's name in the Elder Futhark
-(`sigilRunes`), words parted by two dots, and its **level** is the number of
-framed death-rune (inverted Algiz) cartouches set into that band instead of
-nodes on the rim. Beneath it lie the same bands, figure, chevrons, slots and
-core as every school, notched and barbed. Over them stands Ægishjálmur, the
-Helm of Awe, turned so its arms fall between the chevrons, the tether and
-the slots. Each of its eight arms, clockwise from the one just right of the
-top, carries one parameter again: the shape at the arm's end says what kind,
-and the crossbars along it count.
+Nothing of a necromancy sigil reaches outside its circle, and every stroke
+is straight, as if carved. The rim is a runestone band spelling the spell's
+name in the Elder Futhark (`sigilRunes`), words parted by two dots; the
+**level** is the number of framed death-rune (inverted Algiz) cartouches set
+into it. Inside stands Ægishjálmur, the Helm of Awe. Each of its eight arms,
+clockwise from the top, carries one parameter: the shape at the arm's end
+says what kind, and the crossbars along it count.
 
 | Arm | End | Crossbars |
 | --- | --- | --- |
-| First (just right of the top): casting time | trident action, fork bonus action, inward barb reaction, square minutes, diamond hours; two dots ritual | — |
-| Second: range | bar self, T touch, arrow feet, double arrow miles, sight or other | as the chevrons above (0–6) |
-| Third: area | octagon sphere, triangle cone, square cube, pillar cylinder, long T-topped staff line, star emanation, small diamond point, bar none | size: 1 ≤ 10 ft, 2 ≤ 20, 3 ≤ 30, 4 ≤ 60, 5 more |
-| Fourth: duration | zigzag instantaneous, fork lasting, barred diamond (an eye) concentration | as the bands above (0–4) |
-| Fifth: components | bar; runes along the arm: Ansuz (speech) verbal, Mannaz (the body) somatic, Fehu (wealth) material, framed when it has a cost | — |
-| Sixth: save | framed rune: Uruz Str, Ehwaz Dex, Eihwaz Con, Kaunan Int, Laguz Wis, Sowilo Cha, Thurisaz melee attack, Tiwaz ranged attack, Isa none | — |
-| Seventh: effect | framed rune: Hagalaz aggressive, Algiz defensive, Naudiz control, Raido mobility, Jera utility, Pertho summoning; two dots for half damage on a save | — |
-| Eighth: target | diamond creature, barred diamond one you can see, square objects, triangle area, bar self or none | one per target |
+| Top: casting time | trident action, fork bonus action, inward barb reaction, square minutes, diamond hours; two dots ritual | — |
+| Range | bar self, T touch, arrow feet, double arrow miles, sight or other | as the chevrons above (0–6) |
+| Right: area | octagon sphere, triangle cone, square cube, pillar cylinder, long T-topped staff line, star emanation, small diamond point, bar none | size: 1 ≤ 10 ft, 2 ≤ 20, 3 ≤ 30, 4 ≤ 60, 5 more |
+| Duration | zigzag instantaneous, fork lasting, barred diamond (an eye) concentration | as the bands above (0–4) |
+| Bottom: components | bar; runes along the arm: Ansuz (speech) verbal, Mannaz (the body) somatic, Fehu (wealth) material, framed when it has a cost | — |
+| Save | framed rune: Uruz Str, Ehwaz Dex, Eihwaz Con, Kaunan Int, Laguz Wis, Sowilo Cha, Thurisaz melee attack, Tiwaz ranged attack, Isa none | — |
+| Left: effect | framed rune: Hagalaz aggressive, Algiz defensive, Naudiz control, Raido mobility, Jera utility, Pertho summoning; two dots for half damage on a save | — |
+| Target | diamond creature, barred diamond one you can see, square objects, triangle area, bar self or none | one per target |
 
 The sigil reads the same attributes as the glyph (`spellGlyphAttributes`),
 so `spell-glyph.js` must load first and `GLYPH_OVERRIDES` correct both. The
