@@ -502,6 +502,12 @@ html, body {
   margin-bottom: 32px;
 }
 
+/* Left empty on the overview (character.html with no ?section=), which
+   shows the larger .player-hero instead. */
+.character-header:empty {
+  display: none;
+}
+
 .character-portrait {
   width: 72px;
   height: 72px;

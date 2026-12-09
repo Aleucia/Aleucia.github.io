@@ -400,7 +400,7 @@ function buildPeopleIndex(characters, npcs) {
     });
   }
   add(npcs, function (r) { return ContentStore.detailHref("npcs", r.id); });
-  add(characters, function (r) { return "character.html?character=" + encodeURIComponent(r.name); });
+  add(characters, function (r) { return "character.html?character=" + encodeURIComponent(r.name.toLowerCase().replace(/\s+/g, "-")); });
   return byId;
 }
 

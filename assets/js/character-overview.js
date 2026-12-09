@@ -1,55 +1,50 @@
 /**
- * Aleucia Player Page Renderer
+ * Aleucia Character Overview
  *
- * player.html is the logged-in character's own overview: a hero block with
- * their portrait and general information, followed by one section per
- * My Character page in the site's structure (see nav-menu.js's SITE_NAV):
+ * character.html with no ?section= is the character's overview: a hero block
+ * with their portrait and general information, followed by one section per
+ * character sub-page in the site's structure (see nav-menu.js's SITE_NAV):
  * session journals, quests, relationships, correspondence, items, recipes
  * and spells. Each section previews a random handful of that sub-page's
- * content — a different handful on every visit — with a button
- * opening the full sub-page.
+ * content — a different handful on every visit — with a button opening the
+ * full sub-page (character.html?section=…).
  *
- * Depends on character-data.js (getCharacterProfile), character-page.js
+ * This used to be its own page, player.html, which only ever showed the
+ * logged-in character; it now lives on character.html so the overview and
+ * its sub-pages are one page, and any roster character has one.
+ * player.html is kept only as a redirect for old bookmarks.
+ *
+ * Depends on character-data.js (getCharacterData), character-page.js
  * (CHARACTER_PAGE_SECTIONS, characterSlug and the small DOM helpers) and
  * person-card.js (buildPersonCard), all of which must be loaded first.
  */
 
-const PLAYER_PAGE_PREVIEW_SIZE = 3;
+const OVERVIEW_PREVIEW_SIZE = 3;
 
-async function initPlayerPage() {
-  const session = typeof getSession === "function" ? getSession() : null;
-  if (!session) return;
-
-  const name = session.username;
-  document.getElementById("sessionUser").textContent = name;
-  document.getElementById("pageTitle").textContent = name;
-  document.title = "Aleucia — " + name;
-
-  const profile = await getCharacterProfile(name);
-  const body = document.getElementById("pageBody");
-
-  if (!profile) {
-    body.appendChild(emptyState("This character could not be found in the roster."));
-    return;
-  }
-
-  renderPlayerHero(profile, name, document.getElementById("playerHero"));
+/**
+ * Fills `body` with the overview sections for `profile` and `hero` with its
+ * hero block. `characterParam` is the ?character= slug the section buttons
+ * carry, or null for the session's own character (character.html resolves
+ * to it when ?character= is omitted).
+ */
+function renderCharacterOverview(profile, name, hero, body, characterParam) {
+  renderOverviewHero(profile, name, hero);
 
   const charData = typeof getCharacterData === "function" ? getCharacterData(name) : null;
-  playerSectionKeys(!!(charData && charData.spellcaster)).forEach(function (key) {
-    if (!playerSectionHasContent(key, profile)) return;
-    body.appendChild(buildPlayerSection(key, profile));
+  overviewSectionKeys(!!(charData && charData.spellcaster)).forEach(function (key) {
+    if (!overviewSectionHasContent(key, profile)) return;
+    body.appendChild(buildOverviewSection(key, profile, characterParam));
   });
 }
 
-function playerSectionKeys(isSpellcaster) {
+function overviewSectionKeys(isSpellcaster) {
   const keys = ["timeline", "quests", "relationships", "correspondence", "items", "recipes"];
   if (isSpellcaster) keys.push("spellbook");
   return keys;
 }
 
 // Sections with nothing to show are left off the page entirely.
-function playerSectionHasContent(key, profile) {
+function overviewSectionHasContent(key, profile) {
   const rel = profile.relationships || {};
   switch (key) {
     case "items": return (profile.items || []).length > 0;
@@ -67,7 +62,7 @@ function playerSectionHasContent(key, profile) {
   }
 }
 
-function renderPlayerHero(profile, name, hero) {
+function renderOverviewHero(profile, name, hero) {
   const img = document.createElement("img");
   img.className = "player-hero-portrait";
   img.src = profile.image;
@@ -86,7 +81,7 @@ function renderPlayerHero(profile, name, hero) {
 
   const facts = document.createElement("dl");
   facts.className = "player-hero-facts";
-  playerHeroFacts(profile).forEach(function (pair) {
+  overviewHeroFacts(profile).forEach(function (pair) {
     const fact = document.createElement("div");
     const dt = document.createElement("dt");
     dt.textContent = pair[0];
@@ -103,7 +98,7 @@ function renderPlayerHero(profile, name, hero) {
 
 // Only facts actually set on the record are shown, so a sparsely filled-in
 // vault note doesn't render a column of blanks.
-function playerHeroFacts(profile) {
+function overviewHeroFacts(profile) {
   return [
     ["Player", profile.player],
     ["Race", profile.race],
@@ -121,7 +116,7 @@ function playerHeroFacts(profile) {
   });
 }
 
-function buildPlayerSection(key, profile) {
+function buildOverviewSection(key, profile, characterParam) {
   const def = CHARACTER_PAGE_SECTIONS[key];
 
   const section = document.createElement("section");
@@ -145,14 +140,12 @@ function buildPlayerSection(key, profile) {
 
   const preview = document.createElement("div");
   preview.className = "player-section-preview";
-  PLAYER_SECTION_PREVIEWS[key](profile, preview);
+  OVERVIEW_SECTION_PREVIEWS[key](profile, preview);
   section.appendChild(preview);
 
-  // character.html resolves to this same session's own character when
-  // ?character= is omitted, so the link only needs ?section=.
   const button = document.createElement("a");
   button.className = "player-section-btn";
-  button.href = "character.html?section=" + key;
+  button.href = characterPageHref(characterParam, key);
   button.textContent = "Open " + def.heading + " →";
   section.appendChild(button);
 
@@ -178,10 +171,10 @@ function randomSubset(list, count, random) {
 }
 
 // ---------------------------------------------------------------------------
-// Section previews — a random slice of what each character.html section shows
+// Section previews — a random slice of what each character.html sub-page shows
 // ---------------------------------------------------------------------------
 
-const PLAYER_SECTION_PREVIEWS = {
+const OVERVIEW_SECTION_PREVIEWS = {
   items: previewItems,
   recipes: previewRecipes,
   correspondence: previewCorrespondence,
@@ -198,7 +191,7 @@ function previewItems(profile, preview) {
   }
   const grid = document.createElement("div");
   grid.className = "card-grid";
-  randomSubset(profile.items, PLAYER_PAGE_PREVIEW_SIZE).forEach(function (item) {
+  randomSubset(profile.items, OVERVIEW_PREVIEW_SIZE).forEach(function (item) {
     grid.appendChild(buildItemCard(item));
   });
   preview.appendChild(grid);
@@ -239,7 +232,7 @@ function buildItemCard(item) {
 function previewRecipes(profile, preview) {
   const grid = document.createElement("div");
   grid.className = "card-grid";
-  randomSubset(profile.recipes || [], PLAYER_PAGE_PREVIEW_SIZE).forEach(function (recipe) {
+  randomSubset(profile.recipes || [], OVERVIEW_PREVIEW_SIZE).forEach(function (recipe) {
     grid.appendChild(recipeCard(recipe));
   });
   preview.appendChild(grid);
@@ -252,7 +245,7 @@ function previewCorrespondence(profile, preview) {
   }
   const grid = document.createElement("div");
   grid.className = "card-grid";
-  randomSubset(profile.correspondence, PLAYER_PAGE_PREVIEW_SIZE).forEach(function (letter) {
+  randomSubset(profile.correspondence, OVERVIEW_PREVIEW_SIZE).forEach(function (letter) {
     const card = document.createElement("a");
     card.className = "card";
     card.href = ContentStore.detailHref("correspondence", letter.id);
@@ -288,7 +281,7 @@ function previewQuests(profile, preview) {
   }
   const grid = document.createElement("div");
   grid.className = "card-grid";
-  randomSubset(profile.quests, PLAYER_PAGE_PREVIEW_SIZE).forEach(function (quest) {
+  randomSubset(profile.quests, OVERVIEW_PREVIEW_SIZE).forEach(function (quest) {
     const card = document.createElement("div");
     card.className = "card";
     card.innerHTML = '<p class="card-title">' + escapeHtml(quest) + '</p>';
@@ -324,7 +317,7 @@ function previewRelationships(profile, preview) {
   if (people.length) {
     const grid = document.createElement("div");
     grid.className = "card-grid";
-    randomSubset(people, PLAYER_PAGE_PREVIEW_SIZE).forEach(function (person) {
+    randomSubset(people, OVERVIEW_PREVIEW_SIZE).forEach(function (person) {
       grid.appendChild(buildPersonCard(person));
     });
     preview.appendChild(grid);
@@ -332,7 +325,7 @@ function previewRelationships(profile, preview) {
   if (labelled.length) preview.appendChild(tagList(randomSubset(labelled, 6)));
 }
 
-// Unlike the other previews this isn't a random slice: the player page
+// Unlike the other previews this isn't a random slice: the overview
 // lists every prepared spell, in the same collapsible layout as the sub-page.
 function previewSpellbook(profile, preview) {
   const prepared = profile.spells.filter(function (spell) { return spell.prepared; });
