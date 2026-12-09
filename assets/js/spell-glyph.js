@@ -3,8 +3,8 @@
 //
 // * The spell's level picks the structure inside the main circle: a circle
 //   through the seals for a cantrip (bold at 1st), two bold circles at 2nd,
-//   and from 3rd a bold polygon with as many sides as the level, split into
-//   cells by spokes from a central circle. The three seals sit on its lines.
+//   and from 3rd a figure with the level's number of sides or points. The
+//   three seals stay put; every figure's bold lines run through them.
 // * Three inner circles hold the school, save and effect as drawn sigils.
 // * Six groups of sigils are drawn around the outer ring, clockwise from the top:
 //   components, area, duration, range, target, casting time (action). Counts
@@ -565,27 +565,31 @@ function glyphRegular(n, r, startDeg, step) {
   return points;
 }
 
-// The level is written in the structure inside the main circle, not in
-// ornaments around it, and the three seals sit on that structure's lines.
-// Every spell has the ring band (two rules and a 12-sided polygon) that
-// carries the ring sigils. Inside the main circle:
-//   cantrip   a fine circle through the three seals
-//   1st       that circle, emboldened: the monad
-//   2nd       two bold circles, each drawn on the line between the top
-//             seal and one of the lower ones: the dyad
-//   3rd-9th   a bold polygon with as many sides as the level, a vertex at
-//             the top, in a fine circle. Spokes from a small central circle
-//             divide it into one cell per side; the seals sit on three of
-//             its corners, spaced as evenly as the count allows, and every
-//             other corner holds a leaf. The central circle holds the
-//             level's star ({5/2} ... {9/4}; a plain triangle or square
-//             below 5th).
+// The level is written in the figure inside the main circle, not in
+// ornaments around it. The three seals never move or change size: each
+// level's figure is built around them, and its bold lines always run
+// through all three. Every spell has the ring band (two rules and a
+// 12-sided polygon) that carries the ring sigils. Inside the main circle:
+//   cantrip  a fine circle through the seals
+//   1st      that circle, emboldened, with a point at its heart: the monad
+//   2nd      two bold circles, each drawn on the line from the top seal to a
+//            lower one: the dyad
+//   3rd      a bold triangle joining the seals, in a great inverted triangle
+//   4th      a bold square, crossed, in a great diamond
+//   5th      a bold pentagram in a fine pentagon
+//   6th      a bold hexagon through the seals and three leaves between
+//            them, on six spokes, in a great hexagram
+//   7th      a bold heptagram in a fine heptagon
+//   8th      two bold interlaced squares on eight spokes
+//   9th      three bold interlaced triangles, leaves on their free points,
+//            in a great nonagram
+// From 3rd level a small central circle holds a star with the level's points.
 const GLYPH_BOLD = 4.5;
 const GLYPH_FINE = 1.5;
 const GLYPH_SEAL_ORBIT = 115.47;
-const GLYPH_FIGURE_RADIUS = 155;
-const GLYPH_HUB_RADIUS = 38;
-const GLYPH_STAR_STEP = { 5: 2, 6: 2, 7: 3, 8: 3, 9: 4 };
+const GLYPH_HUB_RADIUS = 30;
+const GLYPH_STAR_STEP = { 3: 1, 4: 1, 5: 2, 6: 2, 7: 3, 8: 3, 9: 4 };
+const GLYPH_SEAL_CENTRES = { school: [300, 184.53], save: [200, 357.735], effect: [400, 357.735] };
 
 function glyphGcd(a, b) {
   return b ? glyphGcd(b, a % b) : a;
@@ -596,78 +600,116 @@ function glyphAt(deg, r) {
   return [300 + r * Math.sin(a), 300 - r * Math.cos(a)];
 }
 
-// The polygon corners the seals take: the top for the school, then a
-// third and two thirds of the way round (clockwise) for effect and save.
-function glyphSealCorners(level) {
-  return { school: 0, effect: Math.round(level / 3), save: Math.round(2 * level / 3) };
+// The polygons of a star {n/k} (several rotated polygons when n and k share
+// a factor: {6/2} is two triangles).
+function glyphStar(n, k, r, rot) {
+  const copies = glyphGcd(n, k), out = [];
+  for (let i = 0; i < copies; i++) out.push(glyphRegular(n / copies, r, (rot || 0) + i * 360 / n, k * 360 / n));
+  return out;
 }
 
-// Where the level figure puts each seal: on a corner of the polygon,
-// otherwise on the circle through all three.
-function glyphSealCentres(level) {
-  if (level >= 3) {
-    const corners = glyphSealCorners(level);
-    return {
-      school: glyphAt(corners.school * 360 / level, GLYPH_FIGURE_RADIUS),
-      effect: glyphAt(corners.effect * 360 / level, GLYPH_FIGURE_RADIUS),
-      save: glyphAt(corners.save * 360 / level, GLYPH_FIGURE_RADIUS)
-    };
-  }
-  return { school: glyphAt(0, GLYPH_SEAL_ORBIT), effect: glyphAt(120, GLYPH_SEAL_ORBIT), save: glyphAt(240, GLYPH_SEAL_ORBIT) };
-}
-
-// A leaf: a lens laid along the bearing, centred at radius r.
+// A leaf: a filled lens laid along the bearing, centred at radius r.
 function glyphLeaf(deg, r) {
-  const tip = glyphAt(deg, r - 36), end = glyphAt(deg, r + 36), mid = glyphAt(deg, r);
+  const tip = glyphAt(deg, r - 34), end = glyphAt(deg, r + 34), mid = glyphAt(deg, r);
   return '<path class="glyph-fill" stroke-width="2.5" d="M' + glyphFmt(tip[0]) + " " + glyphFmt(tip[1]) +
-    "A44 44 0 0 1 " + glyphFmt(end[0]) + " " + glyphFmt(end[1]) + "A44 44 0 0 1 " + glyphFmt(tip[0]) + " " + glyphFmt(tip[1]) +
+    "A42 42 0 0 1 " + glyphFmt(end[0]) + " " + glyphFmt(end[1]) + "A42 42 0 0 1 " + glyphFmt(tip[0]) + " " + glyphFmt(tip[1]) +
     '"/><circle cx="' + glyphFmt(mid[0]) + '" cy="' + glyphFmt(mid[1]) + '" r="3" fill="currentColor" stroke="none"/>';
 }
 
+function glyphSpokes(count, rot, from, to) {
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const a = glyphAt(rot + i * 360 / count, from), b = glyphAt(rot + i * 360 / count, to);
+    out.push('<line stroke-width="' + GLYPH_FINE + '" x1="' + glyphFmt(a[0]) + '" y1="' + glyphFmt(a[1]) +
+      '" x2="' + glyphFmt(b[0]) + '" y2="' + glyphFmt(b[1]) + '"/>');
+  }
+  return out;
+}
+
+// Each level's figure: `bold` holds its bold shapes as data ({ poly } or
+// { circle }) so the tests can check they cross every seal; `fine` and
+// `over` are SVG drawn beneath and above them.
+function glyphLevelFigure(level) {
+  const O = GLYPH_SEAL_ORBIT, c = GLYPH_SEAL_CENTRES;
+  const centre = { circle: [300, 300, O] };
+  const fig = { bold: [], fine: [], over: [] };
+  const poly = function (points) { return { poly: points }; };
+  const finePolys = function (list) {
+    list.forEach(function (points) { fig.fine.push(glyphPolygon(points, GLYPH_FINE)); });
+  };
+  switch (level) {
+    case 0:
+      fig.fine.push(glyphCircle(300, 300, O, GLYPH_FINE));
+      break;
+    case 1:
+      fig.bold.push(centre);
+      fig.over.push('<circle cx="300" cy="300" r="7" fill="currentColor" stroke="none"/>');
+      break;
+    case 2:
+      fig.fine.push(glyphCircle(300, 300, O, GLYPH_FINE));
+      [c.save, c.effect].forEach(function (p) {
+        fig.bold.push({ circle: [(c.school[0] + p[0]) / 2, (c.school[1] + p[1]) / 2,
+          Math.hypot(c.school[0] - p[0], c.school[1] - p[1]) / 2] });
+      });
+      break;
+    case 3:
+      finePolys([glyphRegular(3, 200, 180)]);
+      fig.fine.push(glyphCircle(300, 300, O, GLYPH_FINE));
+      fig.bold.push(poly(glyphRegular(3, O, 0)));
+      break;
+    case 4:
+      finePolys([glyphRegular(4, 200, 0)]);
+      fig.fine = fig.fine.concat(glyphSpokes(4, 0, GLYPH_HUB_RADIUS, 200));
+      fig.bold.push(poly(glyphRegular(4, 150, 45)));
+      break;
+    case 5:
+      finePolys([glyphRegular(5, 185, 0)]);
+      fig.fine.push(glyphCircle(300, 300, 185, GLYPH_FINE));
+      fig.bold = glyphStar(5, 2, 185, 0).map(poly);
+      break;
+    case 6:
+      finePolys(glyphStar(6, 2, 200, 0));
+      fig.fine = fig.fine.concat(glyphSpokes(6, 30, GLYPH_HUB_RADIUS, 200));
+      fig.bold.push(poly(glyphRegular(6, O, 0)));
+      [60, 180, 300].forEach(function (deg) { fig.over.push(glyphLeaf(deg, O)); });
+      break;
+    case 7:
+      finePolys([glyphRegular(7, 190, 0)]);
+      fig.fine.push(glyphCircle(300, 300, O, GLYPH_FINE));
+      fig.bold = glyphStar(7, 3, 190, 0).map(poly);
+      break;
+    case 8:
+      fig.fine.push(glyphCircle(300, 300, 165, GLYPH_FINE));
+      fig.fine = fig.fine.concat(glyphSpokes(8, 22.5, GLYPH_HUB_RADIUS, 200));
+      fig.bold = glyphStar(8, 2, 165, 0).map(poly);
+      break;
+    case 9:
+      finePolys(glyphStar(9, 4, 200, 20));
+      fig.fine.push(glyphCircle(300, 300, O, GLYPH_FINE));
+      fig.bold = glyphStar(9, 3, O, 0).map(poly);
+      [40, 80, 160, 200, 280, 320].forEach(function (deg) { fig.over.push(glyphLeaf(deg, O)); });
+      break;
+  }
+  if (level >= 3) {
+    fig.over.push(glyphCircle(300, 300, GLYPH_HUB_RADIUS, 2.5, true));
+    glyphStar(level, GLYPH_STAR_STEP[level], GLYPH_HUB_RADIUS - 6, 0).forEach(function (points) {
+      fig.over.push(glyphPolygon(points, GLYPH_FINE));
+    });
+  }
+  return fig;
+}
+
 function glyphLevelGeometry(level) {
-  const parts = [
+  const fig = glyphLevelFigure(level);
+  return [
     glyphCircle(300, 300, 210, 2.5),
     glyphPolygon(glyphRegular(12, 210, 0), 1),
     glyphCircle(300, 300, 250, 2.5),
     glyphCircle(300, 300, 255, 1)
-  ];
-  if (level === 0) {
-    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_FINE));
-  } else if (level === 1) {
-    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_BOLD));
-  } else if (level === 2) {
-    const c = glyphSealCentres(level);
-    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_FINE));
-    ["save", "effect"].forEach(function (seal) {
-      const mx = (c.school[0] + c[seal][0]) / 2, my = (c.school[1] + c[seal][1]) / 2;
-      const r = Math.hypot(c.school[0] - c[seal][0], c.school[1] - c[seal][1]) / 2;
-      parts.push(glyphCircle(mx, my, glyphFmt(r), GLYPH_BOLD));
-    });
-  } else {
-    const R = GLYPH_FIGURE_RADIUS, hub = GLYPH_HUB_RADIUS;
-    parts.push(glyphCircle(300, 300, R, GLYPH_FINE));
-    // The spokes, from the hub to the main circle between the corners.
-    for (let i = 0; i < level; i++) {
-      const from = glyphAt((i + 0.5) * 360 / level, hub), to = glyphAt((i + 0.5) * 360 / level, 200);
-      parts.push('<line stroke-width="' + GLYPH_FINE + '" x1="' + glyphFmt(from[0]) + '" y1="' + glyphFmt(from[1]) +
-        '" x2="' + glyphFmt(to[0]) + '" y2="' + glyphFmt(to[1]) + '"/>');
-    }
-    parts.push(glyphPolygon(glyphRegular(level, R, 0), GLYPH_BOLD));
-    // The leaves, on every corner the seals leave free.
-    const corners = glyphSealCorners(level);
-    const taken = [corners.school, corners.effect, corners.save];
-    for (let i = 0; i < level; i++) {
-      if (taken.indexOf(i) === -1) parts.push(glyphLeaf(i * 360 / level, R));
-    }
-    // The hub and its star.
-    parts.push(glyphCircle(300, 300, hub, 2.5, true));
-    const step = GLYPH_STAR_STEP[level] || 1;
-    const copies = glyphGcd(level, step);
-    for (let i = 0; i < copies; i++) {
-      parts.push(glyphPolygon(glyphRegular(level / copies, hub - 6, i * 360 / level, step * 360 / level), GLYPH_FINE));
-    }
-  }
-  return parts;
+  ].concat(fig.fine, fig.bold.map(function (shape) {
+    return shape.circle ? glyphCircle(shape.circle[0], shape.circle[1], glyphFmt(shape.circle[2]), GLYPH_BOLD)
+      : glyphPolygon(shape.poly, GLYPH_BOLD);
+  }), fig.over);
 }
 
 function glyphEscape(text) {
@@ -744,11 +786,10 @@ function spellGlyphSvg(spell, uid) {
     ["components", 30], ["area", 90], ["duration", 150], ["range", 210], ["target", 270], ["action", 330]
   ].map(function (slot) { return glyphRingSlot(slot[0], slots[slot[0]], slot[1]); });
 
-  const seals = glyphSealCentres(attrs.level);
   const inner = [
     ["school", attrs.school], ["save", attrs.save.value], ["effect", attrs.effect.value]
   ].map(function (slot) {
-    slot.push(seals[slot[0]][0], seals[slot[0]][1]);
+    slot.push(GLYPH_SEAL_CENTRES[slot[0]][0], GLYPH_SEAL_CENTRES[slot[0]][1]);
     let out = glyphCircle(slot[2], slot[3], GLYPH_SEAL_RADIUS, 2.5, true);
     if (slot[1]) out += glyphSigil(GLYPH_SIGILS[slot[0]][slot[1]], slot[0] + " " + slot[1], slot[2], slot[3]);
     if (slot[0] === "effect" && attrs.effect.partial) {

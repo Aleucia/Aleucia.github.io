@@ -75,12 +75,13 @@ writing circle: the "Notation" switch above the spell list flips every spell
 between **Wizard** (the circle, the default) and **Glyph**, and the browser
 remembers the choice. Glyphs are drawn in the page by
 `assets/js/spell-glyph.js`, so there is nothing to build or commit. The
-spell's level is written in the structure inside the main circle (a circle
-through the seals for a cantrip, bold at 1st level, a vesica piscis at 2nd,
-then a bold polygon with as many sides as the level, split into cells by
-spokes from a central circle that holds the level's star; the three inner
-circles sit on its corners and every other corner holds a leaf), the three
-inner circles hold its school,
+spell's level is written in the figure inside the main circle, built around
+the three inner circles, which never move: its bold lines always run through
+all three. A cantrip is a fine circle, 1st level a bold one, 2nd two bold
+circles, 3rd a triangle, 4th a square, 5th a pentagram, 6th a hexagon with
+leaves on six spokes, 7th a heptagram, 8th two interlaced squares and 9th
+three interlaced triangles; from 3rd a small central circle holds a star
+with the level's points. The three inner circles hold its school,
 save and effect, and the outer ring carries components, area, duration,
 range, target and casting time. Every sigil is drawn as an SVG path
 (`GLYPH_SIGILS` and `GLYPH_RING_SIGILS` in `spell-glyph.js`), not taken from
