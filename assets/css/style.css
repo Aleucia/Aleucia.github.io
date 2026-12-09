@@ -2679,6 +2679,10 @@ body.nav-menu-open .nav-menu-panel {
   fill: var(--glyph-bg);
 }
 
+.spell-glyph text {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols', 'Noto Sans Symbols 2', 'DejaVu Sans', serif;
+}
+
 .spell-list[data-notation="glyph"] .spell-circle {
   display: none;
 }
