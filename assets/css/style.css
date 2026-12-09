@@ -178,10 +178,6 @@ html, body {
   transition: color 0.2s;
 }
 
-.character-btn:hover {
-  color: var(--gold);
-}
-
 /* ============================================================
    Content / Protected Pages — Shared Layout
    ============================================================ */
@@ -248,11 +244,6 @@ html, body {
   transition: border-color 0.2s, color 0.2s;
 }
 
-.logout-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
 /* ---- Page Content ---- */
 .page-content {
   flex: 1;
@@ -284,11 +275,6 @@ html, body {
   color: inherit;
   text-decoration: none;
   transition: color 0.2s;
-}
-
-.page-lead__crumb:hover,
-.page-lead__crumb:focus-visible {
-  color: var(--gold);
 }
 
 .card-grid {
@@ -483,10 +469,6 @@ html, body {
   transition: color 0.2s;
 }
 
-.back-link:hover {
-  color: var(--gold);
-}
-
 .section-link {
   display: inline-block;
   font-size: 1rem;
@@ -496,10 +478,6 @@ html, body {
   text-decoration: none;
   margin-bottom: 20px;
   transition: color 0.2s;
-}
-
-.section-link:hover {
-  color: var(--gold);
 }
 
 .character-header {
@@ -628,11 +606,6 @@ html, body {
 button.timeline-entry-toggle {
   cursor: pointer;
   transition: background 0.2s;
-}
-
-button.timeline-entry-toggle:hover,
-button.timeline-entry-toggle:focus-visible {
-  background: var(--gold-glow);
 }
 
 .timeline-entry-heading {
@@ -890,10 +863,6 @@ h4.session-account-heading { font-size: 0.9rem; color: var(--text-light); }
   min-width: 10em;
 }
 
-.xp-table tbody tr:hover {
-  background: var(--gold-glow);
-}
-
 .xp-table tfoot th,
 .xp-table tfoot td {
   font-family: var(--font-display);
@@ -925,11 +894,6 @@ h4.session-account-heading { font-size: 0.9rem; color: var(--text-light); }
   border-radius: 2px;
   padding: 5px 12px;
   text-decoration: none;
-}
-
-a.tag:hover {
-  border-color: var(--gold);
-  color: var(--gold);
 }
 
 .membership-card {
@@ -1228,11 +1192,6 @@ a.tag:hover {
 .item-pager__link--next {
   text-align: right;
   margin-left: auto;
-}
-
-.item-pager__link:hover,
-.item-pager__link:focus-visible {
-  color: var(--gold);
 }
 
 .item-pager__hint {
@@ -1670,8 +1629,6 @@ a.tag:hover {
   opacity: 0.7;
 }
 
-
-
 /* Clues read as notes scrawled on the poster in the reader's own hand. */
 .quest-poster__clues {
   text-align: left;
@@ -2084,10 +2041,6 @@ a.tag:hover {
   transition: color 0.2s;
 }
 
-.map-container__expand:hover {
-  color: var(--gold);
-}
-
 .map-marker__dot {
   display: block;
   width: 14px;
@@ -2213,10 +2166,6 @@ a.tag:hover {
   transform: rotate(-90deg);
 }
 
-.filter-collapse-toggle:hover {
-  color: var(--gold);
-}
-
 .filter-checkbox-list[hidden] {
   display: none;
 }
@@ -2279,11 +2228,6 @@ a.tag:hover {
   text-transform: uppercase;
   cursor: pointer;
   transition: border-color 0.2s, color 0.2s;
-}
-
-.filter-clear-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
 }
 
 .filter-results-count {
@@ -2393,11 +2337,6 @@ a.relationship-graph-node:hover circle {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.nav-menu-toggle:hover {
-  border-color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
-}
-
 .nav-menu-toggle span {
   display: block;
   width: 16px;
@@ -2449,11 +2388,6 @@ a.relationship-graph-node:hover circle {
   line-height: 1;
   cursor: pointer;
   transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.nav-menu-close:hover {
-  border-color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
 }
 
 .nav-menu-heading {
@@ -2524,11 +2458,6 @@ a.relationship-graph-node:hover circle {
 
 .nav-menu-expand[aria-expanded="true"]::before {
   transform: rotate(45deg);
-}
-
-.nav-menu-expand:hover,
-.nav-menu-expand:focus-visible {
-  background: var(--gold-glow);
 }
 
 .nav-menu-link[aria-current="page"] {
@@ -2609,12 +2538,6 @@ a.relationship-graph-node:hover circle {
   transform: rotate(-45deg);
 }
 
-.home-section-toggle:hover,
-.home-section-toggle:focus-visible {
-  border-color: var(--gold);
-  box-shadow: 0 0 12px var(--gold-glow);
-}
-
 .home-section .player-section-lead {
   margin-top: 4px;
 }
@@ -2630,7 +2553,6 @@ a.relationship-graph-node:hover circle {
 .home-section-body .card-grid {
   margin-top: 0;
 }
-
 
 body.nav-menu-open .nav-menu-overlay {
   opacity: 1;
@@ -3136,4 +3058,51 @@ body.nav-menu-open .nav-menu-panel {
 @media (max-width: 600px) {
   .craft-table { font-size: 0.85rem; }
   .craft-recipe { padding: 14px; }
+}
+
+/* ============================================================
+   Shared hover states
+   ============================================================ */
+
+/* Most controls answer the pointer in one of these few ways. They sit at
+   the end of the screen styles so they win over each control's own rules,
+   as they did when each control had its own copy. */
+
+/* Text turns gold */
+.character-btn:hover,
+.page-lead__crumb:hover,
+.page-lead__crumb:focus-visible,
+.back-link:hover,
+.section-link:hover,
+.item-pager__link:hover,
+.item-pager__link:focus-visible,
+.map-container__expand:hover,
+.filter-collapse-toggle:hover {
+  color: var(--gold);
+}
+
+/* Text and border turn gold */
+.logout-btn:hover,
+a.tag:hover,
+.filter-clear-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* Gold border with a soft glow */
+.nav-menu-toggle:hover,
+.nav-menu-close:hover,
+.home-section-toggle:hover,
+.home-section-toggle:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold-glow);
+}
+
+/* A faint gold wash behind the row */
+button.timeline-entry-toggle:hover,
+button.timeline-entry-toggle:focus-visible,
+.xp-table tbody tr:hover,
+.nav-menu-expand:hover,
+.nav-menu-expand:focus-visible {
+  background: var(--gold-glow);
 }
