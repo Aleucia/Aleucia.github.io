@@ -88,21 +88,19 @@ rules text misleads the reader, add a correction for that spell to
 
 ## Spell sigils
 
-The third notation, **Sigil**, follows one rule set for every spell but is
-drawn in the hand of the spell's school (`SIGIL_STYLES` in
-`assets/js/spell-sigil.js`): Necromancy is carved like Norse runes, its rim
-a runestone band spelling the spell's name in the Elder Futhark (`sigilRunes`),
-reddened with blood, its nodes standing stones cut with the death runes and
-the Helm of Awe behind. Illusion
-wavers, leaves faint after-images and frays into mist. Evocation crackles
-with lightning, burns with a crown of flame and is warped as if by heat.
-Abjuration is double-walled and battlemented, Conjuration chained with
-portal arches, Divination an astrolabe of eyes, Enchantment a vine of hearts
-and Transmutation a gear of alchemical elements. Read from the rim inwards:
+The third notation, **Sigil**, writes every spell by one rule set but draws
+it in the hand of the spell's school (`SIGIL_STYLES` in
+`assets/js/spell-sigil.js`). Illusion wavers, leaves faint after-images and
+frays into mist. Evocation crackles with lightning, burns with a crown of
+flame and is warped as if by heat. Abjuration is double-walled and
+battlemented, Conjuration chained with portal arches, Divination an
+astrolabe of eyes, Enchantment a vine of hearts and Transmutation a gear of
+alchemical elements. Necromancy is carved like Norse runes and has a layout
+of its own (below). Every other school reads from the rim inwards:
 
 | Mark | Means |
 | --- | --- |
-| Nodes on the rim (rune-stones, wisps, seals, …) | Level: one per level, none for a cantrip |
+| Nodes on the rim (wisps, seals, shields, …) | Level: one per level, none for a cantrip |
 | Mouth at 9 o'clock, hand at 3, diamond at 6 | Verbal, somatic, material (a filled diamond has a cost) |
 | Bands inside the rim | Duration: none instantaneous, 1 ≤ 1 minute, 2 ≤ 1 hour, 3 ≤ 1 day, 4 longer |
 | Tether down from the core to a crescent | Concentration |
@@ -111,6 +109,27 @@ and Transmutation a gear of alchemical elements. Read from the rim inwards:
 | Chevrons above the core | Range: none self, 1 touch, 2 ≤ 30 ft, 3 ≤ 60 ft, 4 ≤ 150 ft, 5 farther, 6 miles or sight |
 | Frame of the core | Casting time: ring action, double ring bonus action, barbed ring reaction, square minutes, hexagon hours; dotted halo ritual |
 | Sigil inside the core | The save (the glyph's save sigils) |
+
+### Necromancy: the Helm of Awe
+
+Nothing of a necromancy sigil reaches outside its circle, and every stroke
+is straight, as if carved. The rim is a runestone band spelling the spell's
+name in the Elder Futhark (`sigilRunes`), words parted by two dots; the
+**level** is the number of framed death-rune (inverted Algiz) cartouches set
+into it. Inside stands Ægishjálmur, the Helm of Awe. Each of its eight arms,
+clockwise from the top, carries one parameter: the shape at the arm's end
+says what kind, and the crossbars along it count.
+
+| Arm | End | Crossbars |
+| --- | --- | --- |
+| Top: casting time | trident action, fork bonus action, inward barb reaction, square minutes, diamond hours; two dots ritual | — |
+| Range | bar self, T touch, arrow feet, double arrow miles, sight or other | as the chevrons above (0–6) |
+| Right: area | octagon sphere, triangle cone, square cube, pillar cylinder, long T-topped staff line, star emanation, small diamond point, bar none | size: 1 ≤ 10 ft, 2 ≤ 20, 3 ≤ 30, 4 ≤ 60, 5 more |
+| Duration | zigzag instantaneous, fork lasting, barred diamond (an eye) concentration | as the bands above (0–4) |
+| Bottom: components | bar; runes along the arm: Ansuz (speech) verbal, Mannaz (the body) somatic, Fehu (wealth) material, framed when it has a cost | — |
+| Save | framed rune: Uruz Str, Ehwaz Dex, Eihwaz Con, Kaunan Int, Laguz Wis, Sowilo Cha, Thurisaz melee attack, Tiwaz ranged attack, Isa none | — |
+| Left: effect | framed rune: Hagalaz aggressive, Algiz defensive, Naudiz control, Raido mobility, Jera utility, Pertho summoning; two dots for half damage on a save | — |
+| Target | diamond creature, barred diamond one you can see, square objects, triangle area, bar self or none | one per target |
 
 The sigil reads the same attributes as the glyph (`spellGlyphAttributes`),
 so `spell-glyph.js` must load first and `GLYPH_OVERRIDES` correct both. The

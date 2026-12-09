@@ -83,7 +83,25 @@ describe("spell-sigil.js spellSigilSvg", () => {
     expect(sigilRunes("")).toEqual(["death"]);
     const svg = draw({ ...fireball, school: "Necromancy" });
     expect(svg.querySelector(".sigil-rim").innerHTML).toContain("M-4 10V-10M-4 -3L4 -9M-4 3L4 -3"); // Fehu, for the F of Fireball
-    expect(svg.querySelectorAll(".sigil-node")).toHaveLength(3);
+    expect(svg.querySelectorAll(".sigil-rim .sigil-node")).toHaveLength(3);
+  });
+
+  it("writes Necromancy on the Helm of Awe, one parameter per arm, nothing outside the circle", () => {
+    const svg = draw({ ...fireball, school: "Necromancy", concentration: true, duration: "Concentration, up to 1 minute" });
+    const arms = [...svg.querySelectorAll(".sigil-arm")];
+    expect(arms.map((a) => a.dataset.param)).toEqual(["casting time", "range", "area", "duration", "components", "save",
+      "effect", "target"]);
+    const bars = (param) => svg.querySelector(`.sigil-arm[data-param="${param}"]`).querySelectorAll(".sigil-bar").length;
+    expect(bars("range")).toBe(4);
+    expect(bars("area")).toBe(2);
+    expect(bars("duration")).toBe(1);
+    expect(svg.querySelector('.sigil-arm[data-param="duration"]').dataset.value).toBe("Concentration, Minutes");
+    expect([...svg.querySelectorAll(".sigil-rune")].map((r) => r.dataset.rune)).toEqual(["ansuz", "mannaz", "fehu"]);
+    expect(svg.querySelector('.sigil-arm[data-param="save"]').dataset.value).toBe("Dexterity");
+    // The shared marks are not drawn: the Helm says it all.
+    expect(svg.querySelector(".sigil-band, .sigil-chevron, .sigil-figure, .sigil-mark, .sigil-core, .sigil-tether")).toBeNull();
+    // Nothing runs off the rim: its only round marks are the two-dot word separators.
+    [...svg.querySelectorAll(".sigil-rim circle")].forEach((c) => expect(c.getAttribute("r")).toBe("1.8"));
   });
 
   it("produces a sigil for every spell in spells.json", () => {
