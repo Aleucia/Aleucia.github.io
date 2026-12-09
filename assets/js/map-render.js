@@ -14,14 +14,15 @@
  * conversion happens: image (x, y) -> Leaflet [imageHeight - y, x].
  */
 
-// Leaflet comes from a CDN. Loaded as an ordinary <script> it blocks the
-// whole page until unpkg answers, so a slow or stalled CDN request left
-// world.html stuck on its bare title even for an item, which has no map.
-// Pages that only sometimes show a map (world.html) call loadLeaflet() when
+// Leaflet is served from this site (assets/vendor/leaflet, version 1.9.4)
+// rather than unpkg, whose stalls once left world.html stuck on its bare
+// title even for an item, which has no map. Loaded as an ordinary <script>
+// it would still make every page wait for it, needed or not, so pages
+// that only sometimes show a map (world.html) call loadLeaflet() when
 // they need one instead; it resolves once `L` exists, or rejects after
 // LEAFLET_TIMEOUT_MS so a hung request can't keep the map spinning forever.
 const LEAFLET_VERSION = "1.9.4";
-const LEAFLET_BASE = "https://unpkg.com/leaflet@" + LEAFLET_VERSION + "/dist/";
+const LEAFLET_BASE = "assets/vendor/leaflet/";
 const LEAFLET_TIMEOUT_MS = 15000;
 let leafletPromise = null;
 
@@ -32,14 +33,14 @@ function loadLeaflet() {
   if (!document.querySelector('link[data-leaflet]')) {
     const css = document.createElement("link");
     css.rel = "stylesheet";
-    css.href = LEAFLET_BASE + "leaflet.css";
+    css.href = LEAFLET_BASE + "leaflet.css?v=" + LEAFLET_VERSION;
     css.setAttribute("data-leaflet", "");
     document.head.appendChild(css);
   }
 
   leafletPromise = new Promise(function (resolve, reject) {
     const script = document.createElement("script");
-    script.src = LEAFLET_BASE + "leaflet.js";
+    script.src = LEAFLET_BASE + "leaflet.js?v=" + LEAFLET_VERSION;
     script.async = true;
     const timer = setTimeout(function () { fail(new Error("Leaflet timed out")); }, LEAFLET_TIMEOUT_MS);
     function fail(err) {

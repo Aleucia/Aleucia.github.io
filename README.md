@@ -17,7 +17,7 @@ title: Equipment            # tab title, after "Aleucia — "
 back_href: home.html        # optional "← Back to …" link
 back_label: Home
 wide: true                  # optional: the wider page-content--wide column
-leaflet: true               # optional: loads Leaflet for maps
+leaflet: true               # optional: loads Leaflet (assets/vendor/leaflet) for maps
 fonts: [ "Caveat:wght@400" ]  # optional extra Google Fonts families
 styles: [ assets/css/books.css?v=2 ]  # optional extra stylesheets
 body_class: books-body      # optional
