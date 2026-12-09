@@ -77,9 +77,12 @@ remembers the choice. Glyphs are drawn in the page by
 `assets/js/spell-glyph.js`, so there is nothing to build or commit. The
 spell's level picks the ornament, the three inner circles hold its school,
 save and effect, and the outer ring carries components, area, duration,
-range, target and casting time. The inner sigils are drawn as SVG paths
-(`GLYPH_SIGILS` in `spell-glyph.js`), not taken from a font, so they look
-the same on every device.
+range, target and casting time. Every sigil is drawn as an SVG path
+(`GLYPH_SIGILS` and `GLYPH_RING_SIGILS` in `spell-glyph.js`), not taken from
+a font, so glyphs look the same on every device. Counts on the ring (range
+in feet, area size, duration) are written as Cistercian numerals: one staff
+with a digit in each corner, units top right, tens top left, hundreds bottom
+right, thousands bottom left.
 
 `spells.json` has no save, effect or target, so those (and the area) are read
 from the rules text; the glyph's `<desc>` lists the values used. When the

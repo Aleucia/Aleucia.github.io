@@ -6,42 +6,16 @@
 //   pentagram tier from 4th level, a ticked outer ring at 8th and corner
 //   brackets at 9th.
 // * Three inner circles hold the school, save and effect as drawn sigils.
-// * Six symbols are written around the outer ring, clockwise from the top:
-//   components, area, duration, range, target, casting time (action).
+// * Six groups of sigils are drawn around the outer ring, clockwise from the top:
+//   components, area, duration, range, target, casting time (action). Counts
+//   are written as Cistercian numerals.
 //
 // spells.json has no save, effect or target fields, so those - like the
 // area of effect - are read from the rules text. spellGlyphAttributes()
 // returns everything that was used, and the SVG's <desc> lists it.
 //
 // The glyph is drawn inline (not as an <img>) with currentColor, so it takes
-// the page's colours and fonts; the filled circles use --glyph-bg.
-
-const GLYPH_SYMBOLS = {
-  action: {
-    "Reaction": "↯", "Bonus Action": "→", "Action": "⇒", "Minutes": "◷", "Hours": "🝮"
-  },
-  ritual: "⌬",
-  range: {
-    "Self": "§", "Touch": "☞", "Feet": "φ", "Miles": "μ", "Sight": "𓂀", "Special": "ß"
-  },
-  area: {
-    "None": "∅", "Target": "⊹", "Point": "⋄", "Line": "|", "Burst": "🝊", "Cone": "△",
-    "Cube": "◻", "Cylinder": "⌭", "Sphere": "◯"
-  },
-  verbal: "⍱",
-  somatic: "🜔",
-  material: { "None": "", "Material": "🝗", "Expensive Material": "🝗¤" },
-  focus: { "None": "", "Focus": "∮", "Expensive Focus": "∮¤" },
-  duration: {
-    "Instantaneous": "ϟ", "Rounds": "↻", "Minutes": "◷", "Hours": "🝮", "Days": "🝰",
-    "Indefinite": "∞", "Special": "ß"
-  },
-  concentration: "☾",
-  target: {
-    "None": "∅", "Self": "§", "Target(s)": "⊹", "Area": "⛶", "Objects": "❐", "Creature": "🜶",
-    "You can see": "∢", "Can understand you": "⛤", "Choose": "∵"
-  }
-};
+// the page's colour; the filled circles use --glyph-bg.
 
 // The three inner circles hold drawn sigils rather than font characters:
 // each is a stroked path in a 40-unit box centred on its circle, built from
@@ -206,6 +180,174 @@ const GLYPH_SIGILS = {
 // The mark for an effect that still lands on a successful save: a half-filled
 // seal on the rim of the effect's circle.
 const GLYPH_PARTIAL_SIGIL = { d: sgRing(0, 0, 7), half: true };
+
+const GLYPH_NONE_SIGIL = { d: sgRing(0, 0, 13) + sgLine(-14, 14, 14, -14) };
+const GLYPH_SELF_SIGIL = { d: sgRing(0, 0, 13), dots: [[0, 0, 4]] };
+const GLYPH_CROSSHAIR_SIGIL = {
+  d: [sgRing(0, 0, 9), sgLine(0, -17, 0, -12), sgLine(0, 12, 0, 17), sgLine(-17, 0, -12, 0), sgLine(12, 0, 17, 0)].join(""),
+  dots: [[0, 0, 2.5]]
+};
+const GLYPH_EYE = sgArc(-17, 0, 17, 0, 22, 1) + sgArc(-17, 0, 17, 0, 22, 0) + sgRing(0, 0, 5);
+const GLYPH_SPIRAL = "M0 0a3 3 0 0 1 6 0a6 6 0 0 1 -12 0a9 9 0 0 1 18 0a12 12 0 0 1 -24 0";
+const GLYPH_HOURGLASS = {
+  d: [sgPoly([[-9, -15], [9, -15], [-9, 15], [9, 15]], true), sgLine(-13, -15, 13, -15), sgLine(-13, 15, 13, 15)].join(""),
+  dots: [[0, 11, 2.5]]
+};
+// The sun on the horizon.
+const GLYPH_RISING_SUN = {
+  d: [sgArc(-8, 7, 8, 7, 8, 1), sgLine(-18, 7, 18, 7)].concat([-90, -45, -135, -15, -165].map(function (deg) {
+    const a = deg * Math.PI / 180;
+    return sgLine(glyphFmt(12 * Math.cos(a)), glyphFmt(7 + 12 * Math.sin(a)),
+      glyphFmt(18 * Math.cos(a)), glyphFmt(7 + 18 * Math.sin(a)));
+  })).join("")
+};
+function sgStar(points, outer, inner) {
+  const pts = [];
+  for (let i = 0; i < points * 2; i++) {
+    const a = (i * 180 / points - 90) * Math.PI / 180, r = i % 2 ? inner : outer;
+    pts.push([glyphFmt(r * Math.cos(a)), glyphFmt(r * Math.sin(a))]);
+  }
+  return sgPoly(pts, true);
+}
+
+// The sigils written around the outer ring, in the same 40-unit box.
+const GLYPH_RING_SIGILS = {
+  // A mouth and the sound leaving it.
+  verbal: {
+    d: [sgArc(-5, -6, -5, 6, 8, 1), sgArc(2, -11, 2, 11, 13, 1), sgArc(9, -16, 9, 16, 18, 1)].join(""),
+    dots: [[-13, 0, 3]]
+  },
+  // The open hand.
+  somatic: {
+    d: [sgArc(-9, 3, 9, 3, 9, 0), sgLine(-9, 3, -14, -9), sgLine(-3, 2, -4, -16), sgLine(3, 2, 4, -16),
+      sgLine(9, 3, 14, -9), sgLine(8, 8, 17, 4)].join("")
+  },
+  // The flask.
+  material: {
+    d: [sgPoly([[-3, -16], [-3, -6], [-12, 14], [12, 14], [3, -6], [3, -16]], false), sgLine(-6, -16, 6, -16),
+      sgLine(-8, 6, 8, 6)].join("")
+  },
+  // The cut gem: a costly material or focus.
+  costly: {
+    d: [sgPoly([[-11, -5], [-5, -12], [5, -12], [11, -5], [0, 13]], true), sgLine(-11, -5, 11, -5),
+      sgLine(-4, -5, 0, 13), sgLine(4, -5, 0, 13)].join("")
+  },
+  // The orb on its staff.
+  focus: { d: [sgRing(0, -10, 6), sgLine(0, -4, 0, 17), sgLine(-5, 12, 5, 12)].join("") },
+  // The candle: a mind held on the spell.
+  concentration: {
+    d: ["M0 -18C7 -10 6 -3 0 -1C-6 -3 -7 -10 0 -18Z", sgPoly([[-5, 3], [5, 3], [5, 17], [-5, 17]], true)].join("")
+  },
+  // A ring of candles.
+  ritual: {
+    d: sgRing(0, 0, 6),
+    dots: [0, 72, 144, 216, 288].map(function (deg) {
+      const a = (deg - 90) * Math.PI / 180;
+      return [glyphFmt(14 * Math.cos(a)), glyphFmt(14 * Math.sin(a)), 2.5];
+    })
+  },
+  area: {
+    "None": GLYPH_NONE_SIGIL,
+    "Target": GLYPH_CROSSHAIR_SIGIL,
+    "Point": { d: sgPoly([[0, -10], [10, 0], [0, 10], [-10, 0]], true), dots: [[0, 0, 2.5]] },
+    "Line": { d: [sgLine(-15, 0, 17, 0), sgLine(17, 0, 11, -5), sgLine(17, 0, 11, 5)].join(""), dots: [[-16, 0, 3]] },
+    "Burst": {
+      d: [0, 45, 90, 135, 180, 225, 270, 315].map(function (deg) {
+        const a = deg * Math.PI / 180;
+        return sgLine(glyphFmt(7 * Math.cos(a)), glyphFmt(7 * Math.sin(a)), glyphFmt(16 * Math.cos(a)),
+          glyphFmt(16 * Math.sin(a)));
+      }).join(""),
+      dots: [[0, 0, 3.5]]
+    },
+    "Cone": { d: [sgPoly([[14, -13], [-15, 0], [14, 13]], false), sgArc(14, -13, 14, 13, 18, 1)].join(""), dots: [[-15, 0, 2.5]] },
+    "Cube": {
+      d: [sgPoly([[-12, -6], [6, -6], [6, 12], [-12, 12]], true), sgPoly([[-12, -6], [-6, -12], [12, -12], [12, 6], [6, 12]], false),
+        sgLine(12, -12, 6, -6)].join("")
+    },
+    "Cylinder": {
+      d: ["M-11 -10a11 4 0 1 0 22 0a11 4 0 1 0 -22 0", sgLine(-11, -10, -11, 10), sgLine(11, -10, 11, 10),
+        "M-11 10a11 4 0 0 0 22 0"].join("")
+    },
+    "Sphere": { d: [sgRing(0, 0, 15), "M-15 0a15 5 0 1 0 30 0"].join("") }
+  },
+  duration: {
+    "Instantaneous": { d: sgPoly([[5, -18], [-6, 1], [3, 1], [-5, 18]], false) + sgLine(-5, 18, -6, 11) + sgLine(-5, 18, 1, 14) },
+    "Rounds": { d: [sgArc(14.1, 5.1, 7.5, -13, 15, 1, true), sgLine(7.5, -13, 0.3, -12.5), sgLine(7.5, -13, 4.3, -19.5)].join("") },
+    "Minutes": GLYPH_HOURGLASS,
+    "Hours": GLYPH_RISING_SUN,
+    // Sun and moon: a day and a night.
+    "Days": { d: [sgRing(-7, 0, 8), sgCrescent(9, 0, 9, 180)].join(""), dots: [[-7, 0, 2.5]] },
+    "Indefinite": { d: "M0 0C5 -9 17 -9 17 0C17 9 5 9 0 0C-5 -9 -17 -9 -17 0C-17 9 -5 9 0 0" },
+    "Special": { d: GLYPH_SPIRAL }
+  },
+  range: {
+    "Self": GLYPH_SELF_SIGIL,
+    // A fingertip meeting an orb.
+    "Touch": { d: [sgRing(9, -9, 6), "M-16 16Q-8 2 3 -4", sgLine(-16, 16, -10, 4)].join("") },
+    // A footprint.
+    "Feet": {
+      d: "M-6 5a6 10 0 1 0 12 0a6 10 0 1 0 -12 0",
+      dots: [[-6, -10, 2], [-2, -13, 2.2], [3, -13, 2.2], [7, -10, 2]]
+    },
+    // The far mountains.
+    "Miles": { d: [sgPoly([[-18, 12], [-7, -8], [0, 3], [7, -13], [18, 12]], false), sgLine(-18, 12, 18, 12)].join("") },
+    "Sight": { d: GLYPH_EYE, dots: [[0, 0, 2.5]] },
+    "Special": { d: GLYPH_SPIRAL }
+  },
+  target: {
+    "None": GLYPH_NONE_SIGIL,
+    "Self": GLYPH_SELF_SIGIL,
+    "Target(s)": GLYPH_CROSSHAIR_SIGIL,
+    "Area": { d: "M-14 -6V-14H-6M6 -14H14V-6M14 6V14H6M-6 14H-14V6", dots: [[0, 0, 2.5]] },
+    // The chest.
+    "Objects": { d: [sgPoly([[-14, -3], [14, -3], [14, 14], [-14, 14]], true), sgArc(-14, -3, 14, -3, 16, 1)].join(""), dots: [[0, 3, 2.5]] },
+    // A figure.
+    "Creature": { d: [sgRing(0, -9, 6), sgArc(-13, 17, 13, 17, 13, 1)].join("") },
+    // The lashed eye.
+    "You can see": {
+      d: [GLYPH_EYE, sgLine(-8, 6.5, -11, 12), sgLine(0, 8, 0, 14), sgLine(8, 6.5, 11, 12)].join(""),
+      dots: [[0, 0, 2.5]]
+    },
+    // A figure that hears.
+    "Can understand you": {
+      d: [sgRing(-6, -8, 5), sgArc(-16, 17, 4, 17, 10, 1), sgArc(4, -13, 4, -3, 6, 1), sgArc(9, -17, 9, 1, 10, 1)].join("")
+    },
+    // Three, one of them marked.
+    "Choose": { d: sgRing(0, -9, 6.5), dots: [[0, -9, 2.5], [-10, 8, 2.5], [10, 8, 2.5]] }
+  },
+  action: {
+    // The star with a spiral heart.
+    "Action": { d: [sgStar(8, 18, 9), "M0 0a2 2 0 0 1 4 0a4 4 0 0 1 -8 0"].join("") },
+    "Bonus Action": { d: sgStar(4, 17, 5) },
+    // A strike turned back from a wall.
+    "Reaction": {
+      d: [sgLine(9, -17, 9, 17), sgPoly([[-17, -12], [6, 0], [-17, 12]], false), sgLine(-17, 12, -12, 5),
+        sgLine(-17, 12, -9, 13)].join("")
+    },
+    "Minutes": GLYPH_HOURGLASS,
+    "Hours": GLYPH_RISING_SUN
+  }
+};
+
+// Counts are written in Cistercian numerals: one staff with a digit in each
+// corner (units top right, tens top left, hundreds bottom right, thousands
+// bottom left), so any count up to 9999 is a single narrow rune.
+const GLYPH_CISTERCIAN = [
+  [], [[0, 0, 1, 0]], [[0, 1, 1, 1]], [[0, 0, 1, 1]], [[0, 1, 1, 0]], [[0, 0, 1, 0], [0, 1, 1, 0]],
+  [[1, 0, 1, 1]], [[0, 0, 1, 0], [1, 0, 1, 1]], [[0, 1, 1, 1], [1, 0, 1, 1]],
+  [[0, 0, 1, 0], [0, 1, 1, 1], [1, 0, 1, 1]]
+];
+function glyphNumeral(n) {
+  const w = 8, h = 9, top = 16;
+  const parts = [sgLine(0, -top, 0, top)];
+  String(Math.max(1, Math.min(9999, Math.round(n)))).split("").reverse().forEach(function (digit, place) {
+    const sx = place % 2 ? -1 : 1, sy = place > 1 ? -1 : 1;
+    GLYPH_CISTERCIAN[+digit].forEach(function (seg) {
+      parts.push(sgLine(sx * seg[0] * w, sy * (seg[1] * h - top), sx * seg[2] * w, sy * (seg[3] * h - top)));
+    });
+  });
+  return { d: parts.join(""), numeral: true };
+}
 
 const GLYPH_NUMBER_WORDS = {
   a: 1, an: 1, the: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8,
@@ -373,27 +515,31 @@ function spellGlyphAttributes(spell) {
   }, GLYPH_OVERRIDES[slug] || {});
 }
 
-// The ring text for one attribute: an optional count, then its symbol.
-function glyphWithCount(attr, symbols) {
-  return (attr.count ? String(attr.count) : "") + symbols[attr.value];
-}
-
-function spellGlyphSymbols(attrs) {
+// What each ring slot spells out, as sigil names in reading order; a count
+// is written "#n" and drawn as a Cistercian numeral before its sigil.
+function spellGlyphRing(attrs) {
+  const withCount = function (attr, kind) {
+    return (attr.count ? ["#" + attr.count] : []).concat(kind + ":" + attr.value);
+  };
   const c = attrs.components;
   return {
     components: [
-      c.verbal ? GLYPH_SYMBOLS.verbal : "",
-      c.somatic ? GLYPH_SYMBOLS.somatic : "",
-      GLYPH_SYMBOLS.material[c.material],
-      GLYPH_SYMBOLS.focus[c.focus]
-    ].filter(Boolean).join(" "),
-    area: glyphWithCount(attrs.area, GLYPH_SYMBOLS.area),
-    duration: (attrs.concentration ? GLYPH_SYMBOLS.concentration : "") +
-      glyphWithCount(attrs.duration, GLYPH_SYMBOLS.duration),
-    range: glyphWithCount(attrs.range, GLYPH_SYMBOLS.range),
-    target: glyphWithCount(attrs.target, GLYPH_SYMBOLS.target),
-    action: glyphWithCount(attrs.action, GLYPH_SYMBOLS.action) + (attrs.ritual ? GLYPH_SYMBOLS.ritual : "")
+      c.verbal ? "verbal" : "", c.somatic ? "somatic" : "",
+      c.material !== "None" ? "material" : "", c.material === "Expensive Material" ? "costly" : "",
+      c.focus !== "None" ? "focus" : "", c.focus === "Expensive Focus" ? "costly" : ""
+    ].filter(Boolean),
+    area: withCount(attrs.area, "area"),
+    duration: (attrs.concentration ? ["concentration"] : []).concat(withCount(attrs.duration, "duration")),
+    range: withCount(attrs.range, "range"),
+    target: withCount(attrs.target, "target"),
+    action: withCount(attrs.action, "action").concat(attrs.ritual ? ["ritual"] : [])
   };
+}
+
+function glyphRingSigil(name) {
+  if (name.charAt(0) === "#") return glyphNumeral(+name.slice(1));
+  const parts = name.split(":");
+  return parts.length > 1 ? GLYPH_RING_SIGILS[parts[0]][parts[1]] : GLYPH_RING_SIGILS[name];
 }
 
 function glyphFmt(n) {
@@ -494,15 +640,17 @@ function glyphDescribe(attrs) {
 const GLYPH_SEAL_RADIUS = 42;
 const GLYPH_SIGIL_SCALE = 1.4;
 
-// One sigil, drawn centred on (cx, cy).
-function glyphSigil(sigil, name, cx, cy) {
+// One sigil, drawn centred on (cx, cy), scaled and turned by `deg`.
+function glyphSigil(sigil, name, cx, cy, scale, deg) {
+  scale = scale || GLYPH_SIGIL_SCALE;
   const parts = ['<g class="glyph-sigil" data-sigil="' + glyphEscape(name) + '" transform="translate(' +
-    glyphFmt(cx) + " " + glyphFmt(cy) + ") scale(" + GLYPH_SIGIL_SCALE + ')">'];
+    glyphFmt(cx) + " " + glyphFmt(cy) + ")" + (deg ? " rotate(" + glyphFmt(deg) + ")" : "") +
+    " scale(" + scale + ')">'];
   if (sigil.half) {
     parts.push('<circle r="7" stroke-width="2" class="glyph-fill"/>',
       '<path d="M-7 0A7 7 0 0 0 7 0Z" fill="currentColor" stroke="none"/>');
   }
-  parts.push('<path fill="none" stroke-width="2" stroke-linejoin="round" d="' + sigil.d + '"/>');
+  parts.push('<path fill="none" stroke-width="' + glyphFmt(2.8 / scale) + '" stroke-linejoin="round" d="' + sigil.d + '"/>');
   (sigil.dots || []).forEach(function (dot) {
     parts.push('<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="' + dot[2] + '" fill="currentColor" stroke="none"/>');
   });
@@ -510,20 +658,34 @@ function glyphSigil(sigil, name, cx, cy) {
   return parts.join("");
 }
 
-// The glyph as an SVG string. `uid` keeps the ring path's id unique when
-// several glyphs share a page.
+// The ring's sigils sit on a circle of this radius, each turned to face
+// outward, at this scale and spacing (in glyph units along the ring).
+const GLYPH_RING_RADIUS = 230;
+const GLYPH_RING_SCALE = 0.84;
+const GLYPH_RING_ADVANCE = 35;
+const GLYPH_NUMERAL_ADVANCE = 20;
+
+function glyphRingSlot(slot, names, centreDeg) {
+  const advances = names.map(function (n) { return n.charAt(0) === "#" ? GLYPH_NUMERAL_ADVANCE : GLYPH_RING_ADVANCE; });
+  let offset = -advances.reduce(function (a, b) { return a + b; }, 0) / 2;
+  const items = names.map(function (name, i) {
+    const deg = centreDeg + (offset + advances[i] / 2) / GLYPH_RING_RADIUS * 180 / Math.PI;
+    offset += advances[i];
+    const a = deg * Math.PI / 180;
+    return glyphSigil(glyphRingSigil(name), name, 300 + GLYPH_RING_RADIUS * Math.sin(a),
+      300 - GLYPH_RING_RADIUS * Math.cos(a), GLYPH_RING_SCALE, deg);
+  });
+  return '<g class="glyph-ring-slot" data-slot="' + slot + '">' + items.join("") + "</g>";
+}
+
+// The glyph as an SVG string. (`uid` is accepted for older callers; the
+// glyph no longer needs a unique id.)
 function spellGlyphSvg(spell, uid) {
   const attrs = spellGlyphAttributes(spell);
-  const symbols = spellGlyphSymbols(attrs);
-  const id = "glyph-ring-" + String(uid || "x").replace(/[^A-Za-z0-9_-]/g, "-");
-
+  const slots = spellGlyphRing(attrs);
   const ring = [
-    ["components", 8.333], ["area", 25], ["duration", 41.667],
-    ["range", 58.333], ["target", 75], ["action", 91.667]
-  ].map(function (slot) {
-    return '<text class="glyph-ring-text" font-size="28"><textPath href="#' + id + '" startOffset="' + slot[1] +
-      '%" text-anchor="middle" dominant-baseline="middle">' + glyphEscape(symbols[slot[0]]) + "</textPath></text>";
-  });
+    ["components", 30], ["area", 90], ["duration", 150], ["range", 210], ["target", 270], ["action", 330]
+  ].map(function (slot) { return glyphRingSlot(slot[0], slots[slot[0]], slot[1]); });
 
   const inner = [
     ["school", attrs.school, 300, 184.53], ["save", attrs.save.value, 200, 357.735],
@@ -541,7 +703,6 @@ function spellGlyphSvg(spell, uid) {
     '<svg class="spell-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">',
     "<title>" + glyphEscape(spell.name || "Spell") + " spell glyph</title>",
     "<desc>" + glyphEscape(glyphDescribe(attrs)) + "</desc>",
-    '<path id="' + id + '" fill="none" stroke="none" d="M 300,70 A 230,230 0 1,1 300,530 A 230,230 0 1,1 300,70"/>',
     '<g stroke="currentColor" stroke-linecap="round">',
     glyphCircle(300, 300, 200, 3),
     // The hexagram: two triangles inscribed in the main circle.
@@ -549,8 +710,6 @@ function spellGlyphSvg(spell, uid) {
     glyphPolygon([[100, 300], [400, 126.795], [400, 473.205]], 1.5),
     glyphLevelGeometry(attrs.level).join(""),
     inner.join(""),
-    "</g>",
-    '<g fill="currentColor" stroke="none">',
     ring.join(""),
     "</g>",
     "</svg>"

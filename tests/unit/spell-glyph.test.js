@@ -41,9 +41,10 @@ describe("spell-glyph.js spellGlyphAttributes", () => {
     expect(a.components.material).toBe("Expensive Material");
     expect(a.duration).toEqual({ value: "Minutes", count: 10 });
     expect(a.effect.value).toBe("Summoning");
-    const symbols = spellGlyphSymbols(a);
-    expect(symbols.action).toBe("1🝮⌬");
-    expect(symbols.duration).toBe("☾10◷");
+    const ring = spellGlyphRing(a);
+    expect(ring.action).toEqual(["#1", "action:Hours", "ritual"]);
+    expect(ring.duration).toEqual(["concentration", "#10", "duration:Minutes"]);
+    expect(ring.components).toEqual(["verbal", "somatic", "material", "costly"]);
     expect(spellGlyphAttributes({ name: "Shield", level: 1, castingTime: "1 Reaction" }).action.value).toBe("Reaction");
   });
 
@@ -54,8 +55,22 @@ describe("spell-glyph.js spellGlyphAttributes", () => {
   });
 });
 
+describe("spell-glyph.js glyphNumeral", () => {
+  it("writes counts as Cistercian numerals, one corner per digit", () => {
+    // 1: a bar from the staff's top to the right; 10: the same to the left;
+    // 100: from its foot to the right; 1000: from its foot to the left.
+    expect(glyphNumeral(1).d).toBe("M0 -16L0 16M0 -16L8 -16");
+    expect(glyphNumeral(10).d).toBe("M0 -16L0 16M0 -16L-8 -16");
+    expect(glyphNumeral(100).d).toBe("M0 -16L0 16M0 16L8 16");
+    expect(glyphNumeral(1000).d).toBe("M0 -16L0 16M0 16L-8 16");
+    // 6 is the detached upright; 150 is 5 tens and 1 hundred.
+    expect(glyphNumeral(6).d).toBe("M0 -16L0 16M8 -16L8 -7");
+    expect(glyphNumeral(150).d).toBe("M0 -16L0 16M0 -16L-8 -16M0 -7L-8 -16M0 16L8 16");
+  });
+});
+
 describe("spell-glyph.js spellGlyphSvg", () => {
-  it("draws the level's tiers, the inner symbols and the ring text", () => {
+  it("draws the level's tiers, the inner sigils and the ring", () => {
     const host = document.createElement("div");
     host.innerHTML = spellGlyphSvg(fireball, fireball.id);
     const svg = host.querySelector("svg.spell-glyph");
@@ -63,13 +78,16 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     expect(svg.querySelector("desc").textContent).toContain("Save: Dexterity");
     // Level 3: tier 1 plus the bottom and two side intermediate circles.
     expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3 + 3);
-    expect([...svg.querySelectorAll(".glyph-sigil")].map((g) => g.dataset.sigil))
+    expect([...svg.querySelectorAll(".glyph-sigil")].filter((g) => !g.closest(".glyph-ring-slot")).map((g) => g.dataset.sigil))
       .toEqual(["school Evocation", "save Dexterity", "effect Aggressive", "partial"]);
     svg.querySelectorAll(".glyph-sigil path").forEach((path) => expect(path.getAttribute("d")).not.toMatch(/NaN|undefined/));
-    const ring = [...svg.querySelectorAll("textPath")];
-    expect(ring.map((t) => t.textContent)).toEqual(["⍱ 🜔 🝗", "20◯", "ϟ", "150φ", "⛶", "⇒"]);
-    const pathId = svg.querySelector("path[id]").id;
-    ring.forEach((t) => expect(t.getAttribute("href")).toBe("#" + pathId));
+    const ring = [...svg.querySelectorAll(".glyph-ring-slot")].map((slot) =>
+      [...slot.querySelectorAll(".glyph-sigil")].map((g) => g.dataset.sigil));
+    expect(ring).toEqual([
+      ["verbal", "somatic", "material"], ["#20", "area:Sphere"], ["duration:Instantaneous"],
+      ["#150", "range:Feet"], ["target:Area"], ["action:Action"]
+    ]);
+    expect(svg.querySelector("text")).toBeNull();
   });
 
   it("produces a glyph for every spell in spells.json", () => {
@@ -77,9 +95,10 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     spells.forEach((spell) => {
       const host = document.createElement("div");
       host.innerHTML = spellGlyphSvg(spell, spell.id);
-      expect(host.querySelectorAll("textPath"), spell.name).toHaveLength(6);
+      expect(host.querySelectorAll(".glyph-ring-slot"), spell.name).toHaveLength(6);
+      host.querySelectorAll("path").forEach((path) => expect(path.getAttribute("d"), spell.name).not.toMatch(/NaN|undefined/));
       expect(host.textContent, spell.name).not.toContain("undefined");
-      expect(host.querySelectorAll(".glyph-sigil").length, spell.name).toBeGreaterThanOrEqual(spell.school ? 3 : 2);
+      expect(host.querySelectorAll(".glyph-sigil").length, spell.name).toBeGreaterThanOrEqual(spell.school ? 9 : 8);
     });
   });
 });
