@@ -19,10 +19,10 @@ beforeEach(() => {
   loadScript("assets/js/content-store.js", { expose: ["ContentStore"] });
   loadScript("assets/js/character-page.js", { expose: ["CHARACTER_PAGE_SECTIONS"] });
   loadScript("assets/js/person-card.js");
-  loadScript("assets/js/player-page.js", { expose: ["PLAYER_PAGE_PREVIEW_SIZE", "PLAYER_SECTION_PREVIEWS"] });
+  loadScript("assets/js/character-overview.js", { expose: ["OVERVIEW_PREVIEW_SIZE", "OVERVIEW_SECTION_PREVIEWS"] });
 });
 
-describe("player-page.js randomSubset", () => {
+describe("character-overview.js randomSubset", () => {
   it("returns at most `count` distinct elements from the list", () => {
     const list = [1, 2, 3, 4, 5, 6];
     const picked = randomSubset(list, 3);
@@ -51,9 +51,9 @@ describe("player-page.js randomSubset", () => {
   });
 });
 
-describe("player-page.js playerHeroFacts", () => {
+describe("character-overview.js overviewHeroFacts", () => {
   it("lists only the facts set on the profile, leaving out combat stats", () => {
-    const facts = playerHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", ac: 15, hp: 50, maxHp: 71, passivePerception: 13 });
+    const facts = overviewHeroFacts({ player: "Bex", race: "Elf", level: 4, gender: "", ac: 15, hp: 50, maxHp: 71, passivePerception: 13 });
     expect(facts).toEqual([
       ["Player", "Bex"],
       ["Race", "Elf"],
@@ -62,14 +62,14 @@ describe("player-page.js playerHeroFacts", () => {
   });
 });
 
-describe("player-page.js playerSectionKeys", () => {
+describe("character-overview.js overviewSectionKeys", () => {
   it("only includes the spell book for spellcasters", () => {
-    expect(playerSectionKeys(false)).not.toContain("spellbook");
-    expect(playerSectionKeys(true)).toContain("spellbook");
+    expect(overviewSectionKeys(false)).not.toContain("spellbook");
+    expect(overviewSectionKeys(true)).toContain("spellbook");
   });
 });
 
-describe("player-page.js buildItemCard", () => {
+describe("character-overview.js buildItemCard", () => {
   it("shows a thumbnail with the name, type and sub type", () => {
     const card = buildItemCard({ id: "i1", name: "Ring", image: "assets/ring.png", itemType: ["Equipment"], itemSubType: ["Ring"] });
     expect(card.className).toBe("card card--item");
@@ -85,27 +85,33 @@ describe("player-page.js buildItemCard", () => {
   });
 });
 
-describe("player-page.js buildPlayerSection", () => {
+describe("character-overview.js buildOverviewSection", () => {
   it("renders a heading, a preview capped at the preview size, and a button to the sub-page", () => {
     const items = [1, 2, 3, 4, 5].map((n) => ({ id: "i" + n, name: "Item " + n }));
-    const section = buildPlayerSection("items", profileWith({ items }));
+    const section = buildOverviewSection("items", profileWith({ items }));
 
     expect(section.querySelector(".player-section-title").textContent).toBe("Inventory");
-    expect(section.querySelectorAll(".card")).toHaveLength(PLAYER_PAGE_PREVIEW_SIZE);
+    expect(section.querySelectorAll(".card")).toHaveLength(OVERVIEW_PREVIEW_SIZE);
     const button = section.querySelector(".player-section-btn");
     expect(button.getAttribute("href")).toBe("character.html?section=items");
   });
 
   it("shows an empty state when the section has no content", () => {
-    const section = buildPlayerSection("quests", profileWith({}));
+    const section = buildOverviewSection("quests", profileWith({}));
     expect(section.querySelector(".empty-state")).not.toBeNull();
     expect(section.querySelector(".player-section-btn").getAttribute("href")).toBe("character.html?section=quests");
+  });
+
+  it("keeps another character's ?character= on the button", () => {
+    const section = buildOverviewSection("quests", profileWith({}), "ser-gillard");
+    expect(section.querySelector(".player-section-btn").getAttribute("href"))
+      .toBe("character.html?character=ser-gillard&section=quests");
   });
 
   it("previews relationships as labelled tags", () => {
     const profile = profileWith({});
     profile.relationships.ally = ["Tom"];
-    const section = buildPlayerSection("relationships", profile);
+    const section = buildOverviewSection("relationships", profile);
     expect([...section.querySelectorAll(".tag")].map((t) => t.textContent)).toEqual(["Tom · Ally"]);
   });
 
@@ -116,7 +122,7 @@ describe("player-page.js buildPlayerSection", () => {
       name: "Tom", href: "world.html?table=npcs&id=tom", image: null,
       species: "Elf", gender: "Male", age: "Adult", occupation: "Smith", label: "Ally",
     }];
-    const section = buildPlayerSection("relationships", profile);
+    const section = buildOverviewSection("relationships", profile);
     const card = section.querySelector(".card--person-media");
     expect(card.querySelector(".card-title").textContent).toBe("Tom");
     expect(card.querySelector(".card-media-fact--always").textContent).toBe("Smith");
@@ -126,28 +132,28 @@ describe("player-page.js buildPlayerSection", () => {
 
   it("shows the two most recent journal entries in chronological order", () => {
     const timeline = [0, 1, 2, 3].map((n) => ({ heading: "Session " + n, text: "..." }));
-    const section = buildPlayerSection("timeline", profileWith({ timeline }));
+    const section = buildOverviewSection("timeline", profileWith({ timeline }));
     const headings = [...section.querySelectorAll(".timeline-entry-heading")].map((h) => h.textContent);
     expect(headings).toEqual(["Session 2", "Session 3"]);
   });
 });
 
-describe("player-page.js spell book preview", () => {
+describe("character-overview.js spell book preview", () => {
   it("shows an empty state with no spells", () => {
-    const section = buildPlayerSection("spellbook", profileWith({}));
+    const section = buildOverviewSection("spellbook", profileWith({}));
     expect(section.querySelector(".empty-state")).not.toBeNull();
   });
 
   it("lists every prepared spell, and only those", () => {
     const spells = [1, 2, 3, 4, 5].map((n) => ({ id: "s" + n, name: "Spell " + n, level: 1, prepared: n !== 3 }));
-    const section = buildPlayerSection("spellbook", profileWith({ spells }));
+    const section = buildOverviewSection("spellbook", profileWith({ spells }));
     const names = [...section.querySelectorAll(".spell-card .card-title")].map((t) => t.textContent.replace("Prepared", "").trim());
     expect(names).toEqual(["Spell 1", "Spell 2", "Spell 4", "Spell 5"]);
   });
 
   it("shows an empty state when spells are known but none are prepared", () => {
     const spells = [{ id: "s1", name: "Blade Ward", level: 0, prepared: false }];
-    const section = buildPlayerSection("spellbook", profileWith({ spells }));
+    const section = buildOverviewSection("spellbook", profileWith({ spells }));
     expect(section.querySelector(".empty-state")).not.toBeNull();
   });
 });

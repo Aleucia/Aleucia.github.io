@@ -17,14 +17,14 @@
  *
  * character.html resolves to this session's own character when ?character=
  * is omitted (see character-page.js), so the My Character links only need
- * ?section=.
+ * ?section= — and the bare character.html is the character's overview.
  */
 var SITE_NAV = [
   { key: "home", label: "Home", href: "home.html" },
   {
     key: "character",
     label: "My Character",
-    href: "player.html",
+    href: "character.html",
     lead: "Your own chronicle within the world of Aleucia.",
     children: [
       { label: "Session Journals", href: "character.html?section=timeline", lead: "The chronicle of your journey through Aleucia." },
@@ -264,6 +264,11 @@ function currentSiteNavEntry(location) {
   function init() {
     var session = typeof getSession === "function" ? getSession() : null;
     if (!session) return;
+
+    // Every page's topbar shows who is logged in. character-page.js may
+    // already have put the viewed character's name there, so keep that.
+    var sessionUser = document.getElementById("sessionUser");
+    if (sessionUser && !sessionUser.textContent) sessionUser.textContent = session.username;
 
     var toggle = document.createElement("button");
     toggle.type = "button";

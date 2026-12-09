@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Auth guard MUST be first — hides the page until session is verified -->
+  <script src="assets/js/guard.js"></script>
+  <title>Aleucia — {{ page.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@1{% for font in page.fonts %}&family={{ font }}{% endfor %}&display=swap" rel="stylesheet">
+{%- if page.leaflet %}
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css?v=1.9.4">
+{%- endif %}
+  <link rel="stylesheet" href="assets/css/style.css?v=19">
+{%- for sheet in page.styles %}
+  <link rel="stylesheet" href="{{ sheet }}">
+{%- endfor %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+
+  <div class="page-wrapper">
+
+    <nav class="topbar" role="navigation" aria-label="Main navigation">
+      <a href="home.html" class="topbar-brand">Aleucia</a>
+      <div class="topbar-right">
+        <span class="topbar-user" id="sessionUser"></span>
+        <button class="logout-btn" onclick="logout()" type="button">Leave</button>
+      </div>
+    </nav>
+
+    <main class="page-content{% if page.wide %} page-content--wide{% endif %}">
+{% if page.back_href %}
+      <a href="{{ page.back_href }}" class="back-link" id="backLink">&larr; Back to {{ page.back_label }}</a>
+{% endif %}
+{{ content }}
+    </main>
+
+  </div>
+
+  <!-- Shared by every page; back-link.js does nothing on a page without a back link. -->
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/nav-menu.js?v=14"></script>
+  <script src="assets/js/dom-helpers.js?v=1"></script>
+  <script src="assets/js/back-link.js?v=10"></script>
+  <script src="assets/js/content-store.js?v=5"></script>
+{%- if page.leaflet %}
+  <!-- Leaflet 1.9.4, served from this site rather than a CDN: the CDN
+       sometimes stalls, and every script after this one waits for it. -->
+  <script src="assets/vendor/leaflet/leaflet.js?v=1.9.4"></script>
+{%- endif %}
+{%- for script in page.scripts %}
+  <script src="{{ script }}"></script>
+{%- endfor %}
+{%- if page.init %}
+  <script>{{ page.init }}</script>
+{%- endif %}
+
+</body>
+</html>

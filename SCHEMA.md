@@ -162,7 +162,7 @@ data shaped for a different schema version.
   prints the poster alone, filling one sheet on plain white with no nails, with blank
   Objectives (tick boxes) and Clues lines for the players to fill in at the table (see `questPrintBar()` and the `.quest-printable`
   print styles) (see `questPoster()`,
-  `waxSeal()` and `tornPoster()` in `assets/js/world.js`). Schema 1.11.0
+  `waxSeal()` and `tornPoster()` in `assets/js/quest-poster.js`). Schema 1.11.0
   added `contact`, `location`, `reward` and `body` for it, and gave `status` and
   `questGiver` their real template keys (`questStatus`, `questGiver`; before that, `status`
   was looked up under a `status` key the quest template doesn't have). All of them are

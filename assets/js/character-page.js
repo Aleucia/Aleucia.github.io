@@ -1,13 +1,20 @@
 /**
  * Aleucia Character Page Renderer
  *
- * Shared logic for character.html's sections (items, recipes, crafting,
- * correspondence, timeline, quests, relationships, spellbook) — one generic page for every
- * roster character, mirroring how world.html already handles every other
- * entity table via ?table=&id= instead of a file per record.
- * initCharacterPageFromLocation() reads character.html's own
- * ?character=<slug>&section=<section> query params and delegates to
- * initCharacterPage(section) once the character is resolved.
+ * character.html is one generic page for every roster character, mirroring
+ * how world.html already handles every other entity table via ?table=&id=
+ * instead of a file per record:
+ *
+ *   character.html                     the character's overview (character-overview.js)
+ *   character.html?section=<section>   one sub-page: items, recipes, crafting,
+ *                                      correspondence, timeline, quests,
+ *                                      relationships or spellbook
+ *
+ * Either takes ?character=<slug> to show another roster character; without it
+ * the page shows the logged-in session's own character.
+ * initCharacterPageFromLocation() reads those params and delegates to
+ * initCharacterOverview() or initCharacterPage(section) once the character is
+ * resolved.
  */
 
 const CHARACTER_PAGE_SECTIONS = {
@@ -56,15 +63,17 @@ const CHARACTER_PAGE_SECTIONS = {
 };
 
 // With no ?character= param, defaults to the logged-in session's own
-// character — player.html's and nav-menu.js's own links omit it for exactly
-// this reason. An explicit ?character=<slug> is what lets a relationship
-// graph node link to any roster character's page, not just the viewer's own
-// (see content-store.js's getEntityHref).
+// character — nav-menu.js's own links omit it for exactly this reason. An
+// explicit ?character=<slug> is what lets a relationship graph node link to
+// any roster character's page, not just the viewer's own (see
+// content-store.js's getEntityHref). With no ?section= param, the page is
+// the character's overview.
 async function initCharacterPageFromLocation() {
   const params = new URLSearchParams(window.location.search);
-  const section = params.get("section") || "items";
+  const section = params.get("section");
+  const characterParam = params.get("character");
   const session = typeof getSession === "function" ? getSession() : null;
-  const slug = params.get("character") || (session ? characterSlug(session.username) : null);
+  const slug = characterParam || (session ? characterSlug(session.username) : null);
 
   if (!slug) {
     document.getElementById("pageTitle").textContent = "Chronicle";
@@ -82,11 +91,54 @@ async function initCharacterPageFromLocation() {
   }
 
   document.body.dataset.character = record.name;
+  if (!section) return initCharacterOverview(characterParam);
+  setCharacterBackLinkDefault(characterParam, record.name);
   return initCharacterPage(section);
 }
 
 function characterSlug(name) {
   return name.toLowerCase().replace(/\s+/g, "-");
+}
+
+/**
+ * The character.html URL for `section` (or the overview when `section` is
+ * omitted), keeping `characterParam` — the ?character= slug, or null for the
+ * session's own character.
+ */
+function characterPageHref(characterParam, section) {
+  const params = [];
+  if (characterParam) params.push("character=" + encodeURIComponent(characterParam));
+  if (section) params.push("section=" + encodeURIComponent(section));
+  return "character.html" + (params.length ? "?" + params.join("&") : "");
+}
+
+// A sub-page with no trail behind it (opened from a bookmark or a new tab)
+// goes back to its own character's overview rather than to Home.
+function setCharacterBackLinkDefault(characterParam, name) {
+  const link = document.getElementById("backLink");
+  if (!link) return;
+  link.href = characterPageHref(characterParam);
+  link.textContent = "\u2190 Back to " + (characterParam ? name : "My Character");
+  if (typeof applyBackLink === "function") applyBackLink();
+}
+
+async function initCharacterOverview(characterParam) {
+  const name = document.body.dataset.character;
+  const profile = await getCharacterProfile(name);
+
+  document.getElementById("sessionUser").textContent = name;
+  document.title = "Aleucia \u2014 " + name;
+  document.getElementById("pageTitle").textContent = name;
+  document.getElementById("pageLead").textContent = characterParam
+    ? "Their story within the world of Aleucia"
+    : "Your story within the world of Aleucia";
+
+  const body = document.getElementById("pageBody");
+  if (!profile) {
+    body.appendChild(emptyState("This character could not be found in the roster."));
+    return;
+  }
+  renderCharacterOverview(profile, name, document.getElementById("characterHero"), body, characterParam);
 }
 
 async function initCharacterPage(section) {
@@ -162,32 +214,6 @@ function statChip(label, value) {
   return chip;
 }
 
-function emptyState(text) {
-  const p = document.createElement("p");
-  p.className = "empty-state";
-  p.textContent = text;
-  return p;
-}
-
-function sectionHeading(text) {
-  const h = document.createElement("p");
-  h.className = "section-heading";
-  h.textContent = text;
-  return h;
-}
-
-function tagList(names) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
-  names.forEach(function (n) {
-    const tag = document.createElement("span");
-    tag.className = "tag";
-    tag.textContent = n;
-    wrap.appendChild(tag);
-  });
-  return wrap;
-}
-
 // Splits a spell description into paragraph and "## Subheading" blocks.
 // Headings with no body after them (e.g. a dangling "## Summary") are dropped.
 function parseSpellDescription(description) {
@@ -199,12 +225,6 @@ function parseSpellDescription(description) {
   return blocks.filter(function (block, i) {
     return !(block.heading && (i === blocks.length - 1 || blocks[i + 1].heading));
   });
-}
-
-function escapeHtml(str) {
-  const div = document.createElement("div");
-  div.textContent = str;
-  return div.innerHTML;
 }
 
 // ---------------------------------------------------------------------------

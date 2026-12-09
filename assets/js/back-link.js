@@ -2,8 +2,8 @@
  * back-link.js
  *
  * Makes the page's "← Back to …" link walk back down the trail of pages the
- * visitor actually passed through (e.g. home → player → correspondence: back
- * goes to player, then to home) instead of a fixed parent or just the
+ * visitor actually passed through (e.g. home → character → correspondence: back
+ * goes to character, then to home) instead of a fixed parent or just the
  * referrer, which would bounce between the same two pages.
  *
  * The trail lives in sessionStorage as a list of page URLs, current page last.
@@ -12,14 +12,14 @@
  * is labelled with that page's name. With no earlier entry the link keeps the
  * default href and label set in the page's markup (or by world.js).
  *
- * Loaded on every page with a #backLink, after nav-menu.js. world.js calls
- * applyBackLink() again once it has chosen its own default.
+ * Loaded on every page with a #backLink, after nav-menu.js. world.js and
+ * character-page.js call applyBackLink() again once they have chosen their
+ * own default.
  */
 
 const BACK_LABELS = {
   "home.html": "Home",
-  "player.html": "My Character",
-  "character.html": "Character",
+  "character.html": "My Character",
   "assets.html": "Assets",
   "books.html": "Recipe Books",
   "equipment.html": "Equipment",
@@ -49,9 +49,27 @@ function backEntryFor(url) {
   return url.pathname + url.search + url.hash;
 }
 
+// character.html's sub-pages are named after their section; another
+// character's overview (?character= with no ?section=) is just "Character".
+const BACK_CHARACTER_LABELS = {
+  items: "Inventory",
+  recipes: "Recipes",
+  crafting: "Crafting Planner",
+  correspondence: "Correspondence",
+  timeline: "Session Journals",
+  quests: "Quest Log",
+  relationships: "Relationships",
+  spellbook: "Spell Book"
+};
+
 function backLabelFor(entry) {
   const url = new URL(entry, window.location.origin);
   const file = url.pathname.split("/").pop() || "index.html";
+  if (file === "character.html") {
+    const section = url.searchParams.get("section");
+    if (section) return BACK_CHARACTER_LABELS[section] || "Character";
+    return url.searchParams.get("character") ? "Character" : BACK_LABELS[file];
+  }
   if (file === "world.html") {
     return BACK_WORLD_LABELS[url.searchParams.get("table")] || BACK_LABELS[file];
   }

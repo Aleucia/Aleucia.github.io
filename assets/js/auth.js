@@ -101,7 +101,7 @@ function getSession() {
 
 /**
  * Returns non-sensitive data for the named character, or null if not found.
- * Used by player.html to determine character-specific features (e.g. spell book).
+ * Used by character.html to determine character-specific features (e.g. spell book).
  * @param {string} characterName
  * @returns {{ name: string, spellcaster: boolean } | null}
  */

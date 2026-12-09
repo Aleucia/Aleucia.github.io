@@ -502,6 +502,12 @@ html, body {
   margin-bottom: 32px;
 }
 
+/* Left empty on the overview (character.html with no ?section=), which
+   shows the larger .player-hero instead. */
+.character-header:empty {
+  display: none;
+}
+
 .character-portrait {
   width: 72px;
   height: 72px;
@@ -1229,6 +1235,35 @@ a.tag:hover {
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--text-muted);
+}
+
+/* A person's status, as a badge; a dead one is muted and their portrait
+   and list card faded. */
+.status-badge {
+  font-family: 'Cinzel', serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px;
+  padding: 3px 10px;
+}
+
+.status-badge--deceased {
+  color: var(--text-muted);
+  border-color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.entry-portrait--deceased,
+.card--deceased .card-thumb {
+  filter: grayscale(0.85) brightness(0.75);
+}
+
+.card-status--deceased {
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
 }
 
 .item-description--empty {

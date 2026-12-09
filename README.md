@@ -1,5 +1,42 @@
 public facing side of the Aleucia TTRPG world.
 
+## Pages
+
+Every protected page (everything but the `index.html` login page and the
+`player.html` redirect) is built by Jekyll, which GitHub Pages runs on every
+push, from `_layouts/page.html`. The layout holds the shared `<head>` (auth
+guard first, fonts, stylesheet), the top bar, the back link and the scripts
+every page needs (`auth.js`, `nav-menu.js`, `dom-helpers.js`, `back-link.js`,
+`content-store.js`). A page file is only its front matter and the markup
+inside `<main>`:
+
+```
+---
+layout: page
+title: Equipment            # tab title, after "Aleucia — "
+back_href: home.html        # optional "← Back to …" link
+back_label: Home
+wide: true                  # optional: the wider page-content--wide column
+leaflet: true               # optional: loads Leaflet (assets/vendor/leaflet) for maps
+fonts: [ "Caveat:wght@400" ]  # optional extra Google Fonts families
+styles: [ assets/css/books.css?v=2 ]  # optional extra stylesheets
+body_class: books-body      # optional
+scripts:                    # this page's own scripts, after the shared ones
+  - assets/js/world.js?v=18
+init: initJournalsPage();   # optional inline call once the scripts have loaded
+---
+      <h1 class="page-title">Equipment</h1>
+      ...
+```
+
+To preview the site locally, build it with Jekyll rather than opening the
+files directly:
+
+```
+gem install jekyll
+jekyll serve
+```
+
 ## Testing
 
 ```
@@ -19,8 +56,9 @@ Runs on Node + [Vitest](https://vitest.dev) (jsdom environment). The suite cover
   to real entities, image paths resolve to real files, manifest counts match
   the data on disk, the `auth.js` roster matches `data/characters.json`).
 - `tests/static/` — every protected page loads `assets/js/guard.js` first (see
-  `SECURITY.md`), and every internal link/asset reference across the site
-  resolves to a real file.
+  `SECURITY.md`; for a page built from `_layouts/page.html`, that means the
+  layout does), and every internal link/asset reference across the site,
+  including the files a page's front matter names, resolves to a real file.
 
 CI runs this on every push and pull request via `.github/workflows/test.yml`.
 
@@ -147,7 +185,7 @@ flourishes are seeded from the spell's id, so a spell always looks the same.
 GitHub Pages (and browsers) cache `assets/css/style.css` and the page
 scripts, so a page can load new HTML/JS alongside a stale stylesheet and
 render broken. Every page links the stylesheet as `style.css?v=N` — bump
-`N` in all `*.html` files whenever a change adds or renames CSS classes
+`N` in `_layouts/page.html` and `index.html` whenever a change adds or renames CSS classes
 that new markup depends on.
 
 ## Recipe books

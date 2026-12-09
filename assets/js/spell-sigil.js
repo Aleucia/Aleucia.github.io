@@ -45,7 +45,8 @@
 // * Save: the core holds the spell glyph's save sigil.
 //
 // The attributes are read by spellGlyphAttributes() (spell-glyph.js, which
-// must be loaded first), so both notations agree on every spell. A spell is
+// must be loaded first, after dom-helpers.js for escapeHtml), so both
+// notations agree on every spell. A spell is
 // drawn the same way every time: its flourishes are seeded from its id.
 
 const SIGIL_RIM = 248;
@@ -696,7 +697,7 @@ function sigilTargets(target) {
       mark = '<circle cx="' + x + '" cy="' + y + '" r="8" stroke-width="2" class="sigil-fill"/>';
       if (target.value === "You can see") mark += '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="currentColor" stroke="none"/>';
     }
-    out += '<g class="sigil-target" data-target="' + glyphEscape(target.value) + '">' + mark + "</g>";
+    out += '<g class="sigil-target" data-target="' + escapeHtml(target.value) + '">' + mark + "</g>";
   }
   return out;
 }
@@ -748,8 +749,8 @@ function sigilCore(attrs) {
         return '<circle cx="' + dot[0] + '" cy="' + dot[1] + '" r="' + dot[2] + '" fill="currentColor" stroke="none"/>';
       }).join("") + "</g>";
   }
-  return '<g class="sigil-core" data-action="' + glyphEscape(attrs.action.value) + '" data-save="' +
-    glyphEscape(attrs.save.value) + '" transform="translate(300 300)">' + frame + sigil + "</g>";
+  return '<g class="sigil-core" data-action="' + escapeHtml(attrs.action.value) + '" data-save="' +
+    escapeHtml(attrs.save.value) + '" transform="translate(300 300)">' + frame + sigil + "</g>";
 }
 
 function sigilDescribe(attrs, levelNodes, bands, chevrons) {
@@ -931,7 +932,7 @@ function sigilHelm(attrs) {
     });
     const end = SIGIL_HELM_TERMINALS[arm.end] ? sigilPathTag(SIGIL_HELM_TERMINALS[arm.end], 2.6, ' stroke-linejoin="miter"') : arm.end;
     g += sigilAt(SIGIL_HELM_END, deg, '<g transform="scale(1.6)">' + end + (arm.extra || "") + "</g>");
-    out.push('<g class="sigil-arm" data-param="' + arm.param + '" data-value="' + glyphEscape(arm.value) + '">' + g + "</g>");
+    out.push('<g class="sigil-arm" data-param="' + arm.param + '" data-value="' + escapeHtml(arm.value) + '">' + g + "</g>");
   });
   return out.join("");
 }
@@ -961,7 +962,7 @@ function spellSigilSvg(spell, uid) {
       structure.push('<g class="sigil-band">' + style.band(SIGIL_BAND - i * 13, rng) + "</g>");
     }
     sigilAreaShapes(attrs.area.value).forEach(function (shape) {
-      structure.push('<g class="sigil-figure" data-area="' + glyphEscape(attrs.area.value) + '">' +
+      structure.push('<g class="sigil-figure" data-area="' + escapeHtml(attrs.area.value) + '">' +
         style.line(shape.pts, shape.closed, 2.8, rng, { corners: shape.corners }) + "</g>");
     });
     for (let i = 0; i < chevrons; i++) {
@@ -982,8 +983,8 @@ function spellSigilSvg(spell, uid) {
   return [
     '<svg class="spell-sigil" data-school="' + schoolKey + '" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img"' +
       (attrs.school ? ' style="color:' + SIGIL_COLOURS[attrs.school] + '"' : "") + ">",
-    "<title>" + glyphEscape(spell.name || "Spell") + " spell sigil</title>",
-    "<desc>" + glyphEscape(style.layout ? "Read as the Helm of Awe: " + attrs.level + " cartouche" +
+    "<title>" + escapeHtml(spell.name || "Spell") + " spell sigil</title>",
+    "<desc>" + escapeHtml(style.layout ? "Read as the Helm of Awe: " + attrs.level + " cartouche" +
       (attrs.level === 1 ? "" : "s") + " in the rim (level), one parameter on each arm. " + glyphDescribe(attrs)
       : sigilDescribe(attrs, attrs.level, bands, chevrons)) + "</desc>",
     filter ? "<defs>" + filter + "</defs>" : "",
