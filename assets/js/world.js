@@ -727,15 +727,20 @@ async function renderLocationMap(record, index, body) {
   container.className = "map-container map-container--embedded";
   body.appendChild(container);
 
-  // renderMap depends on the Leaflet global loading from its CDN; a blocked
-  // or offline request there shouldn't take out the rest of this page (tags,
-  // relationships, etc. below still have nothing to do with maps).
-  try {
-    renderMap(container, map, index);
-  } catch (err) {
+  // renderMap depends on Leaflet loading from its CDN (see map-render.js's
+  // loadLeaflet). It isn't awaited: a slow or blocked request there shouldn't
+  // hold up the rest of this page (tags, relationships, etc. below have
+  // nothing to do with maps), so the map fills its slot when Leaflet arrives.
+  const showMap = function () { renderMap(container, map, index); };
+  const mapFailed = function (err) {
     console.warn("Aleucia: could not render the inline map.", err);
-    container.remove();
-    body.appendChild(emptyState("The map could not be loaded."));
+    const note = emptyState("The map could not be loaded.");
+    container.replaceWith(note);
+  };
+  if (typeof loadLeaflet === "function") {
+    loadLeaflet().then(showMap).catch(mapFailed);
+  } else {
+    try { showMap(); } catch (err) { mapFailed(err); }
   }
 
   const link = document.createElement("a");

@@ -58,6 +58,37 @@ describe("content-store.js fetching", () => {
     await expect(ContentStore.getMap("mournwyn")).resolves.toBeNull();
   });
 
+  it("retries a request that never answers instead of hanging the page", async () => {
+    vi.useFakeTimers();
+    try {
+      const fetchMock = vi.fn()
+        .mockImplementationOnce(() => new Promise(() => {}))
+        .mockImplementationOnce(async () => jsonResponse({ ok: 1 }));
+      globalThis.fetch = fetchMock;
+
+      const result = ContentStore.getMap("mournwyn");
+      await vi.advanceTimersByTimeAsync(10000);
+      await expect(result).resolves.toEqual({ ok: 1 });
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+      expect(fetchMock.mock.calls[0][1].signal.aborted).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("gives up with null once every attempt has timed out", async () => {
+    vi.useFakeTimers();
+    try {
+      globalThis.fetch = vi.fn(() => new Promise(() => {}));
+      const result = ContentStore.getMap("mournwyn");
+      await vi.advanceTimersByTimeAsync(20000);
+      await expect(result).resolves.toBeNull();
+      expect(globalThis.fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("resolves to null when the response is not ok", async () => {
     globalThis.fetch = vi.fn(async () => ({ ok: false, json: async () => ({}) }));
 
