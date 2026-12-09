@@ -118,7 +118,14 @@ name in the Elder Futhark (`sigilRunes`), words parted by two dots; the
 **level** is the number of framed death-rune (inverted Algiz) cartouches set
 into it. Inside stands Ægishjálmur, the Helm of Awe. Each of its eight arms,
 clockwise from the top, carries one parameter: the shape at the arm's end
-says what kind, and the crossbars along it count.
+says what kind, and the crossbars along it count. The Helm also grows more
+elaborate with each level, every level keeping the ornament of those below
+it: spurs below the arms' ends (1st), a second ring with diamonds at the
+centre (2nd), forked spur tips (3rd), short staves between the arms (4th),
+an octagon binding the arms (5th), the short staves lengthened, crossed and
+tipped with tridents (6th), barbs on the octagon (7th), diamonds on the short
+staves and a star at the centre (8th) and twin staves flanking every arm
+(9th). A cantrip's Helm is bare.
 
 | Arm | End | Crossbars |
 | --- | --- | --- |

@@ -762,7 +762,8 @@ function sigilDescribe(attrs, levelNodes, bands, chevrons) {
 //
 // Necromancy's sigil is written on Ægishjálmur. Its eight arms, clockwise
 // from the top, each carry one parameter: the shape at the arm's end says
-// what kind, and the crossbars along it count, where there is a count.
+// what kind, and the crossbars along it count, where there is a count. The
+// stave grows more elaborate with the spell's level (sigilHelmOrnaments).
 
 const SIGIL_HELM_INNER = 58;
 const SIGIL_HELM_END = 188;
@@ -848,8 +849,67 @@ function sigilHelmArms(attrs) {
   ];
 }
 
+// The Helm's ornament, which grows with the level: each level keeps what
+// the levels below it have and adds one thing more. A cantrip's Helm is
+// bare; a 9th-level spell's is a thicket of staves.
+//   1  spurs below every arm's end
+//   2  a second ring round the centre, diamonds where the arms leave it
+//   3  forked tips on the spurs
+//   4  short staves between the arms, ending in forks
+//   5  an octagon binding the arms together
+//   6  the short staves lengthen, crossed and ending in tridents
+//   7  barbs on the octagon
+//   8  diamonds on the short staves and an eight-pointed star at the centre
+//   9  every arm flanked by twin staves
+function sigilHelmOrnaments(level) {
+  const tiers = [];
+  const tier = function (n, inner) {
+    if (level >= n) tiers.push('<g class="sigil-ornament" data-tier="' + n + '">' + inner + "</g>");
+  };
+  const each = function (fn, offset) {
+    let out = "";
+    for (let k = 0; k < 8; k++) out += fn((offset || 0) + k * 45, k);
+    return out;
+  };
+  const miter = ' stroke-linejoin="miter"';
+  const minorEnd = level >= 6 ? 136 : 104;
+  tier(1, each(function (deg) {
+    return sigilAt(146, deg, sigilPathTag("M-17 -24V-18L0 0L17 -18V-24", 3.4, miter));
+  }));
+  tier(2, sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_HELM_INNER + 4, 60), true), 2) + each(function (deg) {
+    return sigilAt(SIGIL_HELM_INNER + 4, deg, sigilFilled("M0 7L-6 0L0 -7L6 0Z"));
+  }));
+  tier(3, each(function (deg) {
+    return sigilAt(146, deg, sigilPathTag("M-17 -24L-22 -29M-17 -24L-12 -29M17 -24L12 -29M17 -24L22 -29", 2.4, miter));
+  }));
+  tier(4, each(function (deg) {
+    const end = sigilAt(minorEnd, deg, level >= 6
+      ? sigilPathTag("M-9 0H9M-9 0V-10M9 0V-10M0 0V-14", 2.4, miter)
+      : sigilPathTag("M0 0L-7 -10M0 0L7 -10", 2.4, miter));
+    return sigilPathTag(sigilStraight([sigilPt(SIGIL_HELM_INNER + 4, deg), sigilPt(minorEnd, deg)], false), 2.4) + end;
+  }, 22.5));
+  tier(5, sigilPathTag(sigilStraight(sigilRegular(8, 164, 0), true), 2.2, miter));
+  tier(6, each(function (deg) {
+    return sigilAt(100, deg, sigilPathTag("M-8 5V0H8V5", 2.4, miter));
+  }, 22.5));
+  tier(7, each(function (deg) {
+    const r = 164 * Math.cos(Math.PI / 8);
+    return sigilAt(r, deg, sigilFilled("M-6 0L0 -12L6 0Z"));
+  }, 22.5));
+  tier(8, each(function (deg) {
+    return sigilAt(minorEnd + 16, deg, sigilPathTag("M0 0L-5 -6L0 -12L5 -6Z", 2.2, ' class="sigil-fill"' + miter));
+  }, 22.5) + sigilPathTag(sigilStraight([0, 3, 6, 1, 4, 7, 2, 5].map(function (i) {
+    return sigilPt(SIGIL_HELM_INNER - 12, i * 45);
+  }), true), 1.6, miter));
+  tier(9, each(function (deg) {
+    return sigilPathTag(sigilStraight([sigilPt(SIGIL_HELM_INNER + 4, deg - 5.5), sigilPt(146, deg - 1.6)], false), 1.8) +
+      sigilPathTag(sigilStraight([sigilPt(SIGIL_HELM_INNER + 4, deg + 5.5), sigilPt(146, deg + 1.6)], false), 1.8);
+  }));
+  return tiers.join("");
+}
+
 function sigilHelm(attrs) {
-  const out = [
+  const out = [sigilHelmOrnaments(attrs.level),
     // The Helm's centre: a double ring with the hub at its heart.
     sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_HELM_INNER - 8, 60), true), 2.8) +
     sigilPathTag(sigilStraight(sigilCirclePts(SIGIL_HELM_INNER - 18, 60), true), 1.6) +
@@ -859,7 +919,7 @@ function sigilHelm(attrs) {
     const deg = k * 45;
     let g = sigilPathTag(sigilStraight([sigilPt(SIGIL_HELM_INNER - 8, deg), sigilPt(SIGIL_HELM_END, deg)], false), 4);
     for (let i = 0; i < arm.bars; i++) {
-      g += '<g class="sigil-bar">' + sigilAt(80 + i * 17, deg, sigilPathTag("M-13 7V0H13V7", 3.4, ' stroke-linejoin="miter"')) + "</g>";
+      g += '<g class="sigil-bar">' + sigilAt(80 + i * 12, deg, sigilPathTag("M-13 7V0H13V7", 3.4, ' stroke-linejoin="miter"')) + "</g>";
     }
     (arm.runes || []).forEach(function (rune, i) {
       if (!rune) return;

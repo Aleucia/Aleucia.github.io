@@ -104,6 +104,15 @@ describe("spell-sigil.js spellSigilSvg", () => {
     [...svg.querySelectorAll(".sigil-rim circle")].forEach((c) => expect(c.getAttribute("r")).toBe("1.8"));
   });
 
+  it("makes Necromancy's Helm of Awe more elaborate with each level", () => {
+    const tiers = (level) => [...draw({ ...fireball, school: "Necromancy", level }).querySelectorAll(".sigil-ornament")]
+      .map((g) => +g.dataset.tier);
+    expect(tiers(0)).toEqual([]);
+    expect(tiers(1)).toEqual([1]);
+    expect(tiers(5)).toEqual([1, 2, 3, 4, 5]);
+    expect(tiers(9)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  });
+
   it("produces a sigil for every spell in spells.json", () => {
     const spells = JSON.parse(readFileSync("data/spells.json", "utf-8"));
     const ids = new Set();
