@@ -75,7 +75,10 @@ writing circle: the "Notation" switch above the spell list flips every spell
 between **Wizard** (the circle, the default) and **Glyph**, and the browser
 remembers the choice. Glyphs are drawn in the page by
 `assets/js/spell-glyph.js`, so there is nothing to build or commit. The
-spell's level picks the ornament, the three inner circles hold its school,
+spell's level is written in the structure inside the main circle (a circle
+through the seals for a cantrip, bold at 1st level, a vesica piscis at 2nd,
+then a bold polygon with as many sides as the level, with a fine star inside
+it from 5th), the three inner circles hold its school,
 save and effect, and the outer ring carries components, area, duration,
 range, target and casting time. Every sigil is drawn as an SVG path
 (`GLYPH_SIGILS` and `GLYPH_RING_SIGILS` in `spell-glyph.js`), not taken from

@@ -55,6 +55,23 @@ describe("spell-glyph.js spellGlyphAttributes", () => {
   });
 });
 
+describe("spell-glyph.js glyphLevelGeometry", () => {
+  const bold = (level) => glyphLevelGeometry(level).filter((el) => el.includes('stroke-width="4.5"'));
+  it("writes the level as the structure inside the main circle", () => {
+    expect(bold(0)).toHaveLength(0);
+    expect(bold(1)).toEqual([expect.stringMatching(/^<circle .*r="115.47"/)]);
+    expect(bold(2)).toHaveLength(2);
+    for (let level = 3; level <= 9; level++) {
+      const polygon = bold(level);
+      expect(polygon, "level " + level).toHaveLength(1);
+      expect(polygon[0].match(/points="([^"]*)"/)[1].split(" "), "level " + level).toHaveLength(level);
+    }
+    // From 5th level a fine star sits inside the polygon; the hexagram is two triangles.
+    expect(glyphLevelGeometry(4).filter((el) => el.startsWith("<polygon"))).toHaveLength(2);
+    expect(glyphLevelGeometry(6).filter((el) => el.startsWith("<polygon"))).toHaveLength(4);
+  });
+});
+
 describe("spell-glyph.js glyphNumeral", () => {
   it("writes counts as Cistercian numerals, one corner per digit", () => {
     // 1: a bar from the staff's top to the right; 10: the same to the left;
@@ -76,8 +93,10 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     const svg = host.querySelector("svg.spell-glyph");
     expect(svg.querySelector("title").textContent).toBe("Fireball spell glyph");
     expect(svg.querySelector("desc").textContent).toContain("Save: Dexterity");
-    // Level 3: tier 1 plus the bottom and two side intermediate circles.
-    expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3 + 3);
+    // Only the three seals are filled; level 3 is a bold triangle inside the main circle.
+    expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3);
+    expect([...svg.querySelectorAll("polygon")].filter((p) => p.getAttribute("stroke-width") === "4.5")
+      .map((p) => p.getAttribute("points").split(" ").length)).toEqual([3]);
     expect([...svg.querySelectorAll(".glyph-sigil")].filter((g) => !g.closest(".glyph-ring-slot")).map((g) => g.dataset.sigil))
       .toEqual(["school Evocation", "save Dexterity", "effect Aggressive", "partial"]);
     svg.querySelectorAll(".glyph-sigil path").forEach((path) => expect(path.getAttribute("d")).not.toMatch(/NaN|undefined/));

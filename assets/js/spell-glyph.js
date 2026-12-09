@@ -1,10 +1,9 @@
 // Spell glyphs: the alternative spell notation to the wizard's writing circle
 // (scripts/generate-spell-circles.py). Ported from spell_glyph_generator_3.html:
 //
-// * The spell's level picks the ornament: a ring and 12-sided polygon for
-//   every spell, with small "intermediate" circles for levels 1-3, a
-//   pentagram tier from 4th level, a ticked outer ring at 8th and corner
-//   brackets at 9th.
+// * The spell's level picks the structure inside the main circle: a circle
+//   through the seals for a cantrip (bold at 1st), a vesica piscis at 2nd,
+//   and from 3rd a bold polygon with as many sides as the level.
 // * Three inner circles hold the school, save and effect as drawn sigils.
 // * Six groups of sigils are drawn around the outer ring, clockwise from the top:
 //   components, area, duration, range, target, casting time (action). Counts
@@ -565,52 +564,53 @@ function glyphRegular(n, r, startDeg, step) {
   return points;
 }
 
-// The level ornaments, built from the generator's tiers.
+// The level is written in the structure inside the main circle, not in
+// ornaments around it. Every spell has the ring band (two rules and a
+// 12-sided polygon) that carries the ring sigils. Inside the main circle:
+//   cantrip   a fine circle through the three seals
+//   1st       that circle, emboldened: the monad
+//   2nd       a bold vesica piscis: the dyad
+//   3rd-9th   a bold polygon with as many sides as the level, a vertex at
+//             the top (at 3rd the seals sit in the triangle's corners),
+//             and from 5th a fine star inside it ({5/2} ... {9/4})
+const GLYPH_BOLD = 4.5;
+const GLYPH_FINE = 1.5;
+const GLYPH_SEAL_ORBIT = 115.47;
+const GLYPH_STAR_STEP = { 5: 2, 6: 2, 7: 3, 8: 3, 9: 4 };
+
+function glyphGcd(a, b) {
+  return b ? glyphGcd(b, a % b) : a;
+}
+
 function glyphLevelGeometry(level) {
-  const tier1 = [
+  const parts = [
     glyphCircle(300, 300, 210, 2.5),
     glyphPolygon(glyphRegular(12, 210, 0), 1),
     glyphCircle(300, 300, 250, 2.5),
     glyphCircle(300, 300, 255, 1)
   ];
-  const tier2 = [
-    glyphCircle(300, 300, 65, 5),
-    glyphCircle(300, 300, 70, 1),
-    glyphCircle(300, 300, 145, 2.5),
-    // A pentagram: every second point of a pentagon.
-    glyphPolygon(glyphRegular(5, 65, 0, 144), 2)
-  ];
-  const ticks = [];
-  for (let deg = 0; deg < 360; deg += 5) {
-    const a = deg * Math.PI / 180;
-    ticks.push('<line stroke-width="1" x1="' + glyphFmt(300 + 260 * Math.cos(a)) + '" y1="' +
-      glyphFmt(300 + 260 * Math.sin(a)) + '" x2="' + glyphFmt(300 + 280 * Math.cos(a)) + '" y2="' +
-      glyphFmt(300 + 280 * Math.sin(a)) + '"/>');
+  if (level === 0) {
+    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_FINE));
+  } else if (level === 1) {
+    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_BOLD));
+  } else if (level === 2) {
+    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_FINE),
+      glyphCircle(242.265, 300, GLYPH_SEAL_ORBIT, GLYPH_BOLD),
+      glyphCircle(357.735, 300, GLYPH_SEAL_ORBIT, GLYPH_BOLD));
+  } else {
+    const step = GLYPH_STAR_STEP[level];
+    if (step) {
+      // A star whose step shares a factor with the point count is drawn as
+      // several rotated polygons (the hexagram is two triangles).
+      const copies = glyphGcd(level, step);
+      for (let i = 0; i < copies; i++) {
+        parts.push(glyphPolygon(glyphRegular(level / copies, 200, i * 360 / level, step * 360 / level), GLYPH_FINE));
+      }
+    }
+    parts.push(glyphCircle(300, 300, GLYPH_SEAL_ORBIT, GLYPH_FINE),
+      glyphPolygon(glyphRegular(level, 200, 0), GLYPH_BOLD));
   }
-  const tier3 = [glyphCircle(300, 300, 260, 2.5), glyphCircle(300, 300, 280, 2.5)].concat(ticks);
-  const tier4 = [
-    "M 10,10 H 190.455 A 320,320 0 0,0 10,190.455 Z",
-    "M 590,10 H 409.545 A 320,320 0 0,1 590,190.455 Z",
-    "M 10,590 H 190.455 A 320,320 0 0,1 10,409.545 Z",
-    "M 590,590 H 409.545 A 320,320 0 0,0 590,409.545 Z"
-  ].map(function (d) { return '<path fill="none" stroke-width="2" d="' + d + '"/>'; });
-  const inter1 = [glyphCircle(300, 550, 40, 2.5, true)];
-  const inter2 = [glyphCircle(300, 50, 40, 2.5, true)];
-  const inter3 = [glyphCircle(83.494, 175, 40, 2.5, true), glyphCircle(516.506, 175, 40, 2.5, true)];
-
-  const byLevel = [
-    [tier1],
-    [tier1, inter1],
-    [tier1, inter1, inter2],
-    [tier1, inter1, inter3],
-    [tier1, tier2],
-    [tier1, tier2, inter1],
-    [tier1, tier2, inter1, inter2],
-    [tier1, tier2, inter1, inter3],
-    [tier1, tier2, tier3],
-    [tier1, tier2, tier3, tier4]
-  ];
-  return byLevel[level].reduce(function (all, part) { return all.concat(part); }, []);
+  return parts;
 }
 
 function glyphEscape(text) {
@@ -703,11 +703,8 @@ function spellGlyphSvg(spell, uid) {
     '<svg class="spell-glyph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img">',
     "<title>" + glyphEscape(spell.name || "Spell") + " spell glyph</title>",
     "<desc>" + glyphEscape(glyphDescribe(attrs)) + "</desc>",
-    '<g stroke="currentColor" stroke-linecap="round">',
+    '<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">',
     glyphCircle(300, 300, 200, 3),
-    // The hexagram: two triangles inscribed in the main circle.
-    glyphPolygon([[200, 126.795], [500, 300], [200, 473.205]], 1.5),
-    glyphPolygon([[100, 300], [400, 126.795], [400, 473.205]], 1.5),
     glyphLevelGeometry(attrs.level).join(""),
     inner.join(""),
     ring.join(""),
