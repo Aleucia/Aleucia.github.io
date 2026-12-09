@@ -72,7 +72,36 @@ const ContentStore = (function () {
       const entry = manifest && manifest.tables && manifest.tables[name];
       if (!entry || !entry.path) return null;
       const path = /\.json$/.test(entry.path) ? entry.path : entry.path + "/index.json";
-      return fetchJson(path);
+      return fetchJson(path).then(stripTemplateFiller);
+    });
+  }
+
+  // The vault's note templates start every note with stand-in text — "This
+  // is the persons description.", an alias of "characters other name" —
+  // which the export copies through until someone writes the real thing.
+  // Shown on the site it reads as real content, so it's dropped here, once,
+  // for every page.
+  const FILLER_SUMMARY_RE = /^\s*this is the [a-z' ]*description\.?\s*$/i;
+  const FILLER_ALIASES = ["characters other name"];
+
+  function isTemplateFiller(text) {
+    return typeof text === "string" && FILLER_SUMMARY_RE.test(text);
+  }
+
+  function stripTemplateFiller(records) {
+    if (!Array.isArray(records)) return records;
+    return records.map(function (record) {
+      if (!record || typeof record !== "object") return record;
+      const fillerSummary = isTemplateFiller(record.summary);
+      const aliases = Array.isArray(record.aliases)
+        ? record.aliases.filter(function (a) { return FILLER_ALIASES.indexOf(String(a).trim().toLowerCase()) === -1; })
+        : record.aliases;
+      if (!fillerSummary && aliases === record.aliases) return record;
+      if (!fillerSummary && aliases.length === record.aliases.length) return record;
+      const clean = Object.assign({}, record);
+      if (fillerSummary) delete clean.summary;
+      if (Array.isArray(record.aliases)) clean.aliases = aliases;
+      return clean;
     });
   }
 
@@ -170,6 +199,7 @@ const ContentStore = (function () {
   return {
     getManifest: getManifest,
     getTable: getTable,
+    stripTemplateFiller: stripTemplateFiller,
     getBasesForSlug: getBasesForSlug,
     getEntityIndex: getEntityIndex,
     getMapIndex: getMapIndex,

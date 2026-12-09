@@ -12,7 +12,7 @@
  */
 function buildPersonCard(person) {
   const card = document.createElement("a");
-  card.className = "card card--person-media";
+  card.className = "card card--person-media" + (person.deceased ? " card--deceased" : "");
   card.href = person.href;
 
   const thumb = document.createElement("div");
@@ -27,6 +27,13 @@ function buildPersonCard(person) {
   title.className = "card-title";
   title.textContent = person.name;
   overlay.appendChild(title);
+
+  if (person.deceased) {
+    const status = document.createElement("p");
+    status.className = "card-media-fact card-media-fact--always card-status--deceased";
+    status.textContent = "\u2020 " + (person.status || "Dead");
+    overlay.appendChild(status);
+  }
 
   if (person.occupation) {
     const occ = document.createElement("p");
