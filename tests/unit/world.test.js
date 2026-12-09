@@ -1099,3 +1099,33 @@ describe("NPC pages", () => {
     getTable.mockRestore();
   });
 });
+
+describe("Appears in (session mentions)", () => {
+  const sessions = [
+    { id: "s/12", name: "Session 12 - The tourney concluded", mentions: ["p/loric", "p/petra"] },
+    { id: "s/2", name: "Session 2 - The blood pirates", mentions: ["p/loric"] },
+    { id: "s/x", name: "Session X - The Grand Tournament", status: "Planned", mentions: ["p/loric"] },
+    { id: "s/old", name: "Session 3 - Horizon's landing" },
+  ];
+
+  it("lists played sessions that link to the note, oldest first", () => {
+    expect(sessionsMentioning("p/loric", sessions).map((s) => s.id)).toEqual(["s/2", "s/12"]);
+    expect(sessionsMentioning("p/nobody", sessions)).toEqual([]);
+    expect(sessionsMentioning("p/loric", null)).toEqual([]);
+  });
+
+  it("renders links to each session's page, or nothing", async () => {
+    const getTable = vi.spyOn(ContentStore, "getTable").mockResolvedValue(sessions);
+    const body = document.createElement("div");
+    await renderAppearances({ id: "p/loric" }, body);
+    expect(body.querySelector(".section-heading").textContent).toBe("Appears in");
+    expect([...body.querySelectorAll("a.tag")].map((a) => a.getAttribute("href"))).toEqual([
+      "session.html?id=s%2F2",
+      "session.html?id=s%2F12",
+    ]);
+    const empty = document.createElement("div");
+    await renderAppearances({ id: "p/nobody" }, empty);
+    expect(empty.children).toHaveLength(0);
+    getTable.mockRestore();
+  });
+});

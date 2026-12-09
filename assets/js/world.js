@@ -640,6 +640,10 @@ async function renderDetail(table, id, meta) {
 
   if (table === "items") renderItemNeighbours(record, records, body);
 
+  if (["npcs", "organisations", "locations", "quests", "items"].indexOf(table) !== -1) {
+    await renderAppearances(record, body);
+  }
+
   if (["npcs", "organisations", "locations"].indexOf(table) !== -1) {
     body.appendChild(sectionHeading("Relationships"));
     const graphContainer = document.createElement("div");
@@ -863,6 +867,32 @@ function renderItemNeighbours(record, records, body) {
     nav.appendChild(a);
   });
   body.appendChild(nav);
+}
+
+// "Appears in": the played sessions whose write-up links to this note (a
+// session's `mentions`, see data-schema.json), oldest first. A Planned
+// session is the GM's prep, so it never counts — same rule as the journal.
+function sessionOrder(session) {
+  if (typeof session.sessionNumber === "number") return session.sessionNumber;
+  const match = /^\s*session\s*(\d+)/i.exec(session.name || "");
+  return match ? Number(match[1]) : Infinity;
+}
+
+function sessionsMentioning(id, sessions) {
+  return (sessions || [])
+    .filter(function (s) { return s.status !== "Planned" && (s.mentions || []).indexOf(id) !== -1; })
+    .map(function (s, i) { return { session: s, order: sessionOrder(s), i: i }; })
+    .sort(function (a, b) { return a.order - b.order || a.i - b.i; })
+    .map(function (entry) { return entry.session; });
+}
+
+async function renderAppearances(record, body) {
+  const sessions = sessionsMentioning(record.id, await ContentStore.getTable("sessions"));
+  if (!sessions.length) return;
+  body.appendChild(sectionHeading("Appears in"));
+  body.appendChild(linkedTagList(sessions.map(function (s) {
+    return { url: "session.html?id=" + encodeURIComponent(s.id), label: s.name };
+  })));
 }
 
 // One link per value to the items list with that facet ticked (the facet
