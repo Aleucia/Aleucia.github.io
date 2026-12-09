@@ -66,8 +66,16 @@ describe("spell-glyph.js glyphLevelGeometry", () => {
       expect(polygon, "level " + level).toHaveLength(1);
       expect(polygon[0].match(/points="([^"]*)"/)[1].split(" "), "level " + level).toHaveLength(level);
     }
-    // From 5th level a fine star sits inside the polygon; the hexagram is two triangles.
-    expect(glyphLevelGeometry(4).filter((el) => el.startsWith("<polygon"))).toHaveLength(2);
+    // From 3rd level: one spoke per side, a leaf on every corner without a seal,
+    // and the hub holds the level's star (the hexagram is two triangles).
+    for (let level = 3; level <= 9; level++) {
+      const parts = glyphLevelGeometry(level);
+      expect(parts.filter((el) => el.startsWith("<line")), "level " + level).toHaveLength(level);
+      expect(parts.filter((el) => el.includes('class="glyph-fill" stroke-width="2.5" d=')), "level " + level)
+        .toHaveLength(level - 3);
+    }
+    // 12-gon of the ring band + the bold polygon + the hub's star.
+    expect(glyphLevelGeometry(4).filter((el) => el.startsWith("<polygon"))).toHaveLength(3);
     expect(glyphLevelGeometry(6).filter((el) => el.startsWith("<polygon"))).toHaveLength(4);
   });
 
@@ -78,7 +86,9 @@ describe("spell-glyph.js glyphLevelGeometry", () => {
     const triangle = glyphRegular(3, 155, 0).map((p) => p.map(Math.round));
     const c3 = glyphSealCentres(3);
     expect([c3.school, c3.effect, c3.save].map((p) => p.map(Math.round))).toEqual(triangle);
-    // Higher levels: on the polygon's outline (between its inradius and circumradius).
+    // Higher levels: on the polygon's corners, spaced as evenly as the count allows.
+    expect(glyphSealCorners(6)).toEqual({ school: 0, effect: 2, save: 4 });
+    expect(glyphSealCorners(7)).toEqual({ school: 0, effect: 2, save: 5 });
     for (let level = 4; level <= 9; level++) {
       Object.values(glyphSealCentres(level)).forEach((p) => {
         const r = Math.hypot(p[0] - 300, p[1] - 300);
@@ -110,8 +120,8 @@ describe("spell-glyph.js spellGlyphSvg", () => {
     const svg = host.querySelector("svg.spell-glyph");
     expect(svg.querySelector("title").textContent).toBe("Fireball spell glyph");
     expect(svg.querySelector("desc").textContent).toContain("Save: Dexterity");
-    // Only the three seals are filled; level 3 is a bold triangle inside the main circle.
-    expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3);
+    // The three seals and the hub are filled; level 3 is a bold triangle inside the main circle.
+    expect([...svg.querySelectorAll("circle.glyph-fill")].filter((c) => !c.closest(".glyph-sigil"))).toHaveLength(3 + 1);
     expect([...svg.querySelectorAll("polygon")].filter((p) => p.getAttribute("stroke-width") === "4.5")
       .map((p) => p.getAttribute("points").split(" ").length)).toEqual([3]);
     expect([...svg.querySelectorAll(".glyph-sigil")].filter((g) => !g.closest(".glyph-ring-slot")).map((g) => g.dataset.sigil))
