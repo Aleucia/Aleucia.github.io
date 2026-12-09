@@ -186,7 +186,7 @@ function facetOptions(records, facet, index) {
 // something ticked, carries at least one of the ticked values.
 function matchesWorldFilters(record, state) {
   if (state.search) {
-    const haystack = ((record.name || "") + " " + (record.summary || "")).toLowerCase();
+    const haystack = ((record.name || "") + " " + (record.vaultName || "") + " " + (record.summary || "")).toLowerCase();
     if (haystack.indexOf(state.search) === -1) return false;
   }
   return state.facets.every(function (facet) {
@@ -514,7 +514,9 @@ function personCard(record) {
     gender: record.gender,
     age: record.age,
     occupation: record.occupation,
-    summary: record.summary
+    summary: record.summary,
+    deceased: isDeceased(record.status),
+    status: record.status
   });
 }
 
@@ -623,7 +625,8 @@ async function renderDetail(table, id, meta) {
   } else if (record.image && !isPlaceholderImage(record.image) &&
              (table !== "items" || itemHasBanner(record))) {
     const img = document.createElement("img");
-    img.className = "entry-portrait";
+    img.className = "entry-portrait" +
+      (table === "npcs" && isDeceased(record.status) ? " entry-portrait--deceased" : "");
     img.src = "data/" + record.image;
     img.alt = record.name;
     body.appendChild(img);
@@ -636,6 +639,10 @@ async function renderDetail(table, id, meta) {
   await renderEntityFields(table, record, index, body);
 
   if (table === "items") renderItemNeighbours(record, records, body);
+
+  if (["npcs", "organisations", "locations", "quests", "items"].indexOf(table) !== -1) {
+    await renderAppearances(record, body);
+  }
 
   if (["npcs", "organisations", "locations"].indexOf(table) !== -1) {
     body.appendChild(sectionHeading("Relationships"));
@@ -661,7 +668,7 @@ async function renderEntityFields(table, record, index, body) {
   if (table === "correspondence") renderCorrespondenceFields(record, index, body);
   if (table === "recipes") renderRecipeFields(record, index, body);
   if (table === "quests") renderQuestFields(record, index, body);
-  if (table === "npcs") renderNpcFields(record, index, body);
+  if (table === "npcs") await renderNpcFields(record, index, body);
   if (table === "organisations") appendFacts(body, organisationFacts(record));
 
   const tags = visibleTags(record.tags);
@@ -860,6 +867,32 @@ function renderItemNeighbours(record, records, body) {
     nav.appendChild(a);
   });
   body.appendChild(nav);
+}
+
+// "Appears in": the played sessions whose write-up links to this note (a
+// session's `mentions`, see data-schema.json), oldest first. A Planned
+// session is the GM's prep, so it never counts — same rule as the journal.
+function sessionOrder(session) {
+  if (typeof session.sessionNumber === "number") return session.sessionNumber;
+  const match = /^\s*session\s*(\d+)/i.exec(session.name || "");
+  return match ? Number(match[1]) : Infinity;
+}
+
+function sessionsMentioning(id, sessions) {
+  return (sessions || [])
+    .filter(function (s) { return s.status !== "Planned" && (s.mentions || []).indexOf(id) !== -1; })
+    .map(function (s, i) { return { session: s, order: sessionOrder(s), i: i }; })
+    .sort(function (a, b) { return a.order - b.order || a.i - b.i; })
+    .map(function (entry) { return entry.session; });
+}
+
+async function renderAppearances(record, body) {
+  const sessions = sessionsMentioning(record.id, await ContentStore.getTable("sessions"));
+  if (!sessions.length) return;
+  body.appendChild(sectionHeading("Appears in"));
+  body.appendChild(linkedTagList(sessions.map(function (s) {
+    return { url: "session.html?id=" + encodeURIComponent(s.id), label: s.name };
+  })));
 }
 
 // One link per value to the items list with that facet ticked (the facet
@@ -1131,24 +1164,101 @@ function renderQuestFields(record, index, body) {
   }
 }
 
-function renderNpcFields(record, index, body) {
+// Statuses that mean the person is no longer alive: shown as a muted
+// badge, with their portrait and list card faded.
+const DECEASED_STATUSES = ["dead", "deceased", "killed", "slain", "departed"];
+
+function isDeceased(status) {
+  return DECEASED_STATUSES.indexOf(String(status || "").trim().toLowerCase()) !== -1;
+}
+
+function statusBadge(status) {
+  const badge = document.createElement("span");
+  badge.className = "status-badge" + (isDeceased(status) ? " status-badge--deceased" : "");
+  badge.textContent = (isDeceased(status) ? "\u2020 " : "") + status;
+  return badge;
+}
+
+// Linked notes as clickable tags; any that the site has no page for still
+// show, as plain tags, rather than silently vanishing.
+function linkedOrPlainTags(ids, index) {
+  const wrap = document.createElement("div");
+  wrap.className = "tag-list";
+  (ids || []).forEach(function (id) {
+    const href = ContentStore.getEntityHref(id, index);
+    const name = linkedName(id, index);
+    if (!href && !name) return;
+    const tag = document.createElement(href ? "a" : "span");
+    tag.className = "tag";
+    if (href) tag.href = href.url;
+    tag.textContent = href ? href.label : name;
+    wrap.appendChild(tag);
+  });
+  return wrap;
+}
+
+async function renderNpcFields(record, index, body) {
+  if (record.status) {
+    const row = document.createElement("div");
+    row.className = "stat-row";
+    row.appendChild(statusBadge(record.status));
+    body.appendChild(row);
+  }
+
   if (record.aliases && record.aliases.length) {
     body.appendChild(sectionHeading("Also Known As"));
     body.appendChild(tagList(record.aliases));
   }
-  if (record.status) appendFacts(body, [["Status", record.status]]);
 
-  const quests = linkNames(record.connectedQuests, index);
-  if (quests.length) {
+  const quests = linkedOrPlainTags(record.connectedQuests, index);
+  if (quests.children.length) {
     body.appendChild(sectionHeading("Connected Quests"));
-    body.appendChild(tagList(quests));
+    body.appendChild(quests);
   }
 
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
+  const groups = linkedOrPlainTags(record.connectedGroups, index);
+  if (groups.children.length) {
     body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
+    body.appendChild(groups);
   }
+
+  await renderNpcWhereabouts(record, index, body);
+}
+
+// "Where to find them": the places and groups a person's own relationships
+// tie them to — located-in (lives or stays there) and works-at.
+const NPC_WHEREABOUTS_TYPES = [
+  { type: "located-in", label: "Found at" },
+  { type: "works-at", label: "Works at" }
+];
+
+function npcWhereabouts(personId, edges, index) {
+  return NPC_WHEREABOUTS_TYPES.map(function (kind) {
+    const seen = new Set();
+    const entries = (edges || [])
+      .filter(function (e) { return e.subject === personId && e.type === kind.type; })
+      .map(function (e) {
+        if (seen.has(e.object)) return null;
+        seen.add(e.object);
+        return ContentStore.getEntityHref(e.object, index);
+      })
+      .filter(Boolean)
+      .sort(function (a, b) { return a.label.localeCompare(b.label); });
+    return { label: kind.label, entries: entries };
+  }).filter(function (group) { return group.entries.length; });
+}
+
+async function renderNpcWhereabouts(record, index, body) {
+  const groups = npcWhereabouts(record.id, await ContentStore.getTable("relationships"), index);
+  if (!groups.length) return;
+  body.appendChild(sectionHeading("Where to find them"));
+  groups.forEach(function (group) {
+    const label = document.createElement("p");
+    label.className = "item-sources__label";
+    label.textContent = group.label;
+    body.appendChild(label);
+    body.appendChild(linkedTagList(group.entries));
+  });
 }
 
 // ---- Quest posters ----

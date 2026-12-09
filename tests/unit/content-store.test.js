@@ -90,6 +90,26 @@ describe("content-store.js fetching", () => {
     await expect(ContentStore.getTable("bases")).resolves.toEqual([{ id: "b1" }]);
   });
 
+  it("tidies family-style names in the npcs table only", async () => {
+    const manifest = {
+      schemaVersion: "1.0.0",
+      tables: { npcs: { path: "data/npcs.json" }, items: { path: "data/items.json" } },
+    };
+    globalThis.fetch = vi.fn(async (path) => {
+      if (path === "data/manifest.json") return jsonResponse(manifest);
+      if (path === "data/npcs.json") return jsonResponse([{ id: "p/mum", name: "Aerin - Mum" }, { id: "p/loric", name: "Loric" }]);
+      if (path === "data/items.json") return jsonResponse([{ id: "i/x", name: "Ale - Mum" }]);
+      if (path === "data-schema.json") return jsonResponse({ version: "1.0.0" });
+      throw new Error("unexpected fetch: " + path);
+    });
+
+    await expect(ContentStore.getTable("npcs")).resolves.toEqual([
+      { id: "p/mum", name: "Aerin's mother", vaultName: "Aerin - Mum" },
+      { id: "p/loric", name: "Loric" },
+    ]);
+    await expect(ContentStore.getTable("items")).resolves.toEqual([{ id: "i/x", name: "Ale - Mum" }]);
+  });
+
   it("returns null for a table missing from the manifest", async () => {
     globalThis.fetch = vi.fn(async (path) => {
       if (path === "data/manifest.json") return jsonResponse({ schemaVersion: "1.0.0", tables: {} });

@@ -1023,3 +1023,130 @@ describe("short detail-page ids", () => {
     expect(links).toEqual(["world.html?table=items&id=a%2Fring", "world.html?table=items&id=b%2Fring"]);
   });
 });
+
+describe("NPC pages", () => {
+  const index = new Map([
+    ["q/escort", { name: "Safe Passage", table: "quests" }],
+    ["g/guild", { name: "Adventurers' Guild", table: "organisations" }],
+    ["w/inn", { name: "The Gilded Tankard", table: "locations" }],
+    ["w/forge", { name: "Iron Forge", table: "locations" }],
+  ]);
+
+  it("drops template filler summaries and aliases", () => {
+    const [a, b, c] = ContentStore.stripTemplateFiller([
+      { id: "1", summary: "This is the persons description.", aliases: ["characters other name", "Red"] },
+      { id: "2", summary: "A grumpy smith.", aliases: [] },
+      { id: "3", summary: "This is the item description." },
+    ]);
+    expect(a).toEqual({ id: "1", aliases: ["Red"] });
+    expect(b.summary).toBe("A grumpy smith.");
+    expect(c.summary).toBeUndefined();
+    expect(ContentStore.stripTemplateFiller(null)).toBeNull();
+  });
+
+  it("recognises deceased statuses", () => {
+    expect(isDeceased("Dead")).toBe(true);
+    expect(isDeceased(" deceased ")).toBe(true);
+    expect(isDeceased("Alive")).toBe(false);
+    expect(isDeceased(undefined)).toBe(false);
+  });
+
+  it("shows a muted badge for the dead and links quests and groups", async () => {
+    const getTable = vi.spyOn(ContentStore, "getTable").mockResolvedValue([]);
+    const body = document.createElement("div");
+    await renderNpcFields({
+      id: "p/bob", status: "Dead",
+      connectedQuests: ["q/escort"], connectedGroups: ["g/guild", "g/unknown"],
+    }, index, body);
+    const badge = body.querySelector(".status-badge");
+    expect(badge.classList.contains("status-badge--deceased")).toBe(true);
+    expect(badge.textContent).toBe("† Dead");
+    const links = [...body.querySelectorAll("a.tag")].map((a) => [a.textContent, a.getAttribute("href")]);
+    expect(links).toEqual([
+      ["Safe Passage", "world.html?table=quests&id=escort"],
+      ["Adventurers' Guild", "world.html?table=organisations&id=guild"],
+    ]);
+    getTable.mockRestore();
+  });
+
+  it("marks a dead person's list card", () => {
+    const card = personCard({ id: "p/bob", name: "Bob", status: "Dead" });
+    expect(card.classList.contains("card--deceased")).toBe(true);
+    expect(card.querySelector(".card-status--deceased").textContent).toBe("† Dead");
+    expect(personCard({ id: "p/al", name: "Al", status: "Alive" }).classList.contains("card--deceased")).toBe(false);
+  });
+
+  it("lists where to find a person from located-in and works-at edges", async () => {
+    const edges = [
+      { subject: "p/bob", type: "works-at", object: "w/forge" },
+      { subject: "p/bob", type: "located-in", object: "w/inn" },
+      { subject: "p/bob", type: "located-in", object: "w/inn" },
+      { subject: "p/bob", type: "friend", object: "w/inn" },
+      { subject: "p/al", type: "located-in", object: "w/forge" },
+    ];
+    expect(npcWhereabouts("p/bob", edges, index).map((g) => [g.label, g.entries.map((e) => e.label)])).toEqual([
+      ["Found at", ["The Gilded Tankard"]],
+      ["Works at", ["Iron Forge"]],
+    ]);
+
+    const getTable = vi.spyOn(ContentStore, "getTable").mockResolvedValue(edges);
+    const body = document.createElement("div");
+    await renderNpcWhereabouts({ id: "p/bob" }, index, body);
+    expect(body.querySelector(".section-heading").textContent).toBe("Where to find them");
+    const empty = document.createElement("div");
+    await renderNpcWhereabouts({ id: "p/nobody" }, index, empty);
+    expect(empty.children).toHaveLength(0);
+    getTable.mockRestore();
+  });
+});
+
+describe("Appears in (session mentions)", () => {
+  const sessions = [
+    { id: "s/12", name: "Session 12 - The tourney concluded", mentions: ["p/loric", "p/petra"] },
+    { id: "s/2", name: "Session 2 - The blood pirates", mentions: ["p/loric"] },
+    { id: "s/x", name: "Session X - The Grand Tournament", status: "Planned", mentions: ["p/loric"] },
+    { id: "s/old", name: "Session 3 - Horizon's landing" },
+  ];
+
+  it("lists played sessions that link to the note, oldest first", () => {
+    expect(sessionsMentioning("p/loric", sessions).map((s) => s.id)).toEqual(["s/2", "s/12"]);
+    expect(sessionsMentioning("p/nobody", sessions)).toEqual([]);
+    expect(sessionsMentioning("p/loric", null)).toEqual([]);
+  });
+
+  it("renders links to each session's page, or nothing", async () => {
+    const getTable = vi.spyOn(ContentStore, "getTable").mockResolvedValue(sessions);
+    const body = document.createElement("div");
+    await renderAppearances({ id: "p/loric" }, body);
+    expect(body.querySelector(".section-heading").textContent).toBe("Appears in");
+    expect([...body.querySelectorAll("a.tag")].map((a) => a.getAttribute("href"))).toEqual([
+      "session.html?id=s%2F2",
+      "session.html?id=s%2F12",
+    ]);
+    const empty = document.createElement("div");
+    await renderAppearances({ id: "p/nobody" }, empty);
+    expect(empty.children).toHaveLength(0);
+    getTable.mockRestore();
+  });
+});
+
+describe("family-style NPC names", () => {
+  it("rewrites 'Name - family word' as a possessive", () => {
+    expect(ContentStore.tidyPersonName("Aerin - Mum")).toBe("Aerin's mother");
+    expect(ContentStore.tidyPersonName("Aerin - Dad")).toBe("Aerin's father");
+    expect(ContentStore.tidyPersonName("Petra – brother")).toBe("Petra's brother");
+    expect(ContentStore.tidyPersonName("Jess - Gran")).toBe("Jess' grandmother");
+  });
+
+  it("leaves other names alone", () => {
+    expect(ContentStore.tidyPersonName("Ser Gillard")).toBe("Ser Gillard");
+    expect(ContentStore.tidyPersonName("Corvin - the Elder")).toBe("Corvin - the Elder");
+    expect(ContentStore.tidyPersonName("Horizon - Captain")).toBe("Horizon - Captain");
+    expect(ContentStore.tidyPersonName(undefined)).toBe(undefined);
+  });
+
+  it("finds a renamed person by their vault name in list search", () => {
+    const state = { search: "aerin - mum", facets: [], selected: {}, index: new Map() };
+    expect(matchesWorldFilters({ name: "Aerin's mother", vaultName: "Aerin - Mum" }, state)).toBe(true);
+  });
+});

@@ -72,7 +72,73 @@ const ContentStore = (function () {
       const entry = manifest && manifest.tables && manifest.tables[name];
       if (!entry || !entry.path) return null;
       const path = /\.json$/.test(entry.path) ? entry.path : entry.path + "/index.json";
-      return fetchJson(path);
+      return fetchJson(path).then(stripTemplateFiller).then(function (records) {
+        return name === "npcs" ? tidyPersonNames(records) : records;
+      });
+    });
+  }
+
+  // The vault's note templates start every note with stand-in text — "This
+  // is the persons description.", an alias of "characters other name" —
+  // which the export copies through until someone writes the real thing.
+  // Shown on the site it reads as real content, so it's dropped here, once,
+  // for every page.
+  const FILLER_SUMMARY_RE = /^\s*this is the [a-z' ]*description\.?\s*$/i;
+  const FILLER_ALIASES = ["characters other name"];
+
+  function isTemplateFiller(text) {
+    return typeof text === "string" && FILLER_SUMMARY_RE.test(text);
+  }
+
+  // A person noted only by how they relate to someone else is often filed
+  // as "Aerin - Mum" or "Petra - Brother". On the site that reads better as
+  // "Aerin's mother", so the name is rewritten when the part after the dash
+  // is a family word; the vault's own name is kept as vaultName. Any other
+  // name ("Ser Gillard", "Corvin - the Elder") is left as it is.
+  const FAMILY_WORDS = {
+    mum: "mother", mom: "mother", mam: "mother", mother: "mother", ma: "mother",
+    dad: "father", father: "father", pa: "father",
+    parent: "parent", brother: "brother", sister: "sister", sibling: "sibling",
+    son: "son", daughter: "daughter", child: "child",
+    wife: "wife", husband: "husband", partner: "partner", spouse: "spouse",
+    uncle: "uncle", aunt: "aunt", auntie: "aunt", cousin: "cousin",
+    nephew: "nephew", niece: "niece",
+    grandma: "grandmother", gran: "grandmother", nan: "grandmother", grandmother: "grandmother",
+    grandpa: "grandfather", grandad: "grandfather", granddad: "grandfather", grandfather: "grandfather"
+  };
+  const FAMILY_NAME_RE = /^(.+?)\s+[-\u2013\u2014]\s+([A-Za-z]+)\s*$/;
+
+  function tidyPersonName(name) {
+    const match = FAMILY_NAME_RE.exec(String(name || ""));
+    const word = match && FAMILY_WORDS[match[2].toLowerCase()];
+    if (!word) return name;
+    const owner = match[1].trim();
+    return owner + (/s$/i.test(owner) ? "'" : "'s") + " " + word;
+  }
+
+  function tidyPersonNames(records) {
+    if (!Array.isArray(records)) return records;
+    return records.map(function (record) {
+      if (!record || typeof record.name !== "string") return record;
+      const tidy = tidyPersonName(record.name);
+      return tidy === record.name ? record : Object.assign({}, record, { name: tidy, vaultName: record.name });
+    });
+  }
+
+  function stripTemplateFiller(records) {
+    if (!Array.isArray(records)) return records;
+    return records.map(function (record) {
+      if (!record || typeof record !== "object") return record;
+      const fillerSummary = isTemplateFiller(record.summary);
+      const aliases = Array.isArray(record.aliases)
+        ? record.aliases.filter(function (a) { return FILLER_ALIASES.indexOf(String(a).trim().toLowerCase()) === -1; })
+        : record.aliases;
+      if (!fillerSummary && aliases === record.aliases) return record;
+      if (!fillerSummary && aliases.length === record.aliases.length) return record;
+      const clean = Object.assign({}, record);
+      if (fillerSummary) delete clean.summary;
+      if (Array.isArray(record.aliases)) clean.aliases = aliases;
+      return clean;
     });
   }
 
@@ -170,6 +236,8 @@ const ContentStore = (function () {
   return {
     getManifest: getManifest,
     getTable: getTable,
+    stripTemplateFiller: stripTemplateFiller,
+    tidyPersonName: tidyPersonName,
     getBasesForSlug: getBasesForSlug,
     getEntityIndex: getEntityIndex,
     getMapIndex: getMapIndex,
