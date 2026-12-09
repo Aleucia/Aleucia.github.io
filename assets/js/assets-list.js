@@ -13,20 +13,19 @@
  * locations.mapId, falling back to the location id's basename when mapId
  * isn't populated yet (same convention world.js's renderLocationMap uses).
  *
- * The type filter can be preselected from the URL, e.g.
- * assets.html?type=Map or assets.html?type=Letter&type=Quest%20Poster.
+ * The filters are drawn by filter-list.js. The type filter can be
+ * preselected from the URL, e.g. assets.html?type=Map or
+ * assets.html?type=Letter&type=Quest%20Poster.
  */
 
 const MAP_ASSET_TYPE = "Map";
 const DEFAULT_CORRESPONDENCE_TYPE = "Correspondence";
 
-const assetsListState = {
-  assets: [],
-  search: "",
-  assetTypes: new Set(),
-  locationTypes: new Set(),
-  tags: new Set(),
-};
+const ASSET_FACETS = [
+  { key: "type", label: "Type", value: function (a) { return a.assetType; } },
+  { key: "locationType", label: "Location Type", value: function (a) { return a.locationType; }, format: capitalize },
+  { key: "tag", label: "Tags", value: function (a) { return a.tags; } },
+];
 
 async function initAssetsList() {
   const [mapIndex, locations, correspondence] = await Promise.all([
@@ -35,19 +34,21 @@ async function initAssetsList() {
     ContentStore.getTable("correspondence"),
   ]);
   const body = document.getElementById("pageBody");
+  const assets = buildAssets(mapIndex, locations, correspondence);
 
-  assetsListState.assets = buildAssets(mapIndex, locations, correspondence);
-
-  if (assetsListState.assets.length === 0) {
+  if (assets.length === 0) {
     body.appendChild(emptyState("No assets recorded yet. Check back as the chronicle grows."));
     return;
   }
 
-  new URLSearchParams(window.location.search).getAll("type").forEach(function (type) {
-    assetsListState.assetTypes.add(type);
+  renderFilterList(body, {
+    records: assets,
+    facets: ASSET_FACETS,
+    placeholder: "Search assets…",
+    countLabel: "assets",
+    emptyText: "No assets match the selected filters.",
+    card: assetCard,
   });
-
-  renderAssetsLayout(body);
 }
 
 function buildAssets(mapIndex, locations, correspondence) {
@@ -82,188 +83,8 @@ function correspondenceAsset(record) {
     locationType: undefined,
     // Every correspondence note carries Category/Correspondence (it's how the
     // exporter finds them), so it says nothing the Type filter doesn't.
-    tags: (record.tags || []).filter(function (tag) { return tag.indexOf("Category/") !== 0; }),
+    tags: visibleTags(record.tags),
   };
-}
-
-function renderAssetsLayout(body) {
-  const layout = document.createElement("div");
-  layout.className = "assets-layout";
-
-  const sidebar = document.createElement("aside");
-  sidebar.className = "assets-sidebar";
-  sidebar.appendChild(buildSearchFilter());
-
-  const typeGroup = buildCheckboxFilter(
-    "Type",
-    facetCounts(assetsListState.assets, "assetType"),
-    assetsListState.assetTypes
-  );
-  if (typeGroup) sidebar.appendChild(typeGroup);
-
-  const locationTypeGroup = buildCheckboxFilter(
-    "Location Type",
-    facetCounts(assetsListState.assets, "locationType"),
-    assetsListState.locationTypes,
-    capitalize
-  );
-  if (locationTypeGroup) sidebar.appendChild(locationTypeGroup);
-
-  const tagGroup = buildCheckboxFilter("Tags", facetCounts(assetsListState.assets, "tags"), assetsListState.tags);
-  if (tagGroup) sidebar.appendChild(tagGroup);
-
-  sidebar.appendChild(buildClearButton());
-
-  const results = document.createElement("div");
-  results.className = "assets-results";
-
-  const count = document.createElement("p");
-  count.className = "filter-results-count";
-  count.id = "assetsResultsCount";
-  results.appendChild(count);
-
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  grid.id = "assetsGrid";
-  results.appendChild(grid);
-
-  const empty = emptyState("No assets match the selected filters.");
-  empty.id = "assetsEmptyState";
-  empty.hidden = true;
-  results.appendChild(empty);
-
-  layout.appendChild(sidebar);
-  layout.appendChild(results);
-  body.appendChild(layout);
-
-  renderAssetsGrid();
-}
-
-// Distinct values (with counts against the full, unfiltered list) for a
-// field that's either a single string (assetType, locationType) or a
-// string[] (tags).
-function facetCounts(assets, field) {
-  const counts = new Map();
-  assets.forEach(function (asset) {
-    const value = asset[field];
-    const values = Array.isArray(value) ? value : (value ? [value] : []);
-    values.forEach(function (v) { counts.set(v, (counts.get(v) || 0) + 1); });
-  });
-  return Array.from(counts.keys())
-    .sort()
-    .map(function (value) { return { value: value, count: counts.get(value) }; });
-}
-
-function buildSearchFilter() {
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const label = document.createElement("label");
-  label.className = "filter-label";
-  label.setAttribute("for", "assetSearchInput");
-  label.textContent = "Search";
-  wrap.appendChild(label);
-
-  const input = document.createElement("input");
-  input.type = "search";
-  input.id = "assetSearchInput";
-  input.className = "filter-search-input";
-  input.placeholder = "Search assets…";
-  input.addEventListener("input", function () {
-    assetsListState.search = input.value.trim().toLowerCase();
-    renderAssetsGrid();
-  });
-  wrap.appendChild(input);
-
-  return wrap;
-}
-
-function buildCheckboxFilter(label, options, selectedSet, formatFn) {
-  if (!options.length) return null;
-
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const list = document.createElement("div");
-  list.className = "filter-checkbox-list";
-  wrap.appendChild(buildCollapseToggle(label, list));
-  options.forEach(function (option) {
-    const optionLabel = document.createElement("label");
-    optionLabel.className = "filter-checkbox";
-
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.value = option.value;
-    input.checked = selectedSet.has(option.value);
-    input.addEventListener("change", function () {
-      if (input.checked) selectedSet.add(option.value);
-      else selectedSet.delete(option.value);
-      renderAssetsGrid();
-    });
-    optionLabel.appendChild(input);
-
-    const text = document.createElement("span");
-    text.textContent = formatFn ? formatFn(option.value) : option.value;
-    optionLabel.appendChild(text);
-
-    const countTag = document.createElement("span");
-    countTag.className = "filter-checkbox-count";
-    countTag.textContent = "(" + option.count + ")";
-    optionLabel.appendChild(countTag);
-
-    list.appendChild(optionLabel);
-  });
-  wrap.appendChild(list);
-
-  return wrap;
-}
-
-function buildClearButton() {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "filter-clear-btn";
-  btn.textContent = "Clear filters";
-  btn.addEventListener("click", function () {
-    assetsListState.search = "";
-    assetsListState.assetTypes.clear();
-    assetsListState.locationTypes.clear();
-    assetsListState.tags.clear();
-    document.querySelectorAll(".assets-sidebar input").forEach(function (el) {
-      if (el.type === "checkbox") el.checked = false;
-      else el.value = "";
-    });
-    renderAssetsGrid();
-  });
-  return btn;
-}
-
-function matchesAssetFilters(asset) {
-  if (assetsListState.search) {
-    const haystack = (asset.name + " " + (asset.summary || "")).toLowerCase();
-    if (haystack.indexOf(assetsListState.search) === -1) return false;
-  }
-  if (assetsListState.assetTypes.size && !assetsListState.assetTypes.has(asset.assetType)) return false;
-  if (assetsListState.locationTypes.size && !assetsListState.locationTypes.has(asset.locationType)) return false;
-  if (assetsListState.tags.size) {
-    const hasTag = asset.tags.some(function (tag) { return assetsListState.tags.has(tag); });
-    if (!hasTag) return false;
-  }
-  return true;
-}
-
-function renderAssetsGrid() {
-  const grid = document.getElementById("assetsGrid");
-  const empty = document.getElementById("assetsEmptyState");
-  const count = document.getElementById("assetsResultsCount");
-
-  const filtered = assetsListState.assets.filter(matchesAssetFilters);
-  count.textContent = filtered.length + " of " + assetsListState.assets.length + " assets";
-
-  grid.innerHTML = "";
-  grid.hidden = filtered.length === 0;
-  empty.hidden = filtered.length !== 0;
-
-  filtered.forEach(function (asset) { grid.appendChild(assetCard(asset)); });
 }
 
 function assetCard(asset) {

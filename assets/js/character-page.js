@@ -75,25 +75,24 @@ async function initCharacterPageFromLocation() {
   const session = typeof getSession === "function" ? getSession() : null;
   const slug = characterParam || (session ? characterSlug(session.username) : null);
 
-  if (!slug) {
-    document.getElementById("pageTitle").textContent = "Chronicle";
-    document.getElementById("pageBody").appendChild(emptyState("No character specified."));
-    return;
-  }
+  if (!slug) return showNoCharacter("No character specified.");
 
   const characters = await ContentStore.getTable("characters");
   const record = (characters || []).find(function (c) { return characterSlug(c.name) === slug; });
 
-  if (!record) {
-    document.getElementById("pageTitle").textContent = "Chronicle";
-    document.getElementById("pageBody").appendChild(emptyState("This character could not be found in the roster."));
-    return;
-  }
+  if (!record) return showNoCharacter(CHARACTER_NOT_FOUND);
 
   document.body.dataset.character = record.name;
   if (!section) return initCharacterOverview(characterParam);
   setCharacterBackLinkDefault(characterParam, record.name);
   return initCharacterPage(section);
+}
+
+const CHARACTER_NOT_FOUND = "This character could not be found in the roster.";
+
+function showNoCharacter(message) {
+  document.getElementById("pageTitle").textContent = "Chronicle";
+  document.getElementById("pageBody").appendChild(emptyState(message));
 }
 
 function characterSlug(name) {
@@ -127,15 +126,11 @@ async function initCharacterOverview(characterParam) {
   const profile = await getCharacterProfile(name);
 
   document.getElementById("sessionUser").textContent = name;
-  document.title = "Aleucia \u2014 " + name;
-  document.getElementById("pageTitle").textContent = name;
-  document.getElementById("pageLead").textContent = characterParam
-    ? "Their story within the world of Aleucia"
-    : "Your story within the world of Aleucia";
+  setPageHeading(name, name, (characterParam ? "Their" : "Your") + " story within the world of Aleucia");
 
   const body = document.getElementById("pageBody");
   if (!profile) {
-    body.appendChild(emptyState("This character could not be found in the roster."));
+    body.appendChild(emptyState(CHARACTER_NOT_FOUND));
     return;
   }
   renderCharacterOverview(profile, name, document.getElementById("characterHero"), body, characterParam);
@@ -152,15 +147,13 @@ async function initCharacterPage(section) {
   const profile = await getCharacterProfile(name);
 
   document.getElementById("sessionUser").textContent = name;
-  document.title = "Aleucia — " + name + " — " + def.heading;
-  document.getElementById("pageTitle").textContent = def.heading;
-  document.getElementById("pageLead").textContent = def.lead;
+  setPageHeading(name + " — " + def.heading, def.heading, def.lead);
 
   renderCharacterHeader(profile, name);
 
   const body = document.getElementById("pageBody");
   if (!profile) {
-    body.appendChild(emptyState("This character could not be found in the roster."));
+    body.appendChild(emptyState(CHARACTER_NOT_FOUND));
     return;
   }
   await def.render(profile, body);
@@ -170,21 +163,15 @@ function renderCharacterHeader(profile, name) {
   const header = document.getElementById("characterHeader");
   if (!profile) return;
 
-  const img = document.createElement("img");
-  img.className = "character-portrait";
+  const img = el("img", "character-portrait");
   img.src = profile.image;
   img.alt = name;
 
-  const info = document.createElement("div");
-  info.className = "character-header-info";
+  const info = el("div", "character-header-info");
 
-  const title = document.createElement("div");
-  title.className = "character-header-name";
-  title.textContent = name;
-  info.appendChild(title);
+  info.appendChild(el("div", "character-header-name", name));
 
-  const stats = document.createElement("div");
-  stats.className = "stat-row";
+  const stats = el("div", "stat-row");
   [
     ["Race", profile.race],
     ["Class", profile.charClass],
@@ -208,8 +195,7 @@ function renderCharacterHeader(profile, name) {
 }
 
 function statChip(label, value) {
-  const chip = document.createElement("span");
-  chip.className = "stat-chip";
+  const chip = el("span", "stat-chip");
   chip.innerHTML = label + ": <strong>" + escapeHtml(String(value)) + "</strong>";
   return chip;
 }
@@ -232,26 +218,15 @@ function parseSpellDescription(description) {
 // ---------------------------------------------------------------------------
 
 function renderItems(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "world.html?table=items";
-  catalogLink.textContent = "Browse the full Item Catalog →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("world.html?table=items", "Browse the full Item Catalog →"));
 
   if (!profile.items.length) {
     body.appendChild(emptyState("Your inventory is empty — nothing recorded in your possession yet."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.items.forEach(function (item) {
-    const card = document.createElement("a");
-    card.className = "card";
-    card.href = ContentStore.detailHref("items", item.id);
-    card.innerHTML = '<p class="card-title">' + escapeHtml(item.name) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.items, function (item) {
+    return simpleCard(item.name, null, ContentStore.detailHref("items", item.id));
+  }));
 }
 
 // Known recipes come from owned recipe cards and recipe books (see
@@ -259,38 +234,24 @@ function renderItems(profile, body) {
 // the recipes table links there; one only published inside a book links to
 // that book on books.html.
 function renderRecipes(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "world.html?table=recipes";
-  catalogLink.textContent = "Browse all Recipes →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("world.html?table=recipes", "Browse all Recipes →"));
 
   const recipes = profile.recipes || [];
   if (!recipes.length) {
     body.appendChild(emptyState("No recipes learned yet — find a recipe book or a master willing to teach."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  recipes.forEach(function (recipe) {
-    grid.appendChild(recipeCard(recipe));
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(recipes, recipeCard));
 }
 
 function recipeCard(recipe) {
-  const card = document.createElement(recipe.hasPage || recipe.books.length ? "a" : "div");
-  card.className = "card";
-  if (recipe.hasPage) card.href = ContentStore.detailHref("recipes", recipe.id);
-  else if (recipe.books.length) card.href = "books.html?book=" + encodeURIComponent(recipe.books[0].id);
-
+  const href = recipe.hasPage ? ContentStore.detailHref("recipes", recipe.id)
+    : recipe.books.length ? "books.html?book=" + encodeURIComponent(recipe.books[0].id)
+    : null;
   const subtitle = recipe.books.length
     ? "From " + recipe.books.map(function (b) { return b.name; }).join(", ")
-    : recipe.craftingTier || "";
-  card.innerHTML =
-    '<p class="card-title">' + escapeHtml(recipe.name || recipe.id) + '</p>' +
-    (subtitle ? '<p class="card-body">' + escapeHtml(subtitle) + '</p>' : "");
-  return card;
+    : recipe.craftingTier;
+  return simpleCard(recipe.name || recipe.id, subtitle || null, href);
 }
 
 // Sent/received come from the letter's own Sender/Recipient fields;
@@ -299,28 +260,17 @@ function recipeCard(recipe) {
 // can carry more than one role (e.g. kept after being received), shown as a
 // "Sent · Received"-style subtitle on its card.
 function renderCorrespondence(profile, body) {
-  const catalogLink = document.createElement("a");
-  catalogLink.className = "section-link";
-  catalogLink.href = "assets.html";
-  catalogLink.textContent = "Browse all Assets →";
-  body.appendChild(catalogLink);
+  body.appendChild(sectionLink("assets.html", "Browse all Assets →"));
 
   if (!profile.correspondence.length) {
     body.appendChild(emptyState("No correspondence recorded yet — no word has reached you."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.correspondence.forEach(function (letter) {
-    const card = document.createElement("a");
-    card.className = "card";
-    card.href = ContentStore.detailHref("correspondence", letter.id);
-    card.innerHTML =
-      '<p class="card-title">' + escapeHtml(letter.name) + '</p>' +
-      '<p class="card-body">' + escapeHtml(letter.roles.join(" · ")) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.correspondence, letterCard));
+}
+
+function letterCard(letter) {
+  return simpleCard(letter.name, letter.roles.join(" · "), ContentStore.detailHref("correspondence", letter.id));
 }
 
 // Entries render in the order profile.timeline provides them —
@@ -331,8 +281,7 @@ function renderTimeline(profile, body) {
     body.appendChild(emptyState("Your chronicle has yet to be written — the tale continues at the table."));
     return;
   }
-  const list = document.createElement("div");
-  list.className = "timeline";
+  const list = el("div", "timeline");
   profile.timeline.forEach(function (entry, index) {
     list.appendChild(timelineEntry(entry, index));
   });
@@ -352,42 +301,29 @@ function timelineEntry(entry, index) {
   const details = entry.details !== undefined ? entry.details : entry.text;
   const expandable = !entry.href && !!summary && !!details && details !== summary;
 
-  const item = document.createElement("div");
-  item.className = "timeline-entry";
+  const item = el("div", "timeline-entry");
 
   const toggle = document.createElement(expandable ? "button" : "div");
   toggle.className = "timeline-entry-toggle";
 
-  const heading = document.createElement("p");
-  heading.className = "timeline-entry-heading";
-  heading.textContent = entry.heading;
-  toggle.appendChild(heading);
+  toggle.appendChild(el("p", "timeline-entry-heading", entry.heading));
 
   if (entry.dates && entry.dates.length) toggle.appendChild(sessionDatesLine(entry.dates, "timeline-entry-dates"));
 
-  const summaryText = document.createElement("p");
-  summaryText.className = "timeline-entry-summary";
-  summaryText.textContent = summary || (entry.href ? "" : details) || "";
+  const summaryText = el("p", "timeline-entry-summary", summary || (entry.href ? "" : details) || "");
   if (summaryText.textContent) toggle.appendChild(summaryText);
 
   if (entry.attendees && entry.attendees.length) {
-    const present = document.createElement("p");
-    present.className = "timeline-entry-attendees";
-    present.textContent = "Present: " + entry.attendees.join(", ");
-    toggle.appendChild(present);
+    toggle.appendChild(el("p", "timeline-entry-attendees", "Present: " + entry.attendees.join(", ")));
   }
 
   if (entry.href) {
     const earned = sessionXpFor(entry.xp, viewerCharacterName());
     if (earned !== undefined) {
-      const xpLine = document.createElement("p");
-      xpLine.className = "timeline-entry-xp";
-      xpLine.textContent = formatXp(earned) + " XP earned";
-      toggle.appendChild(xpLine);
+      toggle.appendChild(el("p", "timeline-entry-xp", formatXp(earned) + " XP earned"));
     }
 
-    const link = document.createElement("a");
-    link.className = "timeline-entry-link";
+    const link = el("a", "timeline-entry-link");
     link.href = entry.href;
     link.textContent = "Read the full account";
     toggle.appendChild(link);
@@ -400,16 +336,14 @@ function timelineEntry(entry, index) {
     toggle.type = "button";
     toggle.setAttribute("aria-expanded", "false");
 
-    const chevron = document.createElement("span");
-    chevron.className = "timeline-entry-chevron";
+    const chevron = el("span", "timeline-entry-chevron");
     chevron.setAttribute("aria-hidden", "true");
     toggle.appendChild(chevron);
 
     const panelId = "timeline-entry-details-" + index;
     toggle.setAttribute("aria-controls", panelId);
 
-    const panel = document.createElement("div");
-    panel.className = "timeline-entry-details";
+    const panel = el("div", "timeline-entry-details");
     panel.id = panelId;
     panel.hidden = true;
     const detailsText = document.createElement("p");
@@ -436,15 +370,10 @@ function timelineEntry(entry, index) {
 // sessionDates() in character-data.js) as one line: "In game 3433-05-14 ·
 // Played 2025-06-22".
 function sessionDatesLine(dates, className) {
-  const line = document.createElement("p");
-  line.className = "session-dates " + className;
+  const line = el("p", "session-dates " + className);
   dates.forEach(function (date) {
-    const part = document.createElement("span");
-    part.className = "session-date";
-    const label = document.createElement("span");
-    label.className = "session-date-label";
-    label.textContent = date.label;
-    part.appendChild(label);
+    const part = el("span", "session-date");
+    part.appendChild(el("span", "session-date-label", date.label));
     part.appendChild(document.createTextNode(" " + date.value));
     line.appendChild(part);
   });
@@ -468,18 +397,12 @@ function formatXp(value) {
 // marking that character's column. Wide ledgers scroll sideways rather than
 // squeezing every column.
 function xpTable(xp, highlight) {
-  const wrap = document.createElement("div");
-  wrap.className = "xp-ledger";
+  const wrap = el("div", "xp-ledger");
 
-  const title = document.createElement("div");
-  title.className = "xp-ledger-title";
-  title.textContent = "XP awarded";
-  wrap.appendChild(title);
+  wrap.appendChild(el("div", "xp-ledger-title", "XP awarded"));
 
-  const scroller = document.createElement("div");
-  scroller.className = "xp-ledger-scroll";
-  const table = document.createElement("table");
-  table.className = "xp-table";
+  const scroller = el("div", "xp-ledger-scroll");
+  const table = el("table", "xp-table");
 
   const highlightKey = highlight ? String(highlight).trim().toLowerCase() : "";
   const highlightIndex = highlightKey
@@ -536,15 +459,7 @@ function renderQuests(profile, body) {
     body.appendChild(emptyState("No quests logged yet — your first thread awaits."));
     return;
   }
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  profile.quests.forEach(function (quest) {
-    const card = document.createElement("div");
-    card.className = "card";
-    card.innerHTML = '<p class="card-title">' + escapeHtml(quest) + '</p>';
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+  body.appendChild(cardGrid(profile.quests, function (quest) { return simpleCard(quest); }));
 }
 
 async function renderRelationships(profile, body) {
@@ -557,28 +472,14 @@ async function renderRelationships(profile, body) {
   }
 
   const rel = profile.relationships;
-  const groups = [
-    ["Family", rel.parent.concat(rel.partner, rel.children, rel.sibling)],
-    ["Allies", rel.ally],
-    ["Enemies", rel.enemy]
-  ];
-
-  const hasAny = groups.some(function (g) { return g[1].length; }) ||
-    rel.memberships.length || rel.groups.length;
-
-  if (!hasAny) return;
-
-  groups.forEach(function (g) {
-    if (!g[1].length) return;
-    body.appendChild(sectionHeading(g[0]));
-    body.appendChild(tagList(g[1]));
-  });
+  appendTagSection(body, "Family", rel.parent.concat(rel.partner, rel.children, rel.sibling));
+  appendTagSection(body, "Allies", rel.ally);
+  appendTagSection(body, "Enemies", rel.enemy);
 
   if (rel.memberships.length) {
     body.appendChild(sectionHeading("Guild & Faction Memberships"));
     rel.memberships.forEach(function (m) {
-      const card = document.createElement("div");
-      card.className = "membership-card";
+      const card = el("div", "membership-card");
       const detailParts = [];
       if (m.status) detailParts.push(m.status);
       if (m.rank) detailParts.push("Rank " + m.rank);
@@ -591,10 +492,7 @@ async function renderRelationships(profile, body) {
     });
   }
 
-  if (rel.groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(rel.groups));
-  }
+  appendTagSection(body, "Connected Groups", rel.groups);
 }
 
 function spellLevelLabel(level) {
@@ -621,29 +519,27 @@ function spellCircleUrl(spell) {
   return "assets/spell-circles/" + String(spell.id || "").split("/").pop() + ".svg";
 }
 
+// "Evocation · Ritual · Concentration": the school and any flags.
+function spellMeta(spell) {
+  return [spell.school, spell.ritual && "Ritual", spell.concentration && "Concentration"].filter(Boolean).join(" · ");
+}
+
 function spellCell(className, text) {
-  const cell = document.createElement("span");
-  cell.className = "spell-cell " + className;
-  cell.textContent = text || "";
-  return cell;
+  return el("span", "spell-cell " + className, text || "");
 }
 
 // One row per spell, laid out as a table: the name bar (the <summary>)
 // carries level, name, casting time, duration and range, and toggles the
 // expanded view — a stat grid plus the rules text — when touched/clicked.
 function spellCard(spell) {
-  const card = document.createElement("details");
-  card.className = "card spell-card";
+  const card = el("details", "card spell-card");
 
-  const flags = [spell.ritual ? "Ritual" : null, spell.concentration ? "Concentration" : null].filter(Boolean);
-  const meta = [spell.school].concat(flags).filter(Boolean).join(" · ");
+  const meta = spellMeta(spell);
 
-  const summary = document.createElement("summary");
-  summary.className = "spell-row";
+  const summary = el("summary", "spell-row");
   summary.appendChild(spellCell("spell-level", spellLevelLabel(spell.level)));
 
-  const name = document.createElement("span");
-  name.className = "spell-cell spell-name";
+  const name = el("span", "spell-cell spell-name");
   name.innerHTML =
     '<span class="card-title">' + escapeHtml(spell.name) +
     (spell.prepared ? ' <span class="spell-prepared">Prepared</span>' : "") + "</span>" +
@@ -654,20 +550,16 @@ function spellCard(spell) {
   summary.appendChild(spellCell("spell-duration", collapsedDuration(spell.duration)));
   summary.appendChild(spellCell("spell-range", spell.range));
 
-  const toggle = document.createElement("span");
-  toggle.className = "spell-toggle";
+  const toggle = el("span", "spell-toggle");
   toggle.setAttribute("aria-hidden", "true");
   summary.appendChild(toggle);
   card.appendChild(summary);
 
-  const details = document.createElement("div");
-  details.className = "spell-details";
+  const details = el("div", "spell-details");
 
-  const notation = document.createElement("div");
-  notation.className = "spell-notation";
+  const notation = el("div", "spell-notation");
   if (spell.id) {
-    const circle = document.createElement("img");
-    circle.className = "spell-circle";
+    const circle = el("img", "spell-circle");
     circle.loading = "lazy";
     circle.alt = spell.name + " spell writing circle";
     circle.src = spellCircleUrl(spell);
@@ -696,8 +588,7 @@ function spellCard(spell) {
     ["Duration", spell.duration],
     ["School", spell.school]
   ].filter(function (pair) { return pair[1]; });
-  const list = document.createElement("dl");
-  list.className = "spell-stats";
+  const list = el("dl", "spell-stats");
   stats.forEach(function (pair) {
     const item = document.createElement("div");
     const term = document.createElement("dt");
@@ -711,8 +602,7 @@ function spellCard(spell) {
   details.appendChild(list);
 
   if (spell.description) {
-    const text = document.createElement("div");
-    text.className = "card-body spell-description";
+    const text = el("div", "card-body spell-description");
     parseSpellDescription(spell.description).forEach(function (block) {
       const node = document.createElement(block.heading ? "h4" : "p");
       node.textContent = block.text;
@@ -739,14 +629,10 @@ function savedSpellNotation() {
 }
 
 function notationToggle(list) {
-  const group = document.createElement("div");
-  group.className = "notation-toggle";
+  const group = el("div", "notation-toggle");
   group.setAttribute("role", "group");
   group.setAttribute("aria-label", "Spell notation");
-  const label = document.createElement("span");
-  label.className = "notation-toggle-label";
-  label.textContent = "Notation";
-  group.appendChild(label);
+  group.appendChild(el("span", "notation-toggle-label", "Notation"));
   SPELL_NOTATIONS.forEach(function (n) {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -780,21 +666,16 @@ function renderSpellbook(profile, body) {
   });
   body.appendChild(exportBtn);
 
-  const list = document.createElement("div");
-  list.className = "spell-list";
+  const list = el("div", "spell-list");
   list.dataset.notation = savedSpellNotation();
   body.appendChild(notationToggle(list));
 
-  const header = document.createElement("div");
-  header.className = "spell-header";
+  const header = el("div", "spell-header");
   [["spell-level", "Level"], ["spell-name", "Name"], ["spell-casting", "Casting Time"],
    ["spell-duration", "Duration"], ["spell-range", "Range"]].forEach(function (col) {
-    const cell = document.createElement("span");
-    cell.className = "spell-cell " + col[0];
-    cell.textContent = col[1];
-    header.appendChild(cell);
+    header.appendChild(spellCell(col[0], col[1]));
   });
-  header.appendChild(Object.assign(document.createElement("span"), { className: "spell-toggle" }));
+  header.appendChild(el("span", "spell-toggle"));
 
   list.appendChild(header);
   profile.spells.forEach(function (spell) {
@@ -818,8 +699,7 @@ function buildSpellbookPrintHtml(spells, name) {
       currentLevel = spell.level;
       html += "<h2>" + (spell.level === 0 ? "Cantrips" : escapeHtml(spellLevelLabel(spell.level)) + " Level") + "</h2>";
     }
-    const flags = [spell.ritual ? "Ritual" : null, spell.concentration ? "Concentration" : null].filter(Boolean);
-    const meta = [spell.school].concat(flags).filter(Boolean).join(" · ");
+    const meta = spellMeta(spell);
     const stats = [
       ["Casting Time", spell.castingTime], ["Range", spell.range],
       ["Components", spell.components], ["Duration", spell.duration]

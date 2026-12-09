@@ -103,17 +103,12 @@ function worldTableParent(table) {
 }
 
 function renderWorldHub() {
-  document.title = "Aleucia — The World";
-  document.getElementById("pageTitle").textContent = "The World";
-  document.getElementById("pageLead").textContent = "Lands, powers, people and the threads that bind them.";
+  setPageHeading("The World", "The World", "Lands, powers, people and the threads that bind them.");
   if (typeof renderSiteHub === "function") renderSiteHub("world", document.getElementById("pageBody"));
 }
 
-// Sidebar filters for each table's list view. Each facet names the URL
-// parameter that can preselect it (e.g. world.html?table=items&rarity=Rare)
-// and pulls a string or string[] off a record; values that resolve to
-// nothing are skipped, and a facet with no values at all isn't shown.
-// Every table also gets name/summary search and a Tags facet.
+// Sidebar filters for each table's list view (see filter-list.js for how a
+// facet works). Every table also gets search and a Tags facet.
 const TABLE_FACETS = {
   locations: [
     { key: "type", label: "Type", value: function (r) { return r.locationType; }, format: capitalize },
@@ -147,59 +142,15 @@ const TABLE_FACETS = {
 const TAG_FACET = {
   key: "tag",
   label: "Tags",
-  value: function (r) { return (r.tags || []).filter(function (tag) { return tag.indexOf("Category/") !== 0; }); }
-};
-
-const worldListState = {
-  table: null,
-  records: [],
-  index: new Map(),
-  maps: [],
-  facets: [],
-  search: "",
-  selected: {}
+  value: function (r) { return visibleTags(r.tags); }
 };
 
 function tableFacets(table) {
   return (TABLE_FACETS[table] || []).concat([TAG_FACET]);
 }
 
-function facetValues(facet, record, index) {
-  const value = facet.value(record, index);
-  const values = Array.isArray(value) ? value : [value];
-  return values.filter(function (v) { return v !== undefined && v !== null && v !== ""; }).map(String);
-}
-
-// Distinct values (with counts against the full, unfiltered list) for one
-// facet, sorted alphabetically.
-function facetOptions(records, facet, index) {
-  const counts = new Map();
-  records.forEach(function (record) {
-    facetValues(facet, record, index).forEach(function (v) { counts.set(v, (counts.get(v) || 0) + 1); });
-  });
-  return Array.from(counts.keys())
-    .sort(function (a, b) { return a.localeCompare(b); })
-    .map(function (value) { return { value: value, count: counts.get(value) }; });
-}
-
-// A record passes when it matches the search text and, for every facet with
-// something ticked, carries at least one of the ticked values.
-function matchesWorldFilters(record, state) {
-  if (state.search) {
-    const haystack = ((record.name || "") + " " + (record.vaultName || "") + " " + (record.summary || "")).toLowerCase();
-    if (haystack.indexOf(state.search) === -1) return false;
-  }
-  return state.facets.every(function (facet) {
-    const selected = state.selected[facet.key];
-    if (!selected || selected.size === 0) return true;
-    return facetValues(facet, record, state.index).some(function (v) { return selected.has(v); });
-  });
-}
-
 async function renderList(table, meta) {
-  document.title = "Aleucia — " + meta.label;
-  document.getElementById("pageTitle").textContent = meta.label;
-  document.getElementById("pageLead").textContent = meta.lead;
+  setPageHeading(meta.label, meta.label, meta.lead);
 
   const [records, index, maps] = await Promise.all([
     ContentStore.getTable(table),
@@ -211,11 +162,7 @@ async function renderList(table, meta) {
   // Recipe books are read and printed whole on books.html; the Recipes
   // page is where they live in the site's structure.
   if (table === "recipes") {
-    const booksLink = document.createElement("a");
-    booksLink.className = "section-link";
-    booksLink.href = "books.html";
-    booksLink.textContent = "Read the Recipe Books →";
-    body.appendChild(booksLink);
+    body.appendChild(sectionLink("books.html", "Read the Recipe Books →"));
   }
 
   if (!records || records.length === 0) {
@@ -223,209 +170,58 @@ async function renderList(table, meta) {
     return;
   }
 
-  const params = new URLSearchParams(window.location.search);
-  worldListState.table = table;
-  worldListState.records = records.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); });
-  worldListState.index = index;
-  worldListState.maps = maps;
-  worldListState.search = "";
-  worldListState.facets = tableFacets(table);
-  worldListState.selected = {};
-  worldListState.facets.forEach(function (facet) {
-    worldListState.selected[facet.key] = new Set(params.getAll(facet.key));
-  });
-
   document.querySelector(".page-content").classList.add("page-content--wide");
-
-  const layout = document.createElement("div");
-  layout.className = "assets-layout";
-
-  const sidebar = document.createElement("aside");
-  sidebar.className = "assets-sidebar";
-  sidebar.appendChild(buildWorldSearchFilter(meta));
-  worldListState.facets.forEach(function (facet) {
-    const group = buildWorldCheckboxFilter(facet, facetOptions(worldListState.records, facet, index));
-    if (group) sidebar.appendChild(group);
+  renderFilterList(body, {
+    records: records.slice().sort(function (a, b) { return (a.name || "").localeCompare(b.name || ""); }),
+    facets: tableFacets(table),
+    index: index,
+    placeholder: "Search " + meta.label.toLowerCase() + "…",
+    countLabel: "shown",
+    emptyText: "Nothing matches the selected filters.",
+    card: function (record) { return listCard(table, record, index, maps); }
   });
-  sidebar.appendChild(buildWorldClearButton());
-
-  const results = document.createElement("div");
-  results.className = "assets-results";
-
-  const count = document.createElement("p");
-  count.className = "filter-results-count";
-  count.id = "worldResultsCount";
-  results.appendChild(count);
-
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  grid.id = "worldGrid";
-  results.appendChild(grid);
-
-  const empty = emptyState("Nothing matches the selected filters.");
-  empty.id = "worldEmptyState";
-  empty.hidden = true;
-  results.appendChild(empty);
-
-  layout.appendChild(sidebar);
-  layout.appendChild(results);
-  body.appendChild(layout);
-
-  renderWorldGrid();
 }
 
-function buildWorldSearchFilter(meta) {
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const label = document.createElement("label");
-  label.className = "filter-label";
-  label.setAttribute("for", "worldSearchInput");
-  label.textContent = "Search";
-  wrap.appendChild(label);
-
-  const input = document.createElement("input");
-  input.type = "search";
-  input.id = "worldSearchInput";
-  input.className = "filter-search-input";
-  input.placeholder = "Search " + meta.label.toLowerCase() + "…";
-  input.addEventListener("input", function () {
-    worldListState.search = input.value.trim().toLowerCase();
-    renderWorldGrid();
-  });
-  wrap.appendChild(input);
-
-  return wrap;
-}
-
-function buildWorldCheckboxFilter(facet, options) {
-  if (!options.length) return null;
-  const selectedSet = worldListState.selected[facet.key];
-
-  const wrap = document.createElement("div");
-  wrap.className = "filter-group";
-
-  const list = document.createElement("div");
-  list.className = "filter-checkbox-list";
-  wrap.appendChild(buildCollapseToggle(facet.label, list));
-  options.forEach(function (option) {
-    const optionLabel = document.createElement("label");
-    optionLabel.className = "filter-checkbox";
-
-    const input = document.createElement("input");
-    input.type = "checkbox";
-    input.value = option.value;
-    input.checked = selectedSet.has(option.value);
-    input.addEventListener("change", function () {
-      if (input.checked) selectedSet.add(option.value);
-      else selectedSet.delete(option.value);
-      renderWorldGrid();
-    });
-    optionLabel.appendChild(input);
-
-    const text = document.createElement("span");
-    text.textContent = facet.format ? facet.format(option.value) : option.value;
-    optionLabel.appendChild(text);
-
-    const countTag = document.createElement("span");
-    countTag.className = "filter-checkbox-count";
-    countTag.textContent = "(" + option.count + ")";
-    optionLabel.appendChild(countTag);
-
-    list.appendChild(optionLabel);
-  });
-  wrap.appendChild(list);
-
-  return wrap;
-}
-
-function buildWorldClearButton() {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "filter-clear-btn";
-  btn.textContent = "Clear filters";
-  btn.addEventListener("click", function () {
-    worldListState.search = "";
-    Object.keys(worldListState.selected).forEach(function (key) { worldListState.selected[key].clear(); });
-    document.querySelectorAll(".assets-sidebar input").forEach(function (el) {
-      if (el.type === "checkbox") el.checked = false;
-      else el.value = "";
-    });
-    renderWorldGrid();
-  });
-  return btn;
-}
-
-function renderWorldGrid() {
-  const state = worldListState;
-  const grid = document.getElementById("worldGrid");
-  const empty = document.getElementById("worldEmptyState");
-  const count = document.getElementById("worldResultsCount");
-
-  const filtered = state.records.filter(function (record) { return matchesWorldFilters(record, state); });
-  count.textContent = filtered.length + " of " + state.records.length + " shown";
-
-  grid.innerHTML = "";
-  grid.hidden = filtered.length === 0;
-  empty.hidden = filtered.length !== 0;
-
-  filtered.forEach(function (record) {
-    if (state.table === "locations") grid.appendChild(locationCard(record, state.index, state.maps));
-    else if (state.table === "quests") grid.appendChild(questCard(record, state.index));
-    else if (state.table === "organisations") grid.appendChild(organisationCard(record));
-    else if (state.table === "items") grid.appendChild(itemCard(record));
-    else if (state.table === "npcs") grid.appendChild(personCard(record));
-    else grid.appendChild(recordCard(state.table, record));
-  });
+// One record's card on its table's list page.
+function listCard(table, record, index, maps) {
+  if (table === "locations") return locationCard(record, index, maps);
+  if (table === "quests") return questCard(record, index);
+  if (table === "organisations") return organisationCard(record);
+  if (table === "items") return itemCard(record);
+  if (table === "npcs") return personCard(record);
+  return recordCard(table, record);
 }
 
 function recordCard(table, record) {
-  const card = document.createElement("a");
-  card.className = "card";
-  card.href = ContentStore.detailHref(table, record.id);
-  card.innerHTML =
-    '<p class="card-title">' + escapeHtml(record.name) + "</p>" +
-    '<p class="card-body">' + escapeHtml(cardSubtitle(table, record)) + "</p>";
-  return card;
+  return simpleCard(record.name, cardSubtitle(table, record), ContentStore.detailHref(table, record.id));
 }
 
 // Shared by location, item, and faction cards: a background-image thumbnail
 // with just the name shown by default; hovering slides the name up and
 // reveals a list of facts over a blurred, darkened copy of the same image
 // (an overlay with a backdrop-filter blur sitting on top of the thumbnail,
-// rather than a second blurred image).
-function mediaCard(modifierClass, href, imageUrl, name, facts, emptyFactsText) {
-  const card = document.createElement("a");
-  card.className = "card " + modifierClass;
+// rather than a second blurred image). image is a path under the site root.
+function mediaCard(modifierClass, href, image, name, facts, emptyFactsText) {
+  const card = el("a", "card " + modifierClass);
   card.href = href;
 
-  const thumb = document.createElement("div");
-  thumb.className = "card-thumb" + (imageUrl ? "" : " card-thumb--empty");
-  if (imageUrl) thumb.style.backgroundImage = 'url("' + imageUrl + '")';
+  const thumb = el("div", "card-thumb" + (image ? "" : " card-thumb--empty"));
+  if (image) thumb.style.backgroundImage = 'url("' + encodeURI(image) + '")';
   card.appendChild(thumb);
 
-  const overlay = document.createElement("div");
-  overlay.className = "card-media-overlay";
+  const overlay = el("div", "card-media-overlay");
 
-  const title = document.createElement("p");
-  title.className = "card-title";
-  title.textContent = name;
-  overlay.appendChild(title);
+  overlay.appendChild(el("p", "card-title", name));
 
-  const factsWrap = document.createElement("div");
-  factsWrap.className = "card-media-facts";
+  const factsWrap = el("div", "card-media-facts");
   if (facts.length) {
     facts.forEach(function (pair) {
-      const line = document.createElement("p");
-      line.className = "card-media-fact";
+      const line = el("p", "card-media-fact");
       line.innerHTML = escapeHtml(pair[0]) + ": <strong>" + escapeHtml(pair[1]) + "</strong>";
       factsWrap.appendChild(line);
     });
   } else {
-    const line = document.createElement("p");
-    line.className = "card-media-fact";
-    line.textContent = emptyFactsText;
-    factsWrap.appendChild(line);
+    factsWrap.appendChild(el("p", "card-media-fact", emptyFactsText));
   }
   overlay.appendChild(factsWrap);
 
@@ -438,11 +234,10 @@ function locationCard(record, index, maps) {
   // Cards show a small, cropped preview, so a compressed thumbFile (when the
   // export provides one) spares the list page from pulling every map's
   // full-resolution image — several MB apiece — just to paint a ~200px tile.
-  const imageUrl = mapMeta ? encodeURI("data/" + (mapMeta.thumbFile || mapMeta.imageFile)) : null;
   return mediaCard(
     "card--location",
     ContentStore.detailHref("locations", record.id),
-    imageUrl,
+    mapMeta ? "data/" + (mapMeta.thumbFile || mapMeta.imageFile) : null,
     record.name,
     locationFacts(record, index),
     record.summary || "No further details recorded."
@@ -455,7 +250,7 @@ function itemCard(record) {
   return mediaCard(
     "card--item",
     ContentStore.detailHref("items", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     itemFacts(record),
     record.summary || "No further details recorded."
@@ -476,7 +271,7 @@ function organisationCard(record) {
   return mediaCard(
     "card--faction",
     ContentStore.detailHref("organisations", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     organisationFacts(record),
     record.summary || "No further details recorded."
@@ -494,7 +289,7 @@ function organisationFacts(record) {
 function personCard(record) {
   return buildPersonCard({
     href: ContentStore.detailHref("npcs", record.id),
-    image: (record.thumbFile || record.image) ? "data/" + (record.thumbFile || record.image) : null,
+    image: recordImage(record),
     name: record.name,
     species: record.race || record.species,
     gender: record.gender,
@@ -513,7 +308,7 @@ function questCard(record, index) {
   return mediaCard(
     "card--quest",
     ContentStore.detailHref("quests", record.id),
-    (record.thumbFile || record.image) ? encodeURI("data/" + (record.thumbFile || record.image)) : null,
+    recordImage(record),
     record.name,
     questFacts(record, index),
     ""
@@ -544,20 +339,11 @@ async function renderDetail(table, id, meta) {
 
   // Two notes sharing a short id: let the reader pick rather than guess.
   if (matches.length > 1) {
-    document.title = "Aleucia — " + meta.label;
-    document.getElementById("pageTitle").textContent = meta.label;
-    document.getElementById("pageLead").textContent = "";
+    setPageHeading(meta.label, meta.label);
     body.appendChild(emptyState("More than one entry matches this link:"));
-    const list = document.createElement("div");
-    list.className = "tag-list";
-    matches.forEach(function (r) {
-      const a = document.createElement("a");
-      a.className = "tag";
-      a.href = "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(r.id);
-      a.textContent = r.name + " (" + r.id + ")";
-      list.appendChild(a);
-    });
-    body.appendChild(list);
+    body.appendChild(linkedTagList(matches.map(function (r) {
+      return { url: "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(r.id), label: r.name + " (" + r.id + ")" };
+    })));
     return;
   }
 
@@ -572,21 +358,16 @@ async function renderDetail(table, id, meta) {
   }
 
   if (!record) {
-    document.title = "Aleucia — " + meta.label;
-    document.getElementById("pageTitle").textContent = meta.label;
-    document.getElementById("pageLead").textContent = "";
+    setPageHeading(meta.label, meta.label);
     body.appendChild(emptyState("This entry could not be found."));
     return;
   }
 
-  document.title = "Aleucia — " + record.name;
-  document.getElementById("pageTitle").textContent = record.name;
+  setPageHeading(record.name, record.name);
   const lead = document.getElementById("pageLead");
-  lead.textContent = "";
   detailBreadcrumb(table, record, meta).forEach(function (crumb, i) {
     if (i) lead.appendChild(document.createTextNode(" \u203A "));
-    const a = document.createElement("a");
-    a.className = "page-lead__crumb";
+    const a = el("a", "page-lead__crumb");
     a.href = crumb.href;
     a.textContent = crumb.label;
     lead.appendChild(a);
@@ -653,17 +434,7 @@ async function renderEntityFields(table, record, index, body) {
   if (table === "npcs") await renderNpcFields(record, index, body);
   if (table === "organisations") appendFacts(body, organisationFacts(record));
 
-  const tags = visibleTags(record.tags);
-  if (tags.length) {
-    body.appendChild(sectionHeading("Tags"));
-    body.appendChild(tagList(tags));
-  }
-}
-
-// Every exported note carries a Category/<Table> tag, which is how the
-// exporter files it — it means nothing to a reader of the page itself.
-function visibleTags(tags) {
-  return (tags || []).filter(function (tag) { return String(tag).indexOf("Category/") !== 0; });
+  appendTagSection(body, "Tags", visibleTags(record.tags));
 }
 
 // The vault's templates point a new note at a stock picture
@@ -723,8 +494,7 @@ async function renderLocationMap(record, index, body) {
 
   body.appendChild(sectionHeading("Map"));
 
-  const container = document.createElement("div");
-  container.className = "map-container map-container--embedded";
+  const container = el("div", "map-container map-container--embedded");
   body.appendChild(container);
 
   // renderMap depends on Leaflet, loaded on demand (see map-render.js's
@@ -743,8 +513,7 @@ async function renderLocationMap(record, index, body) {
     try { showMap(); } catch (err) { mapFailed(err); }
   }
 
-  const link = document.createElement("a");
-  link.className = "map-container__expand";
+  const link = el("a", "map-container__expand");
   link.href = "map.html?id=" + encodeURIComponent(mapMeta.id);
   link.textContent = "Open full-screen map ↗";
   body.appendChild(link);
@@ -780,14 +549,16 @@ function itemSources(itemId, edges, index) {
 }
 
 async function renderItemSources(record, index, body) {
-  const groups = itemSources(record.id, await ContentStore.getTable("relationships"), index);
+  renderLinkGroups("Where to find it", itemSources(record.id, await ContentStore.getTable("relationships"), index), body);
+}
+
+// A heading over labelled groups of linked tags ({ label, entries }, as
+// itemSources() and npcWhereabouts() return them); nothing when empty.
+function renderLinkGroups(heading, groups, body) {
   if (!groups.length) return;
-  body.appendChild(sectionHeading("Where to find it"));
+  body.appendChild(sectionHeading(heading));
   groups.forEach(function (group) {
-    const label = document.createElement("p");
-    label.className = "item-sources__label";
-    label.textContent = group.label;
-    body.appendChild(label);
+    body.appendChild(el("p", "item-sources__label", group.label));
     body.appendChild(linkedTagList(group.entries));
   });
 }
@@ -822,16 +593,12 @@ function renderItemNeighbours(record, records, body) {
   const related = relatedItems(record, records);
   if (related.length) {
     body.appendChild(sectionHeading("Related items"));
-    const grid = document.createElement("div");
-    grid.className = "card-grid card-grid--related";
-    related.forEach(function (r) { grid.appendChild(itemCard(r)); });
-    body.appendChild(grid);
+    body.appendChild(cardGrid(related, itemCard)).classList.add("card-grid--related");
   }
 
   const near = itemNeighbours(record, records);
   if (!near.prev && !near.next) return;
-  const nav = document.createElement("nav");
-  nav.className = "item-pager";
+  const nav = el("nav", "item-pager");
   nav.setAttribute("aria-label", "Browse items");
   [["prev", "\u2190 ", ""], ["next", "", " \u2192"]].forEach(function (spec) {
     const target = near[spec[0]];
@@ -839,16 +606,11 @@ function renderItemNeighbours(record, records, body) {
       nav.appendChild(document.createElement("span"));
       return;
     }
-    const a = document.createElement("a");
-    a.className = "item-pager__link item-pager__link--" + spec[0];
+    const a = el("a", "item-pager__link item-pager__link--" + spec[0]);
     a.href = ContentStore.detailHref("items", target.id);
     a.setAttribute("rel", spec[0]);
-    const hint = document.createElement("span");
-    hint.className = "item-pager__hint";
-    hint.textContent = spec[0] === "prev" ? "Previous" : "Next";
-    const name = document.createElement("span");
-    name.className = "item-pager__name";
-    name.textContent = spec[1] + target.name + spec[2];
+    const hint = el("span", "item-pager__hint", spec[0] === "prev" ? "Previous" : "Next");
+    const name = el("span", "item-pager__name", spec[1] + target.name + spec[2]);
     a.appendChild(hint);
     a.appendChild(name);
     nav.appendChild(a);
@@ -875,9 +637,7 @@ function sessionsMentioning(id, sessions) {
 
 async function renderAppearances(record, body) {
   const sessions = sessionsMentioning(record.id, await ContentStore.getTable("sessions"));
-  if (!sessions.length) return;
-  body.appendChild(sectionHeading("Appears in"));
-  body.appendChild(linkedTagList(sessions.map(function (s) {
+  appendTagSection(body, "Appears in", linkedTagList(sessions.map(function (s) {
     return { url: "session.html?id=" + encodeURIComponent(s.id), label: s.name };
   })));
 }
@@ -903,11 +663,9 @@ function itemHasBanner(record) {
 }
 
 function itemStatList(facts) {
-  const list = document.createElement("dl");
-  list.className = "item-stats";
+  const list = el("dl", "item-stats");
   facts.forEach(function (pair) {
-    const row = document.createElement("div");
-    row.className = "item-stats__row";
+    const row = el("div", "item-stats__row");
     const dt = document.createElement("dt");
     dt.textContent = pair[0];
     const dd = document.createElement("dd");
@@ -916,8 +674,7 @@ function itemStatList(facts) {
     if (Array.isArray(pair[1])) {
       pair[1].forEach(function (entry, i) {
         if (i) dd.appendChild(document.createTextNode(", "));
-        const a = document.createElement("a");
-        a.className = "item-stats__link";
+        const a = el("a", "item-stats__link");
         a.href = entry.href;
         a.textContent = entry.label;
         dd.appendChild(a);
@@ -944,12 +701,10 @@ function renderItemFields(record, index, body) {
 
   // A stat card: the item's own picture (when it has one and it isn't
   // already the banner above) beside its stats and description.
-  const card = document.createElement("div");
-  card.className = "item-card";
+  const card = el("div", "item-card");
   const showImage = record.image && !isPlaceholderImage(record.image) && !itemHasBanner(record);
   if (showImage) {
-    const img = document.createElement("img");
-    img.className = "item-card__image";
+    const img = el("img", "item-card__image");
     img.src = "data/" + record.image;
     img.alt = record.name || "";
     card.appendChild(img);
@@ -957,21 +712,16 @@ function renderItemFields(record, index, body) {
     card.classList.add("item-card--no-image");
   }
 
-  const details = document.createElement("div");
-  details.className = "item-card__details";
+  const details = el("div", "item-card__details");
   if (facts.length) details.appendChild(itemStatList(facts));
 
   // The note's own "# Description" section (damage/properties lines, lore),
   // line breaks kept — see data-schema.json's items.body.
   // Always shown, so an item still waiting on its write-up reads as
   // unfinished rather than as a broken page.
-  const heading = document.createElement("h3");
-  heading.className = "item-card__heading";
-  heading.textContent = "Description";
-  details.appendChild(heading);
+  details.appendChild(el("h3", "item-card__heading", "Description"));
   const text = itemBodyText(record);
-  const description = document.createElement("p");
-  description.className = "item-description";
+  const description = el("p", "item-description");
   if (text) {
     description.textContent = coinsInText(text);
   } else {
@@ -1020,8 +770,7 @@ function itemBodyText(record) {
 // and printed. The link only appears once that entry is confirmed, since an
 // older export may not include books yet.
 function appendBookLink(record, body) {
-  const link = document.createElement("a");
-  link.className = "book-read-link";
+  const link = el("a", "book-read-link");
   link.href = "books.html?book=" + encodeURIComponent(record.id);
   link.textContent = "Read and print this book \u2192";
   return ContentStore.getTable("books").then(function (books) {
@@ -1052,29 +801,10 @@ function renderCorrespondenceFields(record, index, body) {
   if (record.dateReceived) facts.push(["Received", record.dateReceived]);
   appendFacts(body, facts);
 
-  const senders = entityHrefs(record.sender, index);
-  if (senders.length) {
-    body.appendChild(sectionHeading("Sender"));
-    body.appendChild(linkedTagList(senders));
-  }
-
-  const recipients = entityHrefs(record.recipient, index);
-  if (recipients.length) {
-    body.appendChild(sectionHeading("Recipient"));
-    body.appendChild(linkedTagList(recipients));
-  }
-
-  const quests = linkNames(record.connectedQuests, index);
-  if (quests.length) {
-    body.appendChild(sectionHeading("Connected Quests"));
-    body.appendChild(tagList(quests));
-  }
-
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Sender", linkedTagList(entityHrefs(record.sender, index)));
+  appendTagSection(body, "Recipient", linkedTagList(entityHrefs(record.recipient, index)));
+  appendTagSection(body, "Connected Quests", linkNames(record.connectedQuests, index));
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // A Category/Recipe note (see data-schema.json's "recipes" table) is its own
@@ -1105,11 +835,7 @@ function renderRecipeFields(record, index, body) {
     renderLinkedItemCards(output, index, body, { showRequired: false });
   }
 
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // Shared by the recipes table's ingredients/output lists: each entry names
@@ -1118,37 +844,21 @@ function renderRecipeFields(record, index, body) {
 // only a name, and shows as a plain (unlinked) card.
 function renderLinkedItemCards(entries, index, body, opts) {
   opts = opts || {};
-  const grid = document.createElement("div");
-  grid.className = "card-grid";
-  entries.forEach(function (entry) {
+  body.appendChild(cardGrid(entries, function (entry) {
     const info = index.get(entry.item);
-    const card = document.createElement(info ? "a" : "div");
-    card.className = "card";
-    if (info) card.href = ContentStore.detailHref("items", entry.item);
-    const name = info ? info.name : entry.name || "Unknown item";
     const parts = [];
     if (entry.qty) parts.push(entry.qty + "x");
     if (opts.showRequired) parts.push(entry.required ? "Required" : "Optional");
-    card.innerHTML = '<p class="card-title">' + escapeHtml(name) + '</p><p class="card-body">' + escapeHtml(parts.join(" ")) + "</p>";
-    grid.appendChild(card);
-  });
-  body.appendChild(grid);
+    return simpleCard(info ? info.name : entry.name || "Unknown item", parts.join(" "),
+      info ? ContentStore.detailHref("items", entry.item) : null);
+  }));
 }
 
 // The poster (questPoster) already carries the giver, status, reward and
 // location, so the fields below it are just who and what else is involved.
 function renderQuestFields(record, index, body) {
-  const people = linkNames(record.connectedPeople, index);
-  if (people.length) {
-    body.appendChild(sectionHeading("Connected People"));
-    body.appendChild(tagList(people));
-  }
-
-  const groups = linkNames(record.connectedGroups, index);
-  if (groups.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(tagList(groups));
-  }
+  appendTagSection(body, "Connected People", linkNames(record.connectedPeople, index));
+  appendTagSection(body, "Connected Groups", linkNames(record.connectedGroups, index));
 }
 
 // Statuses that mean the person is no longer alive: shown as a muted
@@ -1160,17 +870,13 @@ function isDeceased(status) {
 }
 
 function statusBadge(status) {
-  const badge = document.createElement("span");
-  badge.className = "status-badge" + (isDeceased(status) ? " status-badge--deceased" : "");
-  badge.textContent = (isDeceased(status) ? "\u2020 " : "") + status;
-  return badge;
+  return el("span", "status-badge" + (isDeceased(status) ? " status-badge--deceased" : ""), (isDeceased(status) ? "\u2020 " : "") + status);
 }
 
 // Linked notes as clickable tags; any that the site has no page for still
 // show, as plain tags, rather than silently vanishing.
 function linkedOrPlainTags(ids, index) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
+  const wrap = el("div", "tag-list");
   (ids || []).forEach(function (id) {
     const href = ContentStore.getEntityHref(id, index);
     const name = linkedName(id, index);
@@ -1186,28 +892,14 @@ function linkedOrPlainTags(ids, index) {
 
 async function renderNpcFields(record, index, body) {
   if (record.status) {
-    const row = document.createElement("div");
-    row.className = "stat-row";
+    const row = el("div", "stat-row");
     row.appendChild(statusBadge(record.status));
     body.appendChild(row);
   }
 
-  if (record.aliases && record.aliases.length) {
-    body.appendChild(sectionHeading("Also Known As"));
-    body.appendChild(tagList(record.aliases));
-  }
-
-  const quests = linkedOrPlainTags(record.connectedQuests, index);
-  if (quests.children.length) {
-    body.appendChild(sectionHeading("Connected Quests"));
-    body.appendChild(quests);
-  }
-
-  const groups = linkedOrPlainTags(record.connectedGroups, index);
-  if (groups.children.length) {
-    body.appendChild(sectionHeading("Connected Groups"));
-    body.appendChild(groups);
-  }
+  appendTagSection(body, "Also Known As", record.aliases || []);
+  appendTagSection(body, "Connected Quests", linkedOrPlainTags(record.connectedQuests, index));
+  appendTagSection(body, "Connected Groups", linkedOrPlainTags(record.connectedGroups, index));
 
   await renderNpcWhereabouts(record, index, body);
 }
@@ -1236,16 +928,7 @@ function npcWhereabouts(personId, edges, index) {
 }
 
 async function renderNpcWhereabouts(record, index, body) {
-  const groups = npcWhereabouts(record.id, await ContentStore.getTable("relationships"), index);
-  if (!groups.length) return;
-  body.appendChild(sectionHeading("Where to find them"));
-  groups.forEach(function (group) {
-    const label = document.createElement("p");
-    label.className = "item-sources__label";
-    label.textContent = group.label;
-    body.appendChild(label);
-    body.appendChild(linkedTagList(group.entries));
-  });
+  renderLinkGroups("Where to find them", npcWhereabouts(record.id, await ContentStore.getTable("relationships"), index), body);
 }
 
 function linkedName(id, index) {
@@ -1297,11 +980,9 @@ function coinsInText(text) {
 
 function appendFacts(body, facts) {
   if (!facts.length) return;
-  const row = document.createElement("div");
-  row.className = "stat-row";
+  const row = el("div", "stat-row");
   facts.forEach(function (pair) {
-    const chip = document.createElement("span");
-    chip.className = "stat-chip";
+    const chip = el("span", "stat-chip");
     chip.innerHTML = escapeHtml(pair[0]) + ": <strong>" + escapeHtml(String(pair[1])) + "</strong>";
     row.appendChild(chip);
   });
@@ -1309,22 +990,15 @@ function appendFacts(body, facts) {
 }
 
 function entrySummary(text) {
-  const p = document.createElement("p");
-  p.className = "entry-summary";
-  p.textContent = coinsInText(text);
-  return p;
+  return el("p", "entry-summary", coinsInText(text));
 }
 
 // A correspondence record's full letter text (see SCHEMA.md), rendered as a
 // page of parchment rather than the plain italic blurb every table's
 // .summary gets.
 function letterParchment(text) {
-  const wrap = document.createElement("div");
-  wrap.className = "letter-parchment";
-  const p = document.createElement("p");
-  p.className = "letter-parchment__text";
-  p.textContent = text;
-  wrap.appendChild(p);
+  const wrap = el("div", "letter-parchment");
+  wrap.appendChild(el("p", "letter-parchment__text", text));
   return wrap;
 }
 
@@ -1339,8 +1013,7 @@ function hasForeignScript(language) {
 }
 
 function foreignLetter(text, original, language) {
-  const wrap = document.createElement("div");
-  wrap.className = "foreign-letter";
+  const wrap = el("div", "foreign-letter");
   const originalText = LanguageScripts.encode(original || text, language);
   const english = text || original;
   const parchment = letterParchment(english);
@@ -1369,11 +1042,9 @@ function foreignLetter(text, original, language) {
 // Same visual tag as tagList(), but each entry ({url, label} from
 // ContentStore.getEntityHref) links to the referenced entity's page.
 function linkedTagList(entries) {
-  const wrap = document.createElement("div");
-  wrap.className = "tag-list";
+  const wrap = el("div", "tag-list");
   entries.forEach(function (entry) {
-    const tag = document.createElement("a");
-    tag.className = "tag";
+    const tag = el("a", "tag");
     tag.href = entry.url;
     tag.textContent = entry.label;
     wrap.appendChild(tag);

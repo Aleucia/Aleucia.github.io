@@ -4,6 +4,7 @@ import { loadScript } from "../helpers/load-script.js";
 beforeEach(() => {
   loadScript("assets/js/content-store.js", { expose: ["ContentStore"] });
   loadScript("assets/js/person-card.js");
+  loadScript("assets/js/filter-list.js");
   loadScript("assets/js/world.js");
   loadScript("assets/js/quest-poster.js");
 });
@@ -608,19 +609,19 @@ describe("world.js list filters", () => {
 
   it("matches everything when nothing is selected", () => {
     const state = stateFor("npcs", npcs);
-    expect(npcs.filter((r) => matchesWorldFilters(r, state)).map((r) => r.id)).toEqual(["n1", "n2", "n3"]);
+    expect(npcs.filter((r) => matchesFilters(r, state)).map((r) => r.id)).toEqual(["n1", "n2", "n3"]);
   });
 
   it("ORs values within a facet and ANDs across facets", () => {
     let state = stateFor("npcs", npcs, { status: ["Dead", "Alive"] });
-    expect(npcs.filter((r) => matchesWorldFilters(r, state)).map((r) => r.id)).toEqual(["n1", "n3"]);
+    expect(npcs.filter((r) => matchesFilters(r, state)).map((r) => r.id)).toEqual(["n1", "n3"]);
     state = stateFor("npcs", npcs, { status: ["Dead", "Alive"], tag: ["Healer"] });
-    expect(npcs.filter((r) => matchesWorldFilters(r, state)).map((r) => r.id)).toEqual(["n1"]);
+    expect(npcs.filter((r) => matchesFilters(r, state)).map((r) => r.id)).toEqual(["n1"]);
   });
 
   it("searches name and summary case-insensitively", () => {
     const state = stateFor("npcs", npcs, {}, "smith");
-    expect(npcs.filter((r) => matchesWorldFilters(r, state)).map((r) => r.id)).toEqual(["n2"]);
+    expect(npcs.filter((r) => matchesFilters(r, state)).map((r) => r.id)).toEqual(["n2"]);
   });
 
   it("filters locations by capitalized-on-display type and by parent location name", () => {
@@ -632,7 +633,7 @@ describe("world.js list filters", () => {
     expect(type.format(facetOptions(locs, type, index)[1].value)).toBe("Region");
     expect(facetOptions(locs, within, index)).toEqual([{ value: "Lothmyr", count: 1 }]);
     const state = stateFor("locations", locs, { within: ["Lothmyr"] });
-    expect(locs.filter((r) => matchesWorldFilters(r, state)).map((r) => r.id)).toEqual(["a"]);
+    expect(locs.filter((r) => matchesFilters(r, state)).map((r) => r.id)).toEqual(["a"]);
   });
 });
 
@@ -1121,6 +1122,6 @@ describe("family-style NPC names", () => {
 
   it("finds a renamed person by their vault name in list search", () => {
     const state = { search: "aerin - mum", facets: [], selected: {}, index: new Map() };
-    expect(matchesWorldFilters({ name: "Aerin's mother", vaultName: "Aerin - Mum" }, state)).toBe(true);
+    expect(matchesFilters({ name: "Aerin's mother", vaultName: "Aerin - Mum" }, state)).toBe(true);
   });
 });

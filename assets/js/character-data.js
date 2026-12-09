@@ -390,7 +390,7 @@ function buildPeopleIndex(characters, npcs) {
       byId[r.id] = {
         id: r.id,
         name: r.name,
-        image: (r.thumbFile || r.image) ? "data/" + (r.thumbFile || r.image) : null,
+        image: recordImage(r),
         species: r.race || r.species,
         gender: r.gender,
         age: r.age,

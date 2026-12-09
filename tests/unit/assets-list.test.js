@@ -3,11 +3,8 @@ import { loadScript } from "../helpers/load-script.js";
 
 beforeEach(() => {
   loadScript("assets/js/content-store.js", { expose: ["ContentStore"] });
-  loadScript("assets/js/assets-list.js", { expose: ["assetsListState"] });
-  assetsListState.search = "";
-  assetsListState.assetTypes.clear();
-  assetsListState.locationTypes.clear();
-  assetsListState.tags.clear();
+  loadScript("assets/js/filter-list.js");
+  loadScript("assets/js/assets-list.js", { expose: ["ASSET_FACETS"] });
 });
 
 const mapIndex = [
@@ -79,43 +76,38 @@ describe("assets-list.js buildAssets", () => {
   });
 });
 
-describe("assets-list.js facetCounts", () => {
+describe("assets-list.js filters", () => {
+  const assets = () => buildAssets(mapIndex, locations, correspondence);
+  const facet = (key) => ASSET_FACETS.find((f) => f.key === key);
+  const matching = (selected, search) => {
+    const state = { search: search || "", facets: ASSET_FACETS, selected: {}, index: undefined };
+    ASSET_FACETS.forEach((f) => { state.selected[f.key] = new Set((selected || {})[f.key] || []); });
+    return assets().filter((a) => matchesFilters(a, state)).map((a) => a.id);
+  };
+
   it("counts each distinct asset type", () => {
-    const assets = buildAssets(mapIndex, locations, correspondence);
-    expect(facetCounts(assets, "assetType")).toEqual([
+    expect(facetOptions(assets(), facet("type"))).toEqual([
       { value: "Correspondence", count: 1 },
       { value: "Letter", count: 1 },
       { value: "Map", count: 2 },
       { value: "Quest Poster", count: 1 },
     ]);
   });
-});
-
-describe("assets-list.js matchesAssetFilters", () => {
-  const matching = () =>
-    buildAssets(mapIndex, locations, correspondence).filter(matchesAssetFilters).map((a) => a.id);
 
   it("matches everything with no filters set", () => {
     expect(matching()).toHaveLength(5);
   });
 
   it("filters by asset type", () => {
-    assetsListState.assetTypes.add("Map");
-    assetsListState.assetTypes.add("Quest Poster");
-    expect(matching().sort()).toEqual(["aleucia", "posters/wanted", "the-forgotten-isles"]);
+    expect(matching({ type: ["Map", "Quest Poster"] }).sort()).toEqual(["aleucia", "posters/wanted", "the-forgotten-isles"]);
   });
 
   it("searches names and summaries", () => {
-    assetsListState.search = "series of letters";
-    expect(matching()).toEqual(["letters/petra"]);
+    expect(matching({}, "series of letters")).toEqual(["letters/petra"]);
   });
 
   it("filters by location type and tags", () => {
-    assetsListState.locationTypes.add("region");
-    expect(matching()).toEqual(["the-forgotten-isles"]);
-
-    assetsListState.locationTypes.clear();
-    assetsListState.tags.add("Tower");
-    expect(matching()).toEqual(["letters/petra"]);
+    expect(matching({ locationType: ["region"] })).toEqual(["the-forgotten-isles"]);
+    expect(matching({ tag: ["Tower"] })).toEqual(["letters/petra"]);
   });
 });
