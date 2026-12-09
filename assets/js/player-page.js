@@ -209,7 +209,7 @@ function previewItems(profile, preview) {
 function buildItemCard(item) {
   const card = document.createElement("a");
   card.className = "card card--item";
-  card.href = "world.html?table=items&id=" + encodeURIComponent(item.id);
+  card.href = ContentStore.detailHref("items", item.id);
 
   const thumb = document.createElement("div");
   thumb.className = "card-thumb" + (item.image ? "" : " card-thumb--empty");
@@ -255,7 +255,7 @@ function previewCorrespondence(profile, preview) {
   randomSubset(profile.correspondence, PLAYER_PAGE_PREVIEW_SIZE).forEach(function (letter) {
     const card = document.createElement("a");
     card.className = "card";
-    card.href = "world.html?table=correspondence&id=" + encodeURIComponent(letter.id);
+    card.href = ContentStore.detailHref("correspondence", letter.id);
     card.innerHTML =
       '<p class="card-title">' + escapeHtml(letter.name) + '</p>' +
       '<p class="card-body">' + escapeHtml(letter.roles.join(" · ")) + '</p>';

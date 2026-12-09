@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { loadScript } from "../helpers/load-script.js";
 
 beforeEach(() => {
+  loadScript("assets/js/content-store.js", { expose: ["ContentStore"] });
   loadScript("assets/js/assets-list.js", { expose: ["assetsListState"] });
   assetsListState.search = "";
   assetsListState.assetTypes.clear();
@@ -54,7 +55,7 @@ describe("assets-list.js buildAssets", () => {
   it("links each asset to its own viewer page", () => {
     const byId = Object.fromEntries(buildAssets(mapIndex, locations, correspondence).map((a) => [a.id, a]));
     expect(byId["aleucia"].href).toBe("map.html?id=aleucia");
-    expect(byId["letters/petra"].href).toBe("world.html?table=correspondence&id=letters%2Fpetra");
+    expect(byId["letters/petra"].href).toBe("world.html?table=correspondence&id=petra");
   });
 
   it("prefers a map's thumbFile and joins its location's type and tags", () => {

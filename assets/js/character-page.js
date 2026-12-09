@@ -227,7 +227,7 @@ function renderItems(profile, body) {
   profile.items.forEach(function (item) {
     const card = document.createElement("a");
     card.className = "card";
-    card.href = "world.html?table=items&id=" + encodeURIComponent(item.id);
+    card.href = ContentStore.detailHref("items", item.id);
     card.innerHTML = '<p class="card-title">' + escapeHtml(item.name) + '</p>';
     grid.appendChild(card);
   });
@@ -261,7 +261,7 @@ function renderRecipes(profile, body) {
 function recipeCard(recipe) {
   const card = document.createElement(recipe.hasPage || recipe.books.length ? "a" : "div");
   card.className = "card";
-  if (recipe.hasPage) card.href = "world.html?table=recipes&id=" + encodeURIComponent(recipe.id);
+  if (recipe.hasPage) card.href = ContentStore.detailHref("recipes", recipe.id);
   else if (recipe.books.length) card.href = "books.html?book=" + encodeURIComponent(recipe.books[0].id);
 
   const subtitle = recipe.books.length
@@ -294,7 +294,7 @@ function renderCorrespondence(profile, body) {
   profile.correspondence.forEach(function (letter) {
     const card = document.createElement("a");
     card.className = "card";
-    card.href = "world.html?table=correspondence&id=" + encodeURIComponent(letter.id);
+    card.href = ContentStore.detailHref("correspondence", letter.id);
     card.innerHTML =
       '<p class="card-title">' + escapeHtml(letter.name) + '</p>' +
       '<p class="card-body">' + escapeHtml(letter.roles.join(" · ")) + '</p>';

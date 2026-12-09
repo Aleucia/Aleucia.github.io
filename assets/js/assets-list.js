@@ -76,7 +76,7 @@ function correspondenceAsset(record) {
     id: record.id,
     assetType: record.correspondenceType || DEFAULT_CORRESPONDENCE_TYPE,
     name: record.name || "",
-    href: "world.html?table=correspondence&id=" + encodeURIComponent(record.id),
+    href: ContentStore.detailHref("correspondence", record.id),
     thumb: record.thumbFile || record.image,
     summary: record.summary,
     locationType: undefined,

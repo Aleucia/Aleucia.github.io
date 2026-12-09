@@ -134,6 +134,29 @@ const ContentStore = (function () {
   // ?character=<slug>&section=<section> (see character-page.js's
   // initCharacterPageFromLocation) rather than a file per character — unlike
   // every other table, which resolves to world.html?table=&id=.
+  // A detail page's URL carries a record's short id — the last segment of
+  // its vault path, without the stray dashes the exporter's slugging leaves
+  // ("3-mechanics/items/drink/ale-mug-" -> "ale-mug") — instead of the whole
+  // path. world.js resolves either form, so older full-id links still work.
+  function shortId(id) {
+    const full = String(id == null ? "" : id);
+    return full.split("/").pop().replace(/^-+|-+$/g, "") || full;
+  }
+
+  function detailHref(table, id) {
+    return "world.html?table=" + encodeURIComponent(table) + "&id=" + encodeURIComponent(shortId(id));
+  }
+
+  // The records a detail URL's id names: an exact id match, else every
+  // record whose short id it is (normally one; more only if two notes in
+  // different folders share a name).
+  function findRecords(records, id) {
+    const list = records || [];
+    const exact = list.filter(function (r) { return r.id === id; });
+    if (exact.length) return exact;
+    return list.filter(function (r) { return shortId(r.id) === id; });
+  }
+
   function getEntityHref(id, index) {
     const entry = index.get(id);
     if (!entry) return undefined;
@@ -141,7 +164,7 @@ const ContentStore = (function () {
       const slug = entry.name.toLowerCase().replace(/\s+/g, "-");
       return { url: "character.html?character=" + slug + "&section=items", label: entry.name };
     }
-    return { url: "world.html?table=" + encodeURIComponent(entry.table) + "&id=" + encodeURIComponent(id), label: entry.name };
+    return { url: detailHref(entry.table, id), label: entry.name };
   }
 
   return {
@@ -152,6 +175,9 @@ const ContentStore = (function () {
     getMapIndex: getMapIndex,
     getMap: getMap,
     getEntityHref: getEntityHref,
+    shortId: shortId,
+    detailHref: detailHref,
+    findRecords: findRecords,
     PLACEHOLDER_IMAGE: PLACEHOLDER_IMAGE,
   };
 })();
