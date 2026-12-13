@@ -3,7 +3,7 @@
     "id": "3-mechanics/items/drink/ale-mug-",
     "name": "Ale (mug)",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "A mug of golden ale poured from a barrel.\n\n- Cost: 4 cp",
+    "body": "A mug of golden ale poured from a barrel.\n\n- Cost: 0.04 gp",
     "itemType": [
       "Consumable"
     ],
@@ -16,10 +16,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/war-pick/war-pick-of-warning",
@@ -38,10 +35,7 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "77e2b1a8db247bd5",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/war-pick/war-pick-of-warning/weapon-of-warning-thumb.jpg",
-    "thumbHash": "77e2b1a8db247bd5"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/unique/cryofang",
@@ -60,10 +54,7 @@
     "cursed": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/sickle/sickle",
@@ -82,10 +73,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "72d161c9d9c6b8ae",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/sickle/sickle/sickle-thumb.jpg",
-    "thumbHash": "72d161c9d9c6b8ae"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword",
@@ -104,10 +92,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "52ce8bf398025cb9",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword/shortsword-thumb.jpg",
-    "thumbHash": "52ce8bf398025cb9"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword-moon-touched",
@@ -126,10 +111,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b8edb6a8d2f8c704",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword-moon-touched/moon-touched-sword-thumb.jpg",
-    "thumbHash": "b8edb6a8d2f8c704"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortbow/shortbow",
@@ -148,10 +130,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "fa86d67ef28a0dba",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortbow/shortbow/shortbow-thumb.jpg",
-    "thumbHash": "fa86d67ef28a0dba"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/scimitar/scimitar",
@@ -170,10 +149,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "61c9701fe6e22f0f",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/scimitar/scimitar/scimitar-thumb.jpg",
-    "thumbHash": "61c9701fe6e22f0f"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/rapier/rapier",
@@ -192,10 +168,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8616b9ca258638ca",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/rapier/rapier/rapier-thumb.jpg",
-    "thumbHash": "8616b9ca258638ca"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longsword/longsword",
@@ -214,10 +187,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "28ed8101543dd463",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longsword/longsword/longsword-thumb.jpg",
-    "thumbHash": "28ed8101543dd463"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longbow/longbow",
@@ -236,16 +206,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "ea7d4c0c9dc27797",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longbow/longbow/longbow-thumb.jpg",
-    "thumbHash": "ea7d4c0c9dc27797"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/javelin/javelin",
     "name": "Javelin",
     "image": "assets/items/3-mechanics/items/weapon/javelin/javelin/javelin.webp",
-    "body": "A light spear made for throwing.\n\n- Damage: 1d6 piercing\n- Range: 30/120\n- Properties: Thrown\n- Cost: 5 sp\n- Weight: 2.0 lbs.",
+    "body": "A light spear made for throwing.\n\n- Damage: 1d6 piercing\n- Range: 30/120\n- Properties: Thrown\n- Cost: 0.5 gp\n- Weight: 2.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -258,16 +225,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "a7488b2a0f42ed6e",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/javelin/javelin/javelin-thumb.jpg",
-    "thumbHash": "a7488b2a0f42ed6e"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/greatclub/greatclub",
     "name": "Greatclub",
     "image": "assets/items/3-mechanics/items/weapon/greatclub/greatclub/greatclub.webp",
-    "body": "A massive, two-handed wooden club, often studded or knotted.\n\n- Damage: 1d8 bludgeoning\n- Properties: Two-Handed\n- Cost: 2 sp\n- Weight: 10.0 lbs.",
+    "body": "A massive, two-handed wooden club, often studded or knotted.\n\n- Damage: 1d8 bludgeoning\n- Properties: Two-Handed\n- Cost: 0.2 gp\n- Weight: 10.0 lbs.",
     "itemType": [
       "Equipment"
     ],
@@ -280,10 +244,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b7707380fece3739",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/greatclub/greatclub/greatclub-thumb.jpg",
-    "thumbHash": "b7707380fece3739"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/dagger/dagger",
@@ -302,10 +263,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b007fd9f5853979d",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/dagger/dagger/dagger-thumb.jpg",
-    "thumbHash": "b007fd9f5853979d"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/blowgun/blowgun",
@@ -324,10 +282,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "230ec5ad6d5a3d5c",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/blowgun/blowgun/blowgun-thumb.jpg",
-    "thumbHash": "230ec5ad6d5a3d5c"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/battleaxe/battleaxe-adamantine",
@@ -346,10 +301,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/unsorted/holy-symbol",
@@ -361,10 +313,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/woodcarver-s-tools",
@@ -383,10 +332,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/thieves-tools",
@@ -405,10 +351,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/smith-s-tools",
@@ -427,10 +370,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/leatherworker-s-tools",
@@ -449,10 +389,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/herbalism-kit",
@@ -471,10 +408,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/brewer-s-supplies",
@@ -493,10 +427,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/staff/staff",
@@ -515,10 +446,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/solar-shard",
@@ -536,10 +464,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/ring-of-jumping",
@@ -557,10 +482,7 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/shield",
@@ -579,10 +501,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f25f8043542b38c9",
-    "thumbFile": "assets/items/3-mechanics/items/relic/shield/shield-thumb.jpg",
-    "thumbHash": "f25f8043542b38c9"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/soul-coin",
@@ -602,10 +521,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/clothes-of-mending",
@@ -623,10 +539,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-poison-resistance",
@@ -645,10 +558,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-healing",
@@ -667,10 +577,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f2f26909a4243408",
-    "thumbFile": "assets/items/3-mechanics/items/potion/potion-of-healing/potion-of-healing-thumb.jpg",
-    "thumbHash": "f2f26909a4243408"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-greater-healing",
@@ -689,10 +596,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-fire-resistance",
@@ -711,10 +615,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-comprehension",
@@ -733,10 +634,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-acid-resistance",
@@ -755,10 +653,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/perfume",
@@ -776,10 +671,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/basic-poison",
@@ -797,10 +689,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ingredient/ogre-hide",
@@ -820,10 +709,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/helm/tricorn-hat",
@@ -841,10 +727,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/small-diamond",
@@ -864,10 +747,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/emerald",
@@ -885,10 +765,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/fine-black-powder",
@@ -908,10 +785,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/bottle-of-monstrous-ichor",
@@ -931,10 +805,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/drink/golden-rum-bottle-",
@@ -953,10 +824,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/robe",
@@ -975,10 +843,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/pirate-cloak",
@@ -998,10 +863,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/cloak-of-the-falling-maple",
@@ -1019,10 +881,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/boots/the-grounded-spark",
@@ -1040,10 +899,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/signet-ring",
@@ -1063,10 +919,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/sapphire",
@@ -1085,10 +938,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/studded-leather-armor",
@@ -1107,10 +957,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "1503568e10a431df",
-    "thumbFile": "assets/items/3-mechanics/items/armour/studded-leather-armor/studded-leather-armor-thumb.jpg",
-    "thumbHash": "1503568e10a431df"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/leather-armor",
@@ -1129,10 +976,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "7793e33eee85990e",
-    "thumbFile": "assets/items/3-mechanics/items/armour/leather-armor/leather-armor-thumb.jpg",
-    "thumbHash": "7793e33eee85990e"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/chain-mail-1",
@@ -1151,10 +995,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/smoke-arrow",
@@ -1174,16 +1015,13 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle",
     "name": "Needle",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 2 cp\n- Weight: 0.02 lbs.\n\nBlowgun needles are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.\n\nNeedles are typically stored in a Pouch (bought separately).",
+    "body": "- Cost: 0.02 gp\n- Weight: 0.02 lbs.\n\nBlowgun needles are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.\n\nNeedles are typically stored in a Pouch (bought separately).",
     "itemType": [
       "Consumable"
     ],
@@ -1196,10 +1034,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle-walloping",
@@ -1218,16 +1053,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow",
     "name": "Arrow",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 cp\n- Weight: 0.05 lbs.\n\nArrows are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.\n\nArrows are typically stored in a Quiver (bought separately).",
+    "body": "- Cost: 0.05 gp\n- Weight: 0.05 lbs.\n\nArrows are used with a weapon that has the ammunition property to make a ranged attack. Each time you attack with the weapon, you expend one piece of ammunition. Drawing the ammunition from a quiver, case, or other container is part of the attack (you need a free hand to load a one-handed weapon). At the end of the battle, you can recover half your expended ammunition by taking a minute to search the battlefield.\n\nArrows are typically stored in a Quiver (bought separately).",
     "itemType": [
       "Consumable"
     ],
@@ -1240,10 +1072,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow-walloping",
@@ -1262,16 +1091,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/waterskin",
     "name": "Waterskin",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 2 sp\n- Weight: 5.0 lbs.\n\nA Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration.",
+    "body": "- Cost: 0.2 gp\n- Weight: 5.0 lbs.\n\nA Waterskin holds up to 4 pints. If you don't drink sufficient water, you risk dehydration.",
     "itemType": [
       "Equipment"
     ],
@@ -1284,10 +1110,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial",
@@ -1305,10 +1128,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial-of-red-liquid",
@@ -1328,10 +1148,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/traveler-s-clothes",
@@ -1350,16 +1167,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/torch",
     "name": "Torch",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 1 cp\n- Weight: 1.0 lbs.\n\nA Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage.",
+    "body": "- Cost: 0.01 gp\n- Weight: 1.0 lbs.\n\nA Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage.",
     "itemType": [
       "Equipment"
     ],
@@ -1372,16 +1186,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/tinderbox",
     "name": "Tinderbox",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 sp\n- Weight: 1.0 lbs.\n\nA Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Hooded Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute.",
+    "body": "- Cost: 0.5 gp\n- Weight: 1.0 lbs.\n\nA Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Hooded Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute.",
     "itemType": [
       "Equipment"
     ],
@@ -1394,10 +1205,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/steel-cable",
@@ -1417,10 +1225,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/seal-of-house-yandel",
@@ -1440,10 +1245,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rope",
@@ -1462,16 +1264,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rations",
     "name": "Rations",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 sp\n- Weight: 2.0 lbs.\n\nRations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" for the risks of not eating.",
+    "body": "- Cost: 0.5 gp\n- Weight: 2.0 lbs.\n\nRations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See \"Malnutrition\" for the risks of not eating.",
     "itemType": [
       "Consumable"
     ],
@@ -1484,10 +1283,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/quiver",
@@ -1506,16 +1302,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/parchment",
     "name": "Parchment",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 1 sp\n\nOne sheet of Parchment can hold about 250 handwritten words.",
+    "body": "- Cost: 0.1 gp\n\nOne sheet of Parchment can hold about 250 handwritten words.",
     "itemType": [
       "Consumable"
     ],
@@ -1528,16 +1321,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/oil",
     "name": "Oil",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 1 sp\n- Weight: 1.0 lbs.\n\nYou can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\nDousing a Creature or an Object\n\nWhen you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\nDousing a Space\n\nYou can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\nFuel\n\nOil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours.",
+    "body": "- Cost: 0.1 gp\n- Weight: 1.0 lbs.\n\nYou can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\nDousing a Creature or an Object\n\nWhen you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\nDousing a Space\n\nYou can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\nFuel\n\nOil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn't need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours.",
     "itemType": [
       "Equipment"
     ],
@@ -1550,10 +1340,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/mirror",
@@ -1572,16 +1359,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/lamp",
     "name": "Lamp",
     "image": "assets/items/3-mechanics/items/adventuring-gear/lamp/lamp.webp",
-    "body": "- Cost: 5 sp\n- Weight: 1.0 lbs.\n\nA Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet.",
+    "body": "- Cost: 0.5 gp\n- Weight: 1.0 lbs.\n\nA Lamp burns Oil as fuel to cast Bright Light in a 15-foot radius and Dim Light for an additional 30 feet.",
     "itemType": [
       "Equipment"
     ],
@@ -1594,16 +1378,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "abb06090f4c6614c",
-    "thumbFile": "assets/items/3-mechanics/items/adventuring-gear/lamp/lamp-thumb.jpg",
-    "thumbHash": "abb06090f4c6614c"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ink-pen",
     "name": "Ink Pen",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 2 cp\n\nUsing Ink, an Ink Pen is used to write or draw.",
+    "body": "- Cost: 0.02 gp\n\nUsing Ink, an Ink Pen is used to write or draw.",
     "itemType": [
       "Equipment"
     ],
@@ -1615,10 +1396,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hunting-trap",
@@ -1637,10 +1415,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hooded-lantern",
@@ -1659,10 +1434,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/holy-water",
@@ -1681,10 +1453,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/healer-s-kit",
@@ -1703,10 +1472,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fragmentation-grenade",
@@ -1725,10 +1491,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fine-clothes",
@@ -1747,10 +1510,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/crowbar",
@@ -1769,10 +1529,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/climber-s-kit",
@@ -1791,16 +1548,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/candle",
     "name": "Candle",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 1 cp\n\nFor 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet.",
+    "body": "- Cost: 0.01 gp\n\nFor 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet.",
     "itemType": [
       "Equipment"
     ],
@@ -1813,10 +1567,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/caltrops",
@@ -1835,16 +1586,13 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/blanket",
     "name": "Blanket",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "- Cost: 5 sp\n- Weight: 3.0 lbs.\n\nWhile wrapped in a blanket, you have Advantage on saving throws against extreme cold (see the \"Dungeon Master's Guide\").",
+    "body": "- Cost: 0.5 gp\n- Weight: 3.0 lbs.\n\nWhile wrapped in a blanket, you have Advantage on saving throws against extreme cold (see the \"Dungeon Master's Guide\").",
     "itemType": [
       "Equipment"
     ],
@@ -1857,10 +1605,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bell",
@@ -1878,10 +1623,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bedroll",
@@ -1900,10 +1642,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ball-bearings",
@@ -1922,10 +1661,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/arm-band-floats",
@@ -1944,9 +1680,6 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   }
 ]
