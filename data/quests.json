@@ -13,7 +13,10 @@
     "connectedPeople": [],
     "tags": [
       "Category/Quest"
-    ]
+    ],
+    "imageHash": "67fb02dfb29fff67",
+    "thumbFile": "assets/shared/z_assets/Template_Quest_Placeholder-thumb.jpg",
+    "thumbHash": "67fb02dfb29fff67"
   },
   {
     "id": "2-world/quests/adventurers-guild/lighthouse-resupply",
@@ -27,6 +30,9 @@
     "connectedPeople": [],
     "tags": [
       "Category/Quest"
-    ]
+    ],
+    "imageHash": "67fb02dfb29fff67",
+    "thumbFile": "assets/shared/z_assets/Template_Quest_Placeholder-thumb.jpg",
+    "thumbHash": "67fb02dfb29fff67"
   }
 ]
