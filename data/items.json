@@ -16,10 +16,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/war-pick/war-pick-of-warning",
@@ -38,10 +35,7 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "77e2b1a8db247bd5",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/war-pick/war-pick-of-warning/weapon-of-warning-thumb.jpg",
-    "thumbHash": "77e2b1a8db247bd5"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/unique/cryofang",
@@ -60,10 +54,7 @@
     "cursed": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/sickle/sickle",
@@ -82,10 +73,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "72d161c9d9c6b8ae",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/sickle/sickle/sickle-thumb.jpg",
-    "thumbHash": "72d161c9d9c6b8ae"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword",
@@ -104,10 +92,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "52ce8bf398025cb9",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword/shortsword-thumb.jpg",
-    "thumbHash": "52ce8bf398025cb9"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortsword/shortsword-moon-touched",
@@ -126,10 +111,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b8edb6a8d2f8c704",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortsword/shortsword-moon-touched/moon-touched-sword-thumb.jpg",
-    "thumbHash": "b8edb6a8d2f8c704"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/shortbow/shortbow",
@@ -148,10 +130,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "fa86d67ef28a0dba",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/shortbow/shortbow/shortbow-thumb.jpg",
-    "thumbHash": "fa86d67ef28a0dba"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/scimitar/scimitar",
@@ -170,10 +149,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "61c9701fe6e22f0f",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/scimitar/scimitar/scimitar-thumb.jpg",
-    "thumbHash": "61c9701fe6e22f0f"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/rapier/rapier",
@@ -192,10 +168,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8616b9ca258638ca",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/rapier/rapier/rapier-thumb.jpg",
-    "thumbHash": "8616b9ca258638ca"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longsword/longsword",
@@ -214,10 +187,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "28ed8101543dd463",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longsword/longsword/longsword-thumb.jpg",
-    "thumbHash": "28ed8101543dd463"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/longbow/longbow",
@@ -236,10 +206,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "ea7d4c0c9dc27797",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/longbow/longbow/longbow-thumb.jpg",
-    "thumbHash": "ea7d4c0c9dc27797"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/javelin/javelin",
@@ -258,10 +225,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "a7488b2a0f42ed6e",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/javelin/javelin/javelin-thumb.jpg",
-    "thumbHash": "a7488b2a0f42ed6e"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/greatclub/greatclub",
@@ -280,10 +244,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b7707380fece3739",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/greatclub/greatclub/greatclub-thumb.jpg",
-    "thumbHash": "b7707380fece3739"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/dagger/dagger",
@@ -302,10 +263,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "b007fd9f5853979d",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/dagger/dagger/dagger-thumb.jpg",
-    "thumbHash": "b007fd9f5853979d"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/blowgun/blowgun",
@@ -324,10 +282,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "230ec5ad6d5a3d5c",
-    "thumbFile": "assets/items/3-mechanics/items/weapon/blowgun/blowgun/blowgun-thumb.jpg",
-    "thumbHash": "230ec5ad6d5a3d5c"
+    ]
   },
   {
     "id": "3-mechanics/items/weapon/battleaxe/battleaxe-adamantine",
@@ -346,10 +301,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/unsorted/holy-symbol",
@@ -361,10 +313,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/woodcarver-s-tools",
@@ -383,10 +332,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/thieves-tools",
@@ -405,10 +351,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/smith-s-tools",
@@ -427,10 +370,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/leatherworker-s-tools",
@@ -449,10 +389,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/herbalism-kit",
@@ -471,10 +408,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/tool/brewer-s-supplies",
@@ -493,10 +427,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/staff/staff",
@@ -515,10 +446,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/solar-shard",
@@ -536,10 +464,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ring/ring-of-jumping",
@@ -557,16 +482,13 @@
     "requiresAttunement": true,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/ogre-hide-backpack-trapped",
     "name": "Ogre Hide Backpack - Trapped",
     "image": "assets/shared/z_assets/Template_Item_Placeholder.jpg",
-    "body": "*Wondrous item (container), uncommon. Can be upgraded to rare (requires attunement).*\n\n- Capacity: 90 lbs.\n- Weight: 10.0 lbs. (empty)\n\nA heavy drawstring sack made from ogre leather: grey-green, tough as a saddle and faintly warty to the touch. Ordinary brown leather binds the seams, reinforces the corners and doubles the base, and leather load bands run down the sides and under the bottom. The top is finished with a thick rolled seam of ogre leather, and a waxed pull-cord runs through it. Under that seam, lightly stitched in place all the way round the inside of the rim, is a loop of razor wire. Nobody who looks at it sees anything but a well-made, ugly bag.\n\n- Capacity. The bag holds up to 90 pounds (3x an ordinary sack), not exceeding 3 cubic feet.\n- Self-Closing. The pull-cord is sprung. If the bag is pulled open and then let go, the cord draws it shut again on its own. Closing it this way does not set off the trap.\n- Trapped. Whilst the trap is concealed, the trap mechanism can only be detected by a DC 20 (Investigation), cutting open or taking apart the seam, or casting Detect Magic on an upgraded bag. To avoid accidental maming of your character make sure you tell the GM the trap status before using the bag. Pulling the top of the bag open arms the trap. If a hand (or anything else) is then put inside the bag, the trap is triggered 2 seconds later (whilst a creature is rumaging inside). The razor wire snaps shut around the rim, tearing through its stitches. When the trap is triggered any creature with its hand in the bag makes a DC 18 Dexterity saving throw. On a failed save, it takes 3d10 slashing damage and loses fingers or a hand (GM's choice, or roll 1d6: 1–3 two fingers, 4–5 three fingers, 6 the whole hand is lost). On a successful save, it pulls its hand clear in time and takes half damage, with deep cuts but nothing lost.\n- Resetting. The trap can be reset by tucking the wire back under the ogre-hide seam, which takes 1 minute. The broken stitching can't be fixed in the field, though. Until it is restitched, anyone who opens the bag rolls a DC 13 Wisdom (Perception) check and notices that something about the rim is wrong on a success.\n\n- Restitching. A tailor (or anyone proficient with Weaver's or Leatherworker's Tools) can stitch the wire back in for 1 gp and a few hours' work. Then the trap is completely concealed again.\n\nUpgrade: Attuned Trap Bag (not yet applied)\n\nA mage, or a tailor who can work magic, can enchant the bag. It then becomes rare and requires attunement.\n\nWhile attuned to the bag:\n\n- Knows Its Owner. The trap never goes off for you, and you never need to disarm it. The bag recognises you on sight.\n- Intruder Alert. You know whenever anyone opens the bag or puts a hand inside it, whatever the distance between you, as long as you are on the same plane.\n- Mind Disarm. You can disarm or rearm the trap by thought (no action), as long as you are on the same plane.\n- Mind Lock. As a Bonus Action you can seal the bag by thought, whatever the distance. A sealed bag can't be opened by any means short of cutting through the ogre hide (AC 12, 36 HP, resistance to slashing damage). Cutting it open this way sets off the trap if it is armed. You can unseal the bag by thought at any time.\n- Location known. You always know the current location of the bag, as long as you are on the same plane.",
+    "body": "*Wondrous item (container), uncommon. Can be upgraded to rare (requires attunement).*\n\n- Capacity: 90 lbs.\n- Weight: 10.0 lbs. (empty)\n\nA heavy drawstring sack made from ogre leather: grey-green, tough as a saddle and faintly warty to the touch. Ordinary brown leather binds the seams, reinforces the corners and doubles the base, and leather load bands run down the sides and under the bottom. The top is finished with a thick rolled seam of ogre leather, and a waxed pull-cord runs through it. Under that seam, lightly stitched in place all the way round the inside of the rim, is a loop of razor wire. Nobody who looks at it sees anything but a well-made, ugly bag.\n\n- Capacity. The bag holds up to 90 pounds (3x an ordinary sack), not exceeding 3 cubic feet.\n- Self-Closing. The pull-cord is sprung. If the bag is pulled open and then let go, the cord draws it shut again on its own. Closing it this way does not set off the trap.\n- Trapped. Whilst the trap is concealed, the trap mechanism can only be detected by a DC 20 (Investigation), cutting open or taking apart the seam, or casting Detect Magic on an upgraded bag.\n- To avoid accidental maming of your character make sure you tell the GM the trap status before using the bag.\n- Pulling the top of the bag open arms the trap. If a hand (or anything else) is then put inside the bag, the trap is triggered 2 seconds later (whilst a creature is rumaging inside). The razor wire snaps shut around the rim, tearing through its stitches.\n- When the trap is triggered any creature with its hand in the bag makes a DC 18 Dexterity saving throw.\n- On a failed save, it takes 3d10 slashing damage and loses fingers or a hand (GM's choice, or roll 1d6: 1–3 two fingers, 4–5 three fingers, 6 the whole hand is lost).\n- On a successful save, it pulls its hand clear in time and takes half damage, with deep cuts but nothing lost.\n- Resetting. The trap can be reset by tucking the wire back under the ogre-hide seam, which takes 1 minute.\n- The broken stitching can't be fixed in the field.\n- Until it is restitched, anyone who opens the bag rolls a DC 13 Wisdom (Perception) check and notices that something about the rim is wrong on a success.\n\n- Restitching. A tailor (or anyone proficient with Weaver's or Leatherworker's Tools) can stitch the wire back in for 1 gp and a few hours' work. Then the trap is completely concealed again.\n\nUpgrade: Attuned Trap Bag (not yet applied)\n\nA mage, or a tailor who can work magic, can enchant the bag. It then becomes rare and requires attunement.\n\nWhile attuned to the bag:\n\n- Knows Its Owner. The trap never goes off for you, and you never need to disarm it. The bag recognises you on sight.\n- Intruder Alert. You know whenever anyone opens the bag or puts a hand inside it, whatever the distance between you, as long as you are on the same plane.\n- Mind Disarm. You can disarm or rearm the trap by thought (no action), as long as you are on the same plane.\n- Mind Lock. As a Bonus Action you can seal the bag by thought, whatever the distance. A sealed bag can't be opened by any means short of cutting through the ogre hide (AC 12, 36 HP, resistance to slashing damage). Cutting it open this way sets off the trap if it is armed. You can unseal the bag by thought at any time.\n- Location known. You always know the current location of the bag, as long as you are on the same plane.",
     "itemType": [
       "Artifact"
     ],
@@ -580,10 +502,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/pouch-of-holding",
@@ -603,10 +522,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/shield",
@@ -625,10 +541,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f25f8043542b38c9",
-    "thumbFile": "assets/items/3-mechanics/items/relic/shield/shield-thumb.jpg",
-    "thumbHash": "f25f8043542b38c9"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/soul-coin",
@@ -648,10 +561,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/relic/clothes-of-mending",
@@ -669,10 +579,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-poison-resistance",
@@ -691,10 +598,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-healing",
@@ -713,10 +617,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "f2f26909a4243408",
-    "thumbFile": "assets/items/3-mechanics/items/potion/potion-of-healing/potion-of-healing-thumb.jpg",
-    "thumbHash": "f2f26909a4243408"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-greater-healing",
@@ -735,10 +636,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-fire-resistance",
@@ -757,10 +655,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-comprehension",
@@ -779,10 +674,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/potion-of-acid-resistance",
@@ -801,10 +693,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/perfume",
@@ -822,10 +711,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/potion/basic-poison",
@@ -843,10 +729,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ingredient/ogre-hide",
@@ -866,10 +749,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/helm/tricorn-hat",
@@ -887,10 +767,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/small-diamond",
@@ -910,10 +787,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/gemstones/emerald",
@@ -931,10 +805,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/fine-black-powder",
@@ -954,10 +825,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/explosive/bottle-of-monstrous-ichor",
@@ -977,10 +845,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/drink/golden-rum-bottle-",
@@ -999,10 +864,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/robe",
@@ -1021,10 +883,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/pirate-cloak",
@@ -1044,10 +903,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/cloak/cloak-of-the-falling-maple",
@@ -1065,10 +921,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/boots/the-grounded-spark",
@@ -1086,10 +939,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/signet-ring",
@@ -1109,10 +959,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/art-objects/sapphire",
@@ -1131,10 +978,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/studded-leather-armor",
@@ -1153,10 +997,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "1503568e10a431df",
-    "thumbFile": "assets/items/3-mechanics/items/armour/studded-leather-armor/studded-leather-armor-thumb.jpg",
-    "thumbHash": "1503568e10a431df"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/leather-armor",
@@ -1175,10 +1016,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "7793e33eee85990e",
-    "thumbFile": "assets/items/3-mechanics/items/armour/leather-armor/leather-armor-thumb.jpg",
-    "thumbHash": "7793e33eee85990e"
+    ]
   },
   {
     "id": "3-mechanics/items/armour/chain-mail-1",
@@ -1197,10 +1035,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/smoke-arrow",
@@ -1220,10 +1055,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle",
@@ -1242,10 +1074,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/needle-walloping",
@@ -1264,10 +1093,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow",
@@ -1286,10 +1112,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/ammunition/arrow-walloping",
@@ -1308,10 +1131,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/waterskin",
@@ -1330,10 +1150,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial",
@@ -1351,10 +1168,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/vial-of-red-liquid",
@@ -1374,10 +1188,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/traveler-s-clothes",
@@ -1396,10 +1207,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/torch",
@@ -1418,10 +1226,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/tinderbox",
@@ -1440,10 +1245,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/steel-cable",
@@ -1463,10 +1265,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/seal-of-house-yandel",
@@ -1486,10 +1285,7 @@
     "cursed": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rope",
@@ -1508,10 +1304,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/rations",
@@ -1530,10 +1323,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/quiver",
@@ -1552,10 +1342,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/parchment",
@@ -1574,10 +1361,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/oil",
@@ -1596,10 +1380,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/mirror",
@@ -1618,10 +1399,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/lamp",
@@ -1640,10 +1418,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "abb06090f4c6614c",
-    "thumbFile": "assets/items/3-mechanics/items/adventuring-gear/lamp/lamp-thumb.jpg",
-    "thumbHash": "abb06090f4c6614c"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ink-pen",
@@ -1661,10 +1436,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hunting-trap",
@@ -1683,10 +1455,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/hooded-lantern",
@@ -1705,10 +1474,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/holy-water",
@@ -1727,10 +1493,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/healer-s-kit",
@@ -1749,10 +1512,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fragmentation-grenade",
@@ -1771,10 +1531,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/fine-clothes",
@@ -1793,10 +1550,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/crowbar",
@@ -1815,10 +1569,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/climber-s-kit",
@@ -1837,10 +1588,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/candle",
@@ -1859,10 +1607,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/caltrops",
@@ -1881,10 +1626,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/blanket",
@@ -1903,10 +1645,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bell",
@@ -1924,10 +1663,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/bedroll",
@@ -1946,10 +1682,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/ball-bearings",
@@ -1968,10 +1701,7 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   },
   {
     "id": "3-mechanics/items/adventuring-gear/arm-band-floats",
@@ -1990,9 +1720,6 @@
     "requiresAttunement": false,
     "tags": [
       "Category/Item"
-    ],
-    "imageHash": "8cab88608fe952ea",
-    "thumbFile": "assets/shared/z_assets/Template_Item_Placeholder-thumb.jpg",
-    "thumbHash": "8cab88608fe952ea"
+    ]
   }
 ]
