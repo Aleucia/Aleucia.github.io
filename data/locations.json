@@ -35,7 +35,10 @@
     "summary": "This is the planet description.",
     "tags": [
       "Category/Planet"
-    ]
+    ],
+    "imageHash": "96bbf20d929c6974",
+    "thumbFile": "assets/locations/2-world/planets/aleucia/Aleucia_map-thumb.jpg",
+    "thumbHash": "96bbf20d929c6974"
   },
   {
     "id": "2-world/places/horizon-s-landing/horizion-s-landing-akadi-shrine",
@@ -46,7 +49,10 @@
     "tags": [
       "Category/Place"
     ],
-    "parentLocation": "2-world/hubs/horizon-s-landing"
+    "parentLocation": "2-world/hubs/horizon-s-landing",
+    "imageHash": "5f86eb8add7e9d56",
+    "thumbFile": "assets/locations/2-world/places/horizon-s-landing/horizion-s-landing-akadi-shrine/Template_Place_Placeholder-thumb.jpg",
+    "thumbHash": "5f86eb8add7e9d56"
   },
   {
     "id": "2-world/hubs/horizon-s-landing",
@@ -67,6 +73,9 @@
     "tags": [
       "Category/Continent"
     ],
-    "parentLocation": "2-world/planets/aleucia"
+    "parentLocation": "2-world/planets/aleucia",
+    "imageHash": "e0c5f20a01c45dcd",
+    "thumbFile": "assets/locations/2-world/continents/mournwyn/Mournwyn-thumb.jpg",
+    "thumbHash": "e0c5f20a01c45dcd"
   }
 ]
