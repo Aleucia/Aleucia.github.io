@@ -9,10 +9,7 @@
     "connectedGroups": [],
     "tags": [
       "Category/People"
-    ],
-    "imageHash": "71bab7dc165c551c",
-    "thumbFile": "assets/shared/z_assets/Template_Person_Placeholder-thumb.jpg",
-    "thumbHash": "71bab7dc165c551c"
+    ]
   },
   {
     "id": "2-world/people/aerin-mum",
@@ -25,10 +22,7 @@
     "connectedGroups": [],
     "tags": [
       "Category/People"
-    ],
-    "imageHash": "71bab7dc165c551c",
-    "thumbFile": "assets/shared/z_assets/Template_Person_Placeholder-thumb.jpg",
-    "thumbHash": "71bab7dc165c551c"
+    ]
   },
   {
     "id": "2-world/people/aerin-dad",
@@ -43,9 +37,6 @@
     "connectedGroups": [],
     "tags": [
       "Category/People"
-    ],
-    "imageHash": "71bab7dc165c551c",
-    "thumbFile": "assets/shared/z_assets/Template_Person_Placeholder-thumb.jpg",
-    "thumbHash": "71bab7dc165c551c"
+    ]
   }
 ]

@@ -260,6 +260,14 @@
           "entityId": "3-mechanics/items/ring/ring-of-jumping"
         },
         {
+          "file": "Ogre Hide Backpack - Trapped",
+          "entityId": "3-mechanics/items/relic/ogre-hide-backpack-trapped"
+        },
+        {
+          "file": "Pouch of Holding",
+          "entityId": "3-mechanics/items/relic/pouch-of-holding"
+        },
+        {
           "file": "Shield",
           "entityId": "3-mechanics/items/relic/shield"
         },

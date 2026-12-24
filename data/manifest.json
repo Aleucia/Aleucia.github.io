@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.17.0",
-  "generatedAt": "2026-12-13T01:02:15.296Z",
+  "generatedAt": "2026-12-24T01:13:01.211Z",
   "tables": {
     "recipes": {
       "path": "data/recipes.json",
@@ -8,7 +8,7 @@
     },
     "items": {
       "path": "data/items.json",
-      "count": 89
+      "count": 91
     },
     "correspondence": {
       "path": "data/correspondence.json",
@@ -48,7 +48,7 @@
     },
     "relationships": {
       "path": "data/relationships.json",
-      "count": 138
+      "count": 140
     },
     "relationshipTypes": {
       "path": "data/relationship-types.json",

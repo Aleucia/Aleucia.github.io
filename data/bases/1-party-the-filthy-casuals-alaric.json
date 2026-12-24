@@ -48,6 +48,20 @@
           "entityId": "3-mechanics/items/tool/thieves-tools"
         },
         {
+          "file.name": "Ogre Hide Backpack - Trapped",
+          "item_type": [
+            "Artifact"
+          ],
+          "entityId": "3-mechanics/items/relic/ogre-hide-backpack-trapped"
+        },
+        {
+          "file.name": "Pouch of Holding",
+          "item_type": [
+            "Artifact"
+          ],
+          "entityId": "3-mechanics/items/relic/pouch-of-holding"
+        },
+        {
           "file.name": "Soul Coin",
           "item_type": [
             "Artifact"

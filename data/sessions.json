@@ -23,7 +23,9 @@
       "1-party/the-filthy-casuals/petra",
       "1-party/the-filthy-casuals/yat"
     ],
-    "absent": [],
+    "absent": [
+      "1-party/the-filthy-casuals/clueless"
+    ],
     "tags": [
       "journal",
       "#Category/Journal"

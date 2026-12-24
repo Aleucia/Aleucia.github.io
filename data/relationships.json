@@ -786,6 +786,20 @@
     "generatedInverse": false
   },
   {
+    "id": "1-party/the-filthy-casuals/alaric::owns::3-mechanics/items/relic/ogre-hide-backpack-trapped",
+    "subject": "1-party/the-filthy-casuals/alaric",
+    "type": "owns",
+    "object": "3-mechanics/items/relic/ogre-hide-backpack-trapped",
+    "generatedInverse": false
+  },
+  {
+    "id": "1-party/the-filthy-casuals/alaric::owns::3-mechanics/items/relic/pouch-of-holding",
+    "subject": "1-party/the-filthy-casuals/alaric",
+    "type": "owns",
+    "object": "3-mechanics/items/relic/pouch-of-holding",
+    "generatedInverse": false
+  },
+  {
     "id": "1-party/the-filthy-casuals/aerin::parent::2-world/people/aerin-mum",
     "subject": "1-party/the-filthy-casuals/aerin",
     "type": "parent",
